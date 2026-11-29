@@ -2648,6 +2648,43 @@ export declare class BeeQuest implements BeePlugin {
   clear(options?: { definitions?: boolean }): this;
 }
 
+export interface BeePostOptions {
+  engine?: BeeEngine;
+}
+
+/**
+ * Fade, flash, shake e palette. Nessun tick: `update` in `scene.update`,
+ * `applyShake` all'inizio di `scene.drawWorld`, `draw` in `scene.draw`.
+ */
+export declare class BeePost implements BeePlugin {
+  engine: BeeEngine | null;
+
+  constructor(options?: BeePostOptions);
+  attach(engine: BeeEngine): this;
+  /** Toglie `'post'` dal registro e ferma gli effetti. */
+  detach(): this;
+  /** Un fade in corso riparte dall'alpha già raggiunta. Durata `<= 0`: scatta. */
+  fadeTo(alpha: number, dur?: number): this;
+  /** Un flash in corso viene sostituito. */
+  flash(color: string, dur?: number): this;
+  /** Uno shake in corso viene sostituito. */
+  shake(amp: number, dur?: number): this;
+  /**
+   * Solo `#rgb` e `#rrggbb`, convertiti in numeri qui e non a ogni frame.
+   * Corrispondenza esatta: antialiasing e immagini scalate lasciano colori
+   * intermedi che non sono nella mappa e restano com'erano.
+   * `null` spegne. Un canvas con un'immagine di un altro dominio spegne la
+   * palette con un solo avviso, senza eccezioni.
+   */
+  setPalette(map: Record<string, string> | null): this;
+  update(dt: number): this;
+  /** Senza `ctx` non disegna. La palette, se attiva, legge i pixel già disegnati. */
+  draw(ctx: CanvasRenderingContext2D | null | undefined): this;
+  /** Senza `ctx` esce. Non salva lo stato del contesto. */
+  applyShake(ctx: CanvasRenderingContext2D | null | undefined): this;
+  getOffset(): { x: number; y: number };
+}
+
 export declare class BeeEngine {
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;

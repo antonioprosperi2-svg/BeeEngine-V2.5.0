@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.13.0] - 2026-11-29
+
+### Added
+
+- `BeePost` plugin for presentation effects (name `'post'`). The engine does not import it. It has no tick: call `update(dt)` from `scene.update`, `applyShake(ctx)` at the start of `scene.drawWorld`, and `draw(ctx)` from `scene.draw` after the world. `applyShake` only translates the context, so the engine's restore keeps the HUD still. `detach` unregisters the plugin and stops every effect.
+- `fadeTo(alpha, dur)` eases the black overlay from the alpha already reached to the new target. A fade already running is replaced, not queued. A duration of `0` or less snaps. `flash(color, dur)` and `shake(amp, dur)` also replace the effect in progress. `getOffset()` returns a copy of the current shake offset.
+- `setPalette(map | null)` accepts only `#rgb` and `#rrggbb`. Any other format warns and that entry is ignored. The map is converted to numbers once inside `setPalette`, not every frame. Replacement is an exact color match: antialiasing and scaled images leave intermediate edge colors untouched, and that is the intended result. `null` turns the palette off.
+- If the canvas has drawn a cross-origin image, `getImageData` throws. `draw` catches it, writes one `console.warn`, turns the palette off, and goes on with flash and fade. `scripts/test-beepost.mjs` covers this. Demo: `examples/post.html`.
+
 ## [2.12.2] - 2026-11-17
 
 ### Fixed

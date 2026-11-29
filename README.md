@@ -1,4 +1,4 @@
-# 🐝 Motore di gioco 2D BeeEngine (v2.12.2 Professional)
+# 🐝 Motore di gioco 2D BeeEngine (v2.13.0 Professional)
 [![types](https://img.shields.io/npm/types/beeengine)](https://www.npmjs.com/package/beeengine)
 [![npm](https://img.shields.io/npm/v/beeengine)](https://www.npmjs.com/package/beeengine)
 [![download](https://img.shields.io/npm/dm/beeengine)](https://www.npmjs.com/package/beeengine)
@@ -19,6 +19,7 @@ BeeEngine è un motore di gioco 2D leggero, modulare e altamente ottimizzato scr
 
 ## 🆕 Novità
 
+* **2.13.0** — `BeePost`, nuovo plugin di presentazione: `fadeTo`, `flash`, `shake`, palette. Nessun tick: `update` in `scene.update`, `applyShake` in `scene.drawWorld`, `draw` in `scene.draw`. La palette scambia solo colori esatti `#rgb` e `#rrggbb` (i bordi con antialiasing restano). Demo: `examples/post.html`.
 * **2.12.2** — `BeeCollisionSystem`: l'overlap sullo stesso gruppo esce una volta per coppia; `run` non perde i contatti se un callback interroga l'hash; nomi vuoti, `setGroup` non-array e callback mancante lanciano subito; regole `solid` e `overlap` già registrate non si duplicano.
 * **2.12.1** — `BeeBullet`: il fuori-schermo segue l'inquadratura (telecamera o canvas) con 200 pixel di margine, non l'angolo del canvas. `draw` senza contesto esce; la texture arriva da `assets.getImage`. Demo: `examples/bullet.html`.
 * **2.12.0** — `BeeQuest`, nuovo plugin per quest e obiettivi: goal `manual`, `flag` e `count` (più tipi tuoi con `defineGoalType`), flag di gioco, ricompense `item` e `flag` date una sola volta, salvataggio. Non disegna e non ha tick. Demo: `examples/quest.html`.
@@ -118,6 +119,7 @@ I moduli con un contratto da spiegare hanno la loro sezione più sotto. Una demo
 | `BeeInventory` | stack di oggetti, uso, equipaggiamento, salvataggio degli slot | `examples/inventory.html` |
 | `BeeDialogue` | alberi di dialogo con scelte e salvataggio | `examples/dialogue.html` |
 | `BeeQuest` | quest, obiettivi, flag di gioco e ricompense, con salvataggio | `examples/quest.html` |
+| `BeePost` | fade, flash, shake e palette a colori esatti | `examples/post.html` |
 
 
 
@@ -155,7 +157,7 @@ BeeEngine-V2.11.0/
     ├── input/                  # Tastiera, mouse, joystick, touch, button
     ├── ui/                     # BeeUI: Control, panel, stack, label, button, nine-slice
     ├── physics/                # BeeSpatialHash, BeePhysicsWorld, BeeRigidBody, AABB groups
-    ├── plugins/                # contratto + BeeLocale + BeeInventory + BeeDialogue + BeeQuest (il motore non importa questi file)
+    ├── plugins/                # contratto + BeeLocale + BeeInventory + BeeDialogue + BeeQuest + BeePost (il motore non importa questi file)
     └── debug/                  # BeeLadybug: overlay e hitbox
 ```
 
@@ -553,7 +555,7 @@ Il motore **non importa** i plugin. Contratto in `src/plugins/PLUGIN_CONTRACT.md
 
 ```javascript
 import { BeeEngine } from 'beeengine';
-import { BeeLocale, BeeInventory, BeeDialogue, BeeQuest } from 'beeengine/plugins';
+import { BeeLocale, BeeInventory, BeeDialogue, BeeQuest, BeePost } from 'beeengine/plugins';
 
 const gioco = new BeeEngine('testCanvas', 800, 600);
 const locale = new BeeLocale({
@@ -612,7 +614,9 @@ quest.onChange((ev) => { /* start, goal, progress, done, fail, reset, flag, rewa
 
 `BeeDialogue` tiene lo stato di un albero di dialogo (speaker, testo, scelte) e non ha né tick né listener propri: la scena chiama `handleInput(input)` in `update` e `draw(ctx)` in `scene.draw` (spazio schermo, dopo la camera). Un nodo senza `choices` si avanza con `advance()`, uno con `choices` con `choose(index)`; il verbo sbagliato è `false` e avvisa. `*Key` si risolve con un locale (opzione, `setLocale` o `engine.plugin('locale')`), senza locale vale il letterale o la chiave grezza, mai vuoto. `onChange` emette `start`, `node`, `choice`, `advance`, `end` (con `reason`: `finished`, `cancel`, `restart`, `reload`, `missing-node`). `start()` da aperto fa un restart pulito. L'albero con id duplicati o malformato lancia al `load`; un `next` che non esiste avvisa al load e a runtime chiude con `missing-node`. `toJSON` salva albero e stato; `fromJSON` riapre sul nodo salvato emettendo solo `node`. Demo: `examples/dialogue.html` (E interagisci, L cambia lingua). Test: `node scripts/test-beedialogue.mjs`. 
 
-`BeeQuest` tiene lo stato di quest e obiettivi e non disegna né ha tick: il gioco chiama `setFlag`, `complete`, `addProgress` e legge lo stato con `describe(id)` / `list(status)` (copie con i testi già risolti). Una quest ha `mode` (`all` o `any`), `order` (`free` o `sequential`) e `requires`; un goal `optional` non blocca il completamento. I goal `flag` e quelli dei tipi registrati si chiudono da soli quando cambia lo stato; dopo un `fromJSON` chiama tu `evaluate()`. Gli eventi di `onChange` (`define`, `start`, `goal`, `progress`, `done`, `fail`, `reset`, `flag`, `reward`, `restore`) partono in ordine, a stato già coerente, e un listener può cambiare lo stato senza anelli. Le ricompense sono dichiarative: `item` (via `BeeInventory.add`, consegnato per intero o per niente), `flag`, oppure un tipo tuo che arriva solo come evento con `granted: false`. Una definizione malformata lancia in `define`; il resto avvisa e ritorna `false`. `toJSON` salva solo lo stato (flag, quest, goal), non le definizioni. Demo: `examples/quest.html` (E parla, C moneta, O segreto, Q diario, S salva, L carica, G lingua, R ricomincia). Test: `node scripts/test-beequest.mjs`. Prossimi (uno alla volta): Light, Net, Post, Spine.
+`BeeQuest` tiene lo stato di quest e obiettivi e non disegna né ha tick: il gioco chiama `setFlag`, `complete`, `addProgress` e legge lo stato con `describe(id)` / `list(status)` (copie con i testi già risolti). Una quest ha `mode` (`all` o `any`), `order` (`free` o `sequential`) e `requires`; un goal `optional` non blocca il completamento. I goal `flag` e quelli dei tipi registrati si chiudono da soli quando cambia lo stato; dopo un `fromJSON` chiama tu `evaluate()`. Gli eventi di `onChange` (`define`, `start`, `goal`, `progress`, `done`, `fail`, `reset`, `flag`, `reward`, `restore`) partono in ordine, a stato già coerente, e un listener può cambiare lo stato senza anelli. Le ricompense sono dichiarative: `item` (via `BeeInventory.add`, consegnato per intero o per niente), `flag`, oppure un tipo tuo che arriva solo come evento con `granted: false`. Una definizione malformata lancia in `define`; il resto avvisa e ritorna `false`. `toJSON` salva solo lo stato (flag, quest, goal), non le definizioni. Demo: `examples/quest.html` (E parla, C moneta, O segreto, Q diario, S salva, L carica, G lingua, R ricomincia). Test: `node scripts/test-beequest.mjs`.
+
+`BeePost` è la presentazione, non la camera. Non ha tick: `update(dt)` sta in `scene.update`, `applyShake(ctx)` all'inizio di `scene.drawWorld` (il mondo si sposta, l'HUD no, perché il motore ripristina il contesto prima di `scene.draw`) e `draw(ctx)` in `scene.draw`, sopra il mondo. Un `fadeTo`, un `flash` o uno `shake` già in corso viene sostituito dal nuovo. La palette accetta solo `#rgb` e `#rrggbb` e li converte in numeri una volta, in `setPalette`. Sostituisce solo il colore identico: antialiasing e immagini scalate creano bordi con colori intermedi che non sono nella mappa e restano com'erano, ed è il comportamento previsto. Se il canvas ha disegnato un'immagine di un altro dominio, `getImageData` non può leggerlo: un solo avviso, la palette si spegne e il resto del disegno continua. Demo: `examples/post.html` (F fade, G flash, S shake, P palette). Test: `node scripts/test-beepost.mjs`. Prossimi (uno alla volta): Light, Net, Spine.
 
 ## 🎬 BeeSceneManager — replace, non stack
 
