@@ -747,6 +747,7 @@ export declare class BeePhysicsWorld {
   maxVelocity: number;
   hash: BeeSpatialHash;
   onBeginOverlap: ((a: BeeRigidBody, b: BeeRigidBody) => void) | null;
+  /** Anche se il corpo esce dal mondo (`remove` o entity `destroyed`) con un overlap ancora aperto. */
   onEndOverlap: ((a: BeeRigidBody, b: BeeRigidBody) => void) | null;
   readonly bodies: BeeRigidBody[];
   readonly contactCount: number;
@@ -758,6 +759,7 @@ export declare class BeePhysicsWorld {
   clear(): this;
   createBody(options?: BeeRigidBodyOptions): BeeRigidBody;
   step(dt: number): this;
+  /** AABB vero dei corpi attivi, anche prima del primo step: non tutta la cella dell'hash. */
   query(aabb: BeeRect, out?: BeeRigidBody[]): BeeRigidBody[];
   queryPoint(x: number, y: number, out?: BeeRigidBody[]): BeeRigidBody[];
   queryRadius(x: number, y: number, radius: number, out?: BeeRigidBody[]): BeeRigidBody[];

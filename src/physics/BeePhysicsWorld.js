@@ -25,6 +25,10 @@ function aabbOverlap(a, b) {
     );
 }
 
+function aabbContainsPoint(box, x, y) {
+    return x >= box.x && y >= box.y && x <= box.x + box.width && y <= box.y + box.height;
+}
+
 function clamp(value, min, max) {
     if (value < min) return min;
     if (value > max) return max;
@@ -401,6 +405,7 @@ export class BeePhysicsWorld {
     }
 
     remove(body) {
+        if (body) this.#endPairs(body);
         const index = this.#bodies.indexOf(body);
         if (index >= 0) this.#bodies.splice(index, 1);
         if (body && body.world === this) body.world = null;
@@ -473,14 +478,32 @@ export class BeePhysicsWorld {
     }
 
     query(aabb, out) {
-        return this.hash.query(aabb, out);
+        this.#rebuildHash();
+        const found = this.hash.query(aabb, out);
+        if (!aabb) return found;
+        let write = 0;
+        for (let i = 0; i < found.length; i++) {
+            const body = found[i];
+            if (aabbOverlap(body.aabb, aabb)) found[write++] = body;
+        }
+        found.length = write;
+        return found;
     }
 
     queryPoint(x, y, out) {
-        return this.hash.queryPoint(x, y, out);
+        this.#rebuildHash();
+        const found = this.hash.queryPoint(x, y, out);
+        let write = 0;
+        for (let i = 0; i < found.length; i++) {
+            const body = found[i];
+            if (aabbContainsPoint(body.aabb, x, y)) found[write++] = body;
+        }
+        found.length = write;
+        return found;
     }
 
     queryRadius(x, y, radius, out) {
+        this.#rebuildHash();
         return this.hash.queryRadius(x, y, radius, out);
     }
 
@@ -615,6 +638,51 @@ export class BeePhysicsWorld {
             if (list[i].id === id) return list[i];
         }
         return null;
+    }
+
+    #participates(body) {
+        if (!body || !body.enabled) return false;
+        const entity = body.entity;
+        if (entity && (entity.destroyed || entity.active === false)) return false;
+        return true;
+    }
+
+    /** Pose e AABB dei corpi attivi, anche se step non è mai partito. */
+    #rebuildHash() {
+        const hash = this.hash;
+        hash.clear();
+        const list = this.#bodies;
+        for (let i = 0; i < list.length; i++) {
+            const body = list[i];
+            if (!this.#participates(body)) continue;
+            body.readPose();
+            body.computeAABB();
+            hash.insert(body, body.aabb);
+        }
+    }
+
+    /**
+     * Chiude gli overlap aperti che contengono questo corpo.
+     * L'altro corpo deve esserci ancora, altrimenti non c'è nessuno da avvisare.
+     */
+    #endPairs(body) {
+        const id = String(body.id);
+        const keys = [];
+        for (const key of this.#overlaps) {
+            const parts = key.split(':');
+            if (parts[0] === id || parts[1] === id) keys.push(key);
+        }
+        for (let i = 0; i < keys.length; i++) {
+            const key = keys[i];
+            this.#overlaps.delete(key);
+            this.#nextOverlaps.delete(key);
+            if (typeof this.onEndOverlap !== 'function') continue;
+            const [idA, idB] = key.split(':');
+            const a = Number(idA) === body.id ? body : this.#bodyById(Number(idA));
+            const b = Number(idB) === body.id ? body : this.#bodyById(Number(idB));
+            const other = a === body ? b : a;
+            if (other) this.onEndOverlap(a, b);
+        }
     }
 
     #refreshGrounded() {

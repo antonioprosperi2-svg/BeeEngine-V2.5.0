@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.13.1] - 2026-11-29
+
+### Fixed
+
+- `BeePhysicsWorld.query`, `queryPoint` and `queryRadius` see enabled bodies even before the first `step`. The hash is rebuilt from the current pose, then filtered by the real AABB: a point query no longer returns every body that shares a cell. Disabled bodies, and bodies whose entity is `destroyed` or `active === false`, stay out.
+- `onEndOverlap` also runs when a body leaves the world while an overlap is open. `remove` and the `step` that drops a destroyed entity close those pairs and call `onEndOverlap` when the other body is still there. Moving out of a trigger still notifies on the following step. `onBeginOverlap` does not repeat for a pair that is already open.
+
 ## [2.13.0] - 2026-11-29
 
 ### Added

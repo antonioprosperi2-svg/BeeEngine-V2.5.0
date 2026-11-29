@@ -1,4 +1,4 @@
-# 🐝 Motore di gioco 2D BeeEngine (v2.13.0 Professional)
+# 🐝 Motore di gioco 2D BeeEngine (v2.13.1 Professional)
 [![types](https://img.shields.io/npm/types/beeengine)](https://www.npmjs.com/package/beeengine)
 [![npm](https://img.shields.io/npm/v/beeengine)](https://www.npmjs.com/package/beeengine)
 [![download](https://img.shields.io/npm/dm/beeengine)](https://www.npmjs.com/package/beeengine)
@@ -19,6 +19,7 @@ BeeEngine è un motore di gioco 2D leggero, modulare e altamente ottimizzato scr
 
 ## 🆕 Novità
 
+* **2.13.1** — `BeePhysicsWorld`: `query`, `queryPoint` e `queryRadius` vedono i corpi attivi anche prima del primo `step`, e filtrano l'AABB vero (non tutta la cella). `onEndOverlap` parte anche se il corpo esce dal mondo con un overlap aperto.
 * **2.13.0** — `BeePost`, nuovo plugin di presentazione: `fadeTo`, `flash`, `shake`, palette. Nessun tick: `update` in `scene.update`, `applyShake` in `scene.drawWorld`, `draw` in `scene.draw`. La palette scambia solo colori esatti `#rgb` e `#rrggbb` (i bordi con antialiasing restano). Demo: `examples/post.html`.
 * **2.12.2** — `BeeCollisionSystem`: l'overlap sullo stesso gruppo esce una volta per coppia; `run` non perde i contatti se un callback interroga l'hash; nomi vuoti, `setGroup` non-array e callback mancante lanciano subito; regole `solid` e `overlap` già registrate non si duplicano.
 * **2.12.1** — `BeeBullet`: il fuori-schermo segue l'inquadratura (telecamera o canvas) con 200 pixel di margine, non l'angolo del canvas. `draw` senza contesto esce; la texture arriva da `assets.getImage`. Demo: `examples/bullet.html`.
@@ -698,7 +699,7 @@ ctx.restore();
 
 `BeeEntity` resta dati. `BeeTransform` resta geometria. La fisica vive in `gioco.physics` (`BeePhysicsWorld`): gravità di scena, massa, impulsi, layer/mask, forme box/cerchio/capsula. `BeeCollisionSystem` **non** è questo: è ancora il risolutore AABB a gruppi per il platformer.
 
-Il loop chiama `time.consumeFixedSteps` → `physics.step`. Se l'entità ha un `body`, `integrate()` non si muove da sola.
+Il loop chiama `time.consumeFixedSteps` → `physics.step`. Se l'entità ha un `body`, `integrate()` non si muove da sola. `query`, `queryPoint` e `queryRadius` ricostruiscono l'hash dai corpi attivi e tengono solo l'AABB vero, anche se `step` non è mai partito. `onEndOverlap` chiude la coppia anche quando un corpo esce dal mondo (`remove` o entity `destroyed`) con l'overlap ancora aperto.
 
 | Layer | Uso tipico |
 | --- | --- |
