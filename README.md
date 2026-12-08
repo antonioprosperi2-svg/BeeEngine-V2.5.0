@@ -10,7 +10,12 @@
 
 
 BeeEngine è un motore di gioco 2D leggero, modulare e altamente ottimizzato scritto in puro JavaScript moderno (ES Modules) per HTML5 Canvas.
+## Plugins
 
+BeeEngine has official plugins (Dialogue, Quest, Post, Inventory, Locale…).
+
+- 🗺️ [Plugin roadmap](src/plugins/ROADMAP.md): what is done, what is next, open issues
+- 📜 [Plugin contract](src/plugins/PLUGIN_CONTRACT.md): the rules every plugin follows
 
 <p align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/bee-animated.gif" alt="BeeEngine Logo" width="900" />
