@@ -186,26 +186,26 @@ The `BeeEngine` loop always calls `time.tick`, **always renders** (even while pa
 ```javascript
 import { BeeEngine, BeeTimer } from 'beeengine';
 
-const gioco = new BeeEngine('testCanvas', 800, 600);
-gioco.start();
+const game = new BeeEngine('testCanvas', 800, 600);
+game.start();
 
-gioco.pause();              // world frozen, HUD still live
-gioco.resume();
-gioco.setTimeScale(0.25);   // slow-motion
-gioco.time.togglePause();
+game.pause();              // world frozen, HUD still live
+game.resume();
+game.setTimeScale(0.25);   // slow-motion
+game.time.togglePause();
 
-const hudTick = gioco.every(1, () => {}, { unscaled: true });
+const hudTick = game.every(1, () => {}, { unscaled: true });
 ```
 
 ### Essential API
 
-* `gioco.time.dt` — simulation delta (`unscaledDt * timeScale`; 0 while paused). `maxDelta` (default 50 ms) clamps **real** time, before the scale.
-* `gioco.time.unscaledDt` — real delta of the same frame (keeps running while paused).
-* `gioco.time.timeScale` — 0.25 / 1 / 2… (clamped 0–16 via `setScale`; the constructor does not clamp).
-* `gioco.time.begin()` — aligns the timestamp without clearing elapsed (start / restart after `stop`).
-* `gioco.time.fps` — estimate over a 0.5 s window of real time.
-* `gioco.time.consumeFixedSteps(fn)` — the loop calls this into `physics.step` (step 1/60, max 5). Entities without a `body` stay on a variable dt.
-* `gioco.after` / `gioco.every` — timers on the engine clock (see BeeTimer).
+* `game.time.dt` — simulation delta (`unscaledDt * timeScale`; 0 while paused). `maxDelta` (default 50 ms) clamps **real** time, before the scale.
+* `game.time.unscaledDt` — real delta of the same frame (keeps running while paused).
+* `game.time.timeScale` — 0.25 / 1 / 2… (clamped 0–16 via `setScale`; the constructor does not clamp).
+* `game.time.begin()` — aligns the timestamp without clearing elapsed (start / restart after `stop`).
+* `game.time.fps` — estimate over a 0.5 s window of real time.
+* `game.time.consumeFixedSteps(fn)` — the loop calls this into `physics.step` (step 1/60, max 5). Entities without a `body` stay on a variable dt.
+* `game.after` / `game.every` — timers on the engine clock (see BeeTimer).
 
 Visual demo: open `index.html` (via `main.js`). **F2** opens BeeLadybug.
 
@@ -213,14 +213,14 @@ Visual demo: open `index.html` (via `main.js`). **F2** opens BeeLadybug.
 
 `BeeTime` is the clock. `BeeTimer` is the event: spawn, cooldown, bonus duration, HUD tick.
 
-`gioco.timers` is ticked **every frame**, even while paused. A scaled timer takes `dt` (it stops). An `unscaled` one takes `unscaledDt` (it keeps going). Do not pass `dt` and hope the flag does something magic: a number is an explicit step.
+`game.timers` is ticked **every frame**, even while paused. A scaled timer takes `dt` (it stops). An `unscaled` one takes `unscaledDt` (it keeps going). Do not pass `dt` and hope the flag does something magic: a number is an explicit step.
 
 ```javascript
-const ricarica = gioco.after(1.5, () => arma.ready = true);
-const hud = gioco.every(1, () => blink = !blink, { unscaled: true });
+const reload = game.after(1.5, () => weapon.ready = true);
+const hud = game.every(1, () => blink = !blink, { unscaled: true });
 
-ricarica.pause();
-ricarica.resume();
+reload.pause();
+reload.resume();
 hud.cancel();
 ```
 
@@ -246,7 +246,7 @@ One-shot: the `finished` state is set **before** the callback. Loop: catch-up (m
 The animator is the source of truth for the loop: `#enter` calls `sprite.play(clip, { restart: true, loop: next.loop })`. `play` with a boolean `loop` overrides `anim.loop` for that play only; without the option the clip's own value stays. One-shot: last frame + `finished: true`, the timer does not accumulate. A huge `dt`: at most 4 frames of lag in `timer`, **one** advance per `update`. `fps` of 0 or non-numeric falls back to 8. `draw` returns if `ctx` or the frames are missing, and `restore()` always runs.
 
 ```javascript
-const sprite = gioco.createAnimatedSprite(sheet, {
+const sprite = game.createAnimatedSprite(sheet, {
     animations: {
         idle: { frames: [0, 1], fps: 4, loop: true },
         run: { frames: [2, 3, 4, 5], fps: 10, loop: true },
@@ -254,7 +254,7 @@ const sprite = gioco.createAnimatedSprite(sheet, {
     }
 });
 
-const animator = gioco.createAnimator(sprite);
+const animator = game.createAnimator(sprite);
 animator
     .add('idle', { clip: 'idle', initial: true })
     .add('run', { clip: 'run', priority: 1 })
@@ -293,22 +293,22 @@ Demo: `examples/anim.html` — space for a one-shot, X to attack (`wantsAttack` 
 
 
 
-`follow(target)` **keeps** the target. The loop, when this is `gioco.camera` and there is a target, calls `update(dt)` **once**, **after** scene / entity / `gioco.update` and **before** `apply`. Do not call `camera.update` yourself: two calls = two lerps. `follow` in `scene.update` (or once in `enter`) is fine. In `gioco.update` it now takes the same frame; previously the tick ran first and you lost a frame.
+`follow(target)` **keeps** the target. The loop, when this is `game.camera` and there is a target, calls `update(dt)` **once**, **after** scene / entity / `game.update` and **before** `apply`. Do not call `camera.update` yourself: two calls = two lerps. `follow` in `scene.update` (or once in `enter`) is fine. In `game.update` it now takes the same frame; previously the tick ran first and you lost a frame.
 
 Center: `worldX`/`worldY` when they are numbers, otherwise `x`/`y`. Missing `width`/`height` count as 0, not NaN. `smooth <= 0` or `>= 1` is a snap (that is the contract: `follow(target, 0)` locks on immediately). Between 0 and 1 it is a lerp on `dt` (the same feel at 30 and 60 fps). `dt` of 0 / pause → it does not follow the target; if x/y are outside the bounds, it pulls them back to the edge. Constructor: numeric w/h, otherwise 800×600. A `destroyed` target or `follow(null)`: it does not advance, the bounds stay. `setBounds` clamps before returning. A non-finite number or a negative side does not touch bounds already set (`setBounds(null)` clears them).
 
 `enableAutoResize` scales **CSS** only. The view is `canvas.width`/`height`; the engine aligns `camera.w`/`h` to that (letterbox ≠ a bigger world). `screenToWorld` / `worldToScreen` use the same `Math.round` as `apply`.
 
 ```javascript
-gioco.camera = gioco.createCamera(800, 600);
-gioco.camera.setBounds(0, 0, 1600, 900);
-gioco.camera.follow(hero, 0.08); // scene.update or enter — do not call camera.update()
+game.camera = game.createCamera(800, 600);
+game.camera.setBounds(0, 0, 1600, 900);
+game.camera.follow(hero, 0.08); // scene.update or enter — do not call camera.update()
 ```
 
 | Contract | Meaning |
 | --- | --- |
 | `follow` / `update` / `apply` / `setBounds` / `setSize` | return `this` |
-| `gioco.camera` + target | the loop ticks it; a manual `update()` is a no-op |
+| `game.camera` + target | the loop ticks it; a manual `update()` is a no-op |
 | `apply` without `ctx` | returns, does not throw |
 | bounds tighter than the view | centers on the bounds, does not invert the clamp |
 | `setBounds(null)` | clears the limits |
@@ -320,15 +320,15 @@ No zoom / shake / deadzone in this pass. Test: `node scripts/test-beecamera.mjs`
 
 ## 🔊 BeeAudioMixer — buses, not cloneNode
 
-`playSound` / `playMusic` used to be a one-shot and a loop. `gioco.audio` is the graph: **master / music / sfx / ui / voice**, volume and mute per channel, fade, music ducking while `voice` is talking, 2D pan against the listener (camera center or canvas). The mixer ticks every frame on real time.
+`playSound` / `playMusic` used to be a one-shot and a loop. `game.audio` is the graph: **master / music / sfx / ui / voice**, volume and mute per channel, fade, music ducking while `voice` is talking, 2D pan against the listener (camera center or canvas). The mixer ticks every frame on real time.
 
 ```javascript
-gioco.audio.unlock();                    // user gesture
-gioco.audio.music(track, { fade: 0.6, volume: 0.5 });
-gioco.audio.play('hit', { bus: 'sfx', x: 120, y: 300 });
-gioco.audio.tone({ frequency: 180, duration: 1.1, bus: 'voice' }); // duck
-gioco.audio.setVolume('sfx', 0.8);
-gioco.audio.fade('music', 0.2, 0.4);
+game.audio.unlock();                    // user gesture
+game.audio.music(track, { fade: 0.6, volume: 0.5 });
+game.audio.play('hit', { bus: 'sfx', x: 120, y: 300 });
+game.audio.tone({ frequency: 180, duration: 1.1, bus: 'voice' }); // duck
+game.audio.setVolume('sfx', 0.8);
+game.audio.fade('music', 0.2, 0.4);
 ```
 
 | Contract | Meaning |
@@ -344,12 +344,12 @@ gioco.audio.fade('music', 0.2, 0.4);
 
 `BeeTimer` counts seconds. `BeeTween` **writes** `x`, `alpha`, `scaleX`, `volume` every frame, with easing. `BeeTimeline` puts tweens, waits, and callbacks in sequence (or in parallel with `at`).
 
-`gioco.tweens` ticks every frame like the timers: scaled, it stops while paused; `unscaled: true` does not. `entity.alpha` (default 1) is applied in `drawEntity`.
+`game.tweens` ticks every frame like the timers: scaled, it stops while paused; `unscaled: true` does not. `entity.alpha` (default 1) is applied in `drawEntity`.
 
 ```javascript
-gioco.to(box, { x: 640, alpha: 1 }, { duration: 0.6, ease: 'backOut' });
+game.to(box, { x: 640, alpha: 1 }, { duration: 0.6, ease: 'backOut' });
 
-const cut = gioco.timeline()
+const cut = game.timeline()
     .to(logo, { scaleX: 1, scaleY: 1 }, { duration: 0.4, ease: 'backOut' })
     .wait(0.15)
     .to(logo, { y: 80 }, { duration: 0.35, ease: 'quadOut' })
@@ -362,12 +362,12 @@ const cut = gioco.timeline()
 
 | API | Contract |
 | --- | --- |
-| `gioco.to` / `from` / `fromTo` | one tween, overwrite on the same keys |
+| `game.to` / `from` / `fromTo` | one tween, overwrite on the same keys |
 | `ease` | a name (`quadOut`, `backOut`, `bounceOut`…) or a function `t => t` |
 | `yoyo` + `repeat` | out and back; each cycle without yoyo restarts from the initial snapshot (not from the final pose). `repeat: Infinity` = loop |
 | `timeline().to(..., { at })` | `at` is that item's absolute time; the tail cursor for the next `.to()` without `at` stays in series |
 | `timeline().call(fn, at)` / `set(target, props, at)` | zero-duration markers: they extend `duration` at least out to `at` (even on an empty timeline) |
-| `gioco.tweens.kill(target)` | stops the tweens on that object |
+| `game.tweens.kill(target)` | stops the tweens on that object |
 
 Accepted limits (not bugs): a child tween's `onComplete` does **not** fire during `seek()` — use `call()` or `timeline.onComplete`. The leftover `dt` past the end of a cycle is not recovered (no catch-up).
 
@@ -375,14 +375,14 @@ Accepted limits (not bugs): a child tween's `onComplete` does **not** fire durin
 
 ## 🖼 BeeLayer — a draw pipeline, not the entity array
 
-Order is no longer "however they sit in the array". `gioco.layers` is the pipeline: **background → world → ysort** in world space (under the camera), then **ui** in screen space *after* `restore`. HUD and world do not share the same pass.
+Order is no longer "however they sit in the array". `game.layers` is the pipeline: **background → world → ysort** in world space (under the camera), then **ui** in screen space *after* `restore`. HUD and world do not share the same pass.
 
 `BEE_LAYER` (physics) is a bitmask. `BeeLayer` / `BEE_DRAW` are render passes. Do not mix them.
 
 ```javascript
 entity.drawLayer = BEE_DRAW.YSORT;   // characters, trees
 label.drawLayer = BEE_DRAW.UI;       // BeeText is already ui
-gioco.layers.add('fx', { space: 'world', sort: 'stable', order: 25 });
+game.layers.add('fx', { space: 'world', sort: 'stable', order: 25 });
 ```
 
 Y-sort uses the feet (`y + height`) or `entity.sortY`. On a Y tie, collection order stays stable (whoever was collected first stays underneath).
@@ -403,10 +403,10 @@ Limit: children *without* their own `drawLayer` draw with the parent (a hat on t
 
 Levels, waves, and tilemap objects instantiate **the same recipe** with overrides (`x`, `y`, `hp`). `new BeeEnemy(...)` stays inside the type's factory, not in the game.
 
-`gioco.prefabs` is already on the engine. Built-in types: `entity`, `enemy`, `player`, `shooter`, `platform`, `collectible`, `text`. `gioco.spawn(name)` is the **pool**. `gioco.prefabs.spawn(name)` is the recipe.
+`game.prefabs` is already on the engine. Built-in types: `entity`, `enemy`, `player`, `shooter`, `platform`, `collectible`, `text`. `game.spawn(name)` is the **pool**. `game.prefabs.spawn(name)` is the recipe.
 
 ```javascript
-gioco.prefabs.define('slime', {
+game.prefabs.define('slime', {
     type: 'enemy',
     width: 32,
     height: 32,
@@ -418,10 +418,10 @@ gioco.prefabs.define('slime', {
     patrol: { minX: 80, maxX: 400 }
 });
 
-gioco.prefabs.spawn('slime', { x: 220, y: 348 });
-gioco.prefabs.spawnMany('slime', [[100, 80], [180, 80], { x: 260, y: 80, hp: 1 }]);
-gioco.prefabs.fromList([{ prefab: 'slime', x: 10, y: 20 }, { prefab: 'drone', x: 40, y: 20 }]);
-gioco.prefabs.fromObjects(map.layers[2].objects); // Tiled: type/name/properties
+game.prefabs.spawn('slime', { x: 220, y: 348 });
+game.prefabs.spawnMany('slime', [[100, 80], [180, 80], { x: 260, y: 80, hp: 1 }]);
+game.prefabs.fromList([{ prefab: 'slime', x: 10, y: 20 }, { prefab: 'drone', x: 40, y: 20 }]);
+game.prefabs.fromObjects(map.layers[2].objects); // Tiled: type/name/properties
 ```
 
 `extend` inherits another recipe. `setup(entity, spec, engine)` is the last hook. Custom fields live in `props`. Spawn does **not** mutate the recipe.
@@ -445,7 +445,7 @@ It falls at a fixed `speed` on **`worldY`** (not local `y`). Off the bottom of t
 ```javascript
 if (player.collidesWith(item)) item.collect(player);
 // or
-gioco.collisions.overlap('player', 'loot', (p, item) => item.collect(p));
+game.collisions.overlap('player', 'loot', (p, item) => item.collect(p));
 ```
 
 `collect` is a no-op if `destroyed` or `!active`. It calls `onCollect(item, collector)` and then `destroy()` (release if pooled, teardown otherwise). `gravity`/`vx`/`vy` stay 0: motion is only `speed`, `integrate()` does not move it. `recycle()` exists as a pool hook; today it is empty because `reset()` already rebuilds pose and speed on `acquire`.
@@ -493,12 +493,12 @@ Demo: `examples/player.html` — F changes mode, X attacks.
 
 ## 🧭 BeePathfinder — A* and flow field, not a straight chase
 
-`gioco.pathfinder` walks on `BeeGrid` / `BeeTilemap`. `0` is walkable (or a custom `walkable`). Tilemap solids use `isSolidTile`. `setBlocked` adds runtime obstacles (doors, bodies) and invalidates paths. `track` recomputes only when the goal or the version changes.
+`game.pathfinder` walks on `BeeGrid` / `BeeTilemap`. `0` is walkable (or a custom `walkable`). Tilemap solids use `isSolidTile`. `setBlocked` adds runtime obstacles (doors, bodies) and invalidates paths. `track` recomputes only when the goal or the version changes.
 
 ```javascript
-gioco.setGrid(new BeeGrid(25, 18, 32));
-const nav = gioco.pathfinder;
-nav.useTilemap(mappa);          // or useGrid / useCells
+game.setGrid(new BeeGrid(25, 18, 32));
+const nav = game.pathfinder;
+nav.useTilemap(map);          // or useGrid / useCells
 
 const path = nav.find(hunter, target);
 nav.follow(hunter, path, dt, hunter.speed);
@@ -523,10 +523,10 @@ Limit: this is not radius steering. An agent bigger than a cell has to be handle
 
 ## 🖥 BeeUI — Control, not a button on the canvas
 
-`gioco.ui` is a tree in **screen space**, after the camera `restore`. It stays alive while paused. Anchors match Godot `Control` / uGUI: fractions 0–1 plus a pixel offset. `BeeButton` stays the legacy entity widget; new menus use `BeeUIButton`.
+`game.ui` is a tree in **screen space**, after the camera `restore`. It stays alive while paused. Anchors match Godot `Control` / uGUI: fractions 0–1 plus a pixel offset. `BeeButton` stays the legacy entity widget; new menus use `BeeUIButton`.
 
 ```javascript
-const ui = gioco.ui;
+const ui = game.ui;
 ui.add(new BeeLabel({ text: 'SCORE', anchor: BEE_ANCHOR.TOP_LEFT, x: 16, y: 16, width: 200, height: 28 }));
 ui.add(new BeeLabel({ text: 'HP', anchor: BEE_ANCHOR.TOP_RIGHT, x: 16, y: 16, width: 120, height: 28 }));
 
@@ -536,8 +536,8 @@ const menu = new BeeStack({
     image: sliceSkin,
     slice: { left: 8, top: 8, right: 8, bottom: 8 }
 });
-menu.add(new BeeUIButton({ text: 'Riprendi', onClick: () => gioco.resume() }));
-menu.add(new BeeUIButton({ text: 'Lento', onClick: () => gioco.setTimeScale(0.25) }));
+menu.add(new BeeUIButton({ text: 'Resume', onClick: () => game.resume() }));
+menu.add(new BeeUIButton({ text: 'Slow', onClick: () => game.setTimeScale(0.25) }));
 ui.add(menu);
 ```
 
@@ -566,23 +566,23 @@ The engine **does not import** plugins. The contract is `src/plugins/PLUGIN_CONT
 import { BeeEngine } from 'beeengine';
 import { BeeLocale, BeeInventory, BeeDialogue, BeeQuest, BeePost } from 'beeengine/plugins';
 
-const gioco = new BeeEngine('testCanvas', 800, 600);
+const game = new BeeEngine('testCanvas', 800, 600);
 const locale = new BeeLocale({
     language: 'it',
     fallback: 'en',
     strings: {
-        it: { play: 'Gioca' },
+        it: { play: 'Play' },
         en: { play: 'Play', hint: 'Press start' }
     }
 });
-locale.attach(gioco);
-locale.t('play');   // Gioca
+locale.attach(game);
+locale.t('play');   // Play
 locale.t('hint');   // Press start (fallback)
 locale.t('ghost');  // ghost (the key stays visible, never "")
 
-const inventory = new BeeInventory({ slots: 1, equipSlots: ['hand'], engine: gioco });
+const inventory = new BeeInventory({ slots: 1, equipSlots: ['hand'], engine: game });
 inventory.defineItem('potion', {
-    name: 'Pozione',
+    name: 'Potion',
     maxStack: 5,
     consumable: true,
     onUse: () => true
@@ -590,32 +590,32 @@ inventory.defineItem('potion', {
 const drop = inventory.add('potion', 8); // { added: 5, left: 3 }
 inventory.use(0, null);
 
-const dialogue = new BeeDialogue({ engine: gioco, locale });
+const dialogue = new BeeDialogue({ engine: game, locale });
 dialogue.load({
     start: 'intro',
     nodes: [
-        { id: 'intro', speaker: 'Guida', textKey: 'hello', choices: [
-            { text: 'La mappa?', next: 'map' },
-            { text: 'Addio', next: null }
+        { id: 'intro', speaker: 'Guide', textKey: 'hello', choices: [
+            { text: 'The map?', next: 'map' },
+            { text: 'Goodbye', next: null }
         ] },
-        { id: 'map', speaker: 'Guida', text: 'Il villaggio è a est.' }
+        { id: 'map', speaker: 'Guide', text: 'The village is to the east.' }
     ]
 });
 // in the scene: scene.update → dialogue.handleInput(input); scene.draw → dialogue.draw(ctx)
 
-const quest = new BeeQuest({ engine: gioco, inventory, locale });
-quest.define('chiave', {
+const quest = new BeeQuest({ engine: game, inventory, locale });
+quest.define('key', {
     titleKey: 'quest_key',
     goals: [
-        { id: 'parla', type: 'flag', flag: 'parlato' },
-        { id: 'monete', type: 'count', target: 3 },
-        { id: 'segreto', optional: true }
+        { id: 'talk', type: 'flag', flag: 'talked' },
+        { id: 'coins', type: 'count', target: 3 },
+        { id: 'secret', optional: true }
     ],
     rewards: [{ type: 'item', id: 'potion' }]
 });
-quest.start('chiave');
-quest.setFlag('parlato', true);          // closes 'parla'
-quest.addProgress('chiave', 'monete');   // 1/3
+quest.start('key');
+quest.setFlag('talked', true);          // closes 'talk'
+quest.addProgress('key', 'coins');      // 1/3
 quest.onChange((ev) => { /* start, goal, progress, done, fail, reset, flag, reward, ... */ });
 ```
 
@@ -640,9 +640,9 @@ The manager is the only owner of the entity **tick**. Entity **drawing** belongs
 | `scene.lateUpdate` | after the same frame's entity tick (`consumeAttack`, reactions) |
 | `remove(name)` | sweep + removes it from the Map |
 | `persistEntities: true` | leaving does not destroy entities |
-| `gioco.addEntity` | if there is a current scene, it goes there, not into `engine.entities` |
+| `game.addEntity` | if there is a current scene, it goes there, not into `engine.entities` |
 
-`gioco.setScene(name)` calls `destroy()` on every entry in `engine.entities` (the body leaves the world; pooled objects return to the stack), then empties the array and calls `scenes.change`. Without that loop the body stayed in the world — a silent leak.
+`game.setScene(name)` calls `destroy()` on every entry in `engine.entities` (the body leaves the world; pooled objects return to the stack), then empties the array and calls `scenes.change`. Without that loop the body stayed in the world — a silent leak.
 
 `engine.destroy()` calls `scenes.destroy()` (exit the current one, sweep all of them, empty Map). It detaches resize, audio unlock, `BeeInput`, and the joystick.
 
@@ -653,13 +653,13 @@ The manager is the only owner of the entity **tick**. Entity **drawing** belongs
 A reusable scene: `enter` / `exit` / `update` / `draw`. The target is never hardcoded.
 
 ```javascript
-gioco.scenes.add('menu', new BeeMenuScene({
+game.scenes.add('menu', new BeeMenuScene({
     title: 'BEE ENGINE',
     subtitle: 'PLATFORM & ACTION',
     next: 'main',
     items: [
-        { label: 'Gioca', next: 'main' },
-        { label: 'Esci', onSelect: () => window.close() }
+        { label: 'Play', next: 'main' },
+        { label: 'Quit', onSelect: () => window.close() }
     ]
 }));
 ```
@@ -705,7 +705,7 @@ ctx.restore();
   <p><i>⚖ BeeRigidBody + BeePhysicsWorld: scene gravity, mass, impulses.</i></p>
 </div>
 
-`BeeEntity` stays data. `BeeTransform` stays geometry. Physics lives in `gioco.physics` (`BeePhysicsWorld`): scene gravity, mass, impulses, layer/mask, box/circle/capsule shapes. `BeeCollisionSystem` is **not** this: it is still the group AABB solver for the platformer.
+`BeeEntity` stays data. `BeeTransform` stays geometry. Physics lives in `game.physics` (`BeePhysicsWorld`): scene gravity, mass, impulses, layer/mask, box/circle/capsule shapes. `BeeCollisionSystem` is **not** this: it is still the group AABB solver for the platformer.
 
 The loop calls `time.consumeFixedSteps` → `physics.step`. If the entity has a `body`, `integrate()` does not move it on its own. `query`, `queryPoint`, and `queryRadius` rebuild the hash from active bodies and keep only the real AABB, even if `step` has never run. `onEndOverlap` closes the pair even when a body leaves the world (`remove`, or a `destroyed` entity) with the overlap still open.
 
@@ -718,7 +718,7 @@ The loop calls `time.consumeFixedSteps` → `physics.step`. If the entity has a 
 
 ```javascript
 const body = entity.addRigidBody({
-    world: gioco.physics,
+    world: game.physics,
     type: 'dynamic',
     mass: 2,
     shape: BeeRigidBody.circle(18),
@@ -727,18 +727,18 @@ const body = entity.addRigidBody({
 });
 body.applyImpulse(0, -420);
 
-gioco.physics.gravityY = 980;
-gioco.physics.onBeginOverlap = (a, b) => { /* trigger or sensor */ };
+game.physics.gravityY = 980;
+game.physics.onBeginOverlap = (a, b) => { /* trigger or sensor */ };
 ```
 
 Click in the demo: an impulse toward the pointer. F2 Ladybug draws the body shape, not only the rectangle.
 
 ## 🗺 BeeSpatialHash — who is near this AABB?
 
-n² pairs explode with dozens of bullets. `BeeSpatialHash` is a cell index (not a quadtree: gameplay bodies are a similar size, the hash is more stable). `gioco.physics.hash` is rebuilt every `step`. `gioco.spatial` is the same index, for gameplay queries.
+n² pairs explode with dozens of bullets. `BeeSpatialHash` is a cell index (not a quadtree: gameplay bodies are a similar size, the hash is more stable). `game.physics.hash` is rebuilt every `step`. `game.spatial` is the same index, for gameplay queries.
 
 ```javascript
-const hits = gioco.physics.queryRadius(x, y, 80);
+const hits = game.physics.queryRadius(x, y, 80);
 for (let i = 0; i < hits.length; i++) {
     hits[i].applyImpulse(0, -300);   // explosion
 }
@@ -750,17 +750,17 @@ for (let i = 0; i < hits.length; i++) {
 
 Create/destroy of bullets and particles is the most common GC hitch on Canvas. `BeePool` preallocates, `acquire`/`release`, and resets state. If the pool is full, it reuses the oldest object still in use (`reclaim`). `entity.destroy()` on a pooled object puts it back on the stack: it does not tear down transform/body.
 
-`gioco.bullets` is the default pool (32 prewarm, max 256). `BeeEnemyShooter` uses it. `BeeParticleSystem` has an internal pool (`particlePool`) and compacts the live array without `filter`. `getWorldAABB` encloses live particles (center ± `size`); with no particles the side is 0, so `drawEntity` does not drop them on the entity's 32×32 box. `emit` with an invalid count or a `destroyed` system does not acquire. Non-finite `dt` or `<= 0` does not move them. `destroy` / `dispose` empty the pool and the array. Test: `node scripts/test-beeparticlesystem.mjs`.
+`game.bullets` is the default pool (32 prewarm, max 256). `BeeEnemyShooter` uses it. `BeeParticleSystem` has an internal pool (`particlePool`) and compacts the live array without `filter`. `getWorldAABB` encloses live particles (center ± `size`); with no particles the side is 0, so `drawEntity` does not drop them on the entity's 32×32 box. `emit` with an invalid count or a `destroyed` system does not acquire. Non-finite `dt` or `<= 0` does not move them. `destroy` / `dispose` empty the pool and the array. Test: `node scripts/test-beeparticlesystem.mjs`.
 
 ```javascript
-const colpo = gioco.bullets.acquire(x, y, 0, 280, 10, 10);
-gioco.addEntity(colpo);
-colpo.destroy();   // release, not teardown
+const shot = game.bullets.acquire(x, y, 0, 280, 10, 10);
+game.addEntity(shot);
+shot.destroy();   // release, not teardown
 
 const fx = new BeeParticleSystem({ x, y, initial: 64, max: 256 });
 fx.emit(24, { color: '#ffcc66' });
 
-gioco.createPool('spark', {
+game.createPool('spark', {
     create: () => ({ life: 0 }),
     reset: (item, life) => { item.life = life; },
     initial: 16,
@@ -775,7 +775,7 @@ gioco.createPool('spark', {
 | `inUse` | live objects |
 | `size` | available + inUse (does not grow past `max`) |
 
-`gioco.spawn('bullet', x, y, vx, vy)` = acquire + `addEntity`.
+`game.spawn('bullet', x, y, vx, vy)` = acquire + `addEntity`.
 
 ## 💾 BeeSave — DTO persistence, not a bare `setItem`
 
@@ -790,17 +790,17 @@ gioco.createPool('spark', {
 | `configure({ namespace, version, migrate })` | once at startup: isolates saves on the same domain |
 
 ```javascript
-gioco.save.configure({ namespace: 'orbit', version: 2, migrate(data, from) {
+game.save.configure({ namespace: 'orbit', version: 2, migrate(data, from) {
     if (from < 2) return { score: data.score ?? 0, lives: 3 };
     return data;
 }});
 
-const slot = gioco.save.readSlot(0);
+const slot = game.save.readSlot(0);
 if (slot.status === 'missing') { /* first launch */ }
 if (slot.status === 'corrupt') { /* repair or wipe, do not treat it as a new game */ }
 if (slot.ok) { apply(slot.value); }
 
-gioco.save.save('settings', { muted: true });   // flat DTO
+game.save.save('settings', { muted: true });   // flat DTO
 // BeeSave.save('p', player) → rejected: no live entities
 ```
 
@@ -839,10 +839,10 @@ Private Safari / missing storage: in-memory session fallback (`fallback: 'memory
 The three overlay buttons do the same thing. Freeze stops `dt` but the loop keeps drawing: you can inspect hitboxes while the sim is still.
 
 ```javascript
-const gioco = new BeeEngine('testCanvas', 800, 600);
-gioco.enableLadybug();          // visible; F2 hides it
-// or: gioco.debug.toggle();
-gioco.start();
+const game = new BeeEngine('testCanvas', 800, 600);
+game.enableLadybug();          // visible; F2 hides it
+// or: game.debug.toggle();
+game.start();
 ```
 
 <div align="center">
@@ -856,36 +856,36 @@ gioco.start();
 import { BeeEngine, BeeVirtualDPad, BeeTouchButton } from 'beeengine';
 
 // 1. Create the engine
-const gioco = new BeeEngine("testCanvas", 800, 600);
-gioco.enableAutoResize(800, 600, 100);
+const game = new BeeEngine("testCanvas", 800, 600);
+game.enableAutoResize(800, 600, 100);
 
 // 2. Enable the built-in mobile controls (v2.2)
-gioco.enableJoystick();
+game.enableJoystick();
 
 // Optional custom D-pad and touch buttons
 const dPad = new BeeVirtualDPad({
-    canvas: gioco.canvas,
+    canvas: game.canvas,
     x: 100,
     y: 500,
     size: 120,
     eightWay: false
 });
 
-const pulsanteSalto = new BeeTouchButton({
-    canvas: gioco.canvas,
+const jumpButton = new BeeTouchButton({
+    canvas: game.canvas,
     x: 700,
     y: 500,
     radius: 35,
-    label: "SALTA"
+    label: "JUMP"
 });
 
 // 3. Collision rules
-gioco.collisions.setGroup('solidi', piattaforme);
-gioco.collisions.setGroup('giocatore', [giocatore]);
-gioco.collisions.solid('giocatore', 'solidi');
+game.collisions.setGroup('solids', platforms);
+game.collisions.setGroup('player', [player]);
+game.collisions.solid('player', 'solids');
 
 // 4. Start the game loop
-gioco.start();
+game.start();
 ```
 
 ---

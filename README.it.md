@@ -784,7 +784,7 @@ gioco.createPool('spark', {
 | `load(key, fallback)` | valore se `ok` (anche `null` salvato); missing → fallback |
 | `exists(key)` | record **valido**; un blob corrotto è `false` |
 | `has(key)` | chiave presente sul disco, anche se rotta |
-| `configure({ namespace, version, migrate })` | una volta all'avvio: isola i denti sullo stesso dominio |
+| `configure({ namespace, version, migrate })` | una volta all'avvio: isola i dati sullo stesso dominio |
 
 ```javascript
 gioco.save.configure({ namespace: 'orbit', version: 2, migrate(data, from) {
