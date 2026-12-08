@@ -18,7 +18,7 @@ BeeEngine has official plugins (Dialogue, Quest, Post, Inventory, Locale…).
 - 📜 [Plugin contract](src/plugins/PLUGIN_CONTRACT.md): the rules every plugin follows
 
 <p align="center">
-  <img src="https://beeenginejs.com/wp-content/uploads/2026/10/bee-animated.gif" alt="BeeEngine Logo" width="900" />
+  <img src="https://beeenginejs.com/wp-content/uploads/2026/12/beeengine-npm2.gif" alt="BeeEngine Logo" width="900" />
 </p>
 
 
