@@ -4,7 +4,7 @@ import { BeeTransform, BEE_TRANSFORM_DEFAULTS } from './BeeTransform.js';
 
 /**
  * Parametri cinematici di default. Niente magic number sparsi nel solver:
- * ogni entità può sovrascriverli in costruzione o a runtime.
+ * every entity can override them in the constructor or at runtime.
  */
 export const BEE_ENTITY_DEFAULTS = Object.freeze({
     width: 32,

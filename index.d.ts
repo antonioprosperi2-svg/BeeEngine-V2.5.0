@@ -225,7 +225,7 @@ export declare class BeeEntity {
   drawLayer: string | null;
   /** Override y-sort (piedi). Se null usa `y + height`. */
   sortY: number | null;
-  /** Nome della ricetta BeePrefab che ha creato l'entity, se c'è. */
+  /** Name of the BeePrefab recipe that created the entity, if any. */
   prefab?: string | null;
   readonly children: BeeEntity[];
 
@@ -373,19 +373,19 @@ export declare class BeeCamera {
   target: BeeEntity | BeeRect | { x?: number; y?: number; worldX?: number; worldY?: number; width?: number; height?: number; destroyed?: boolean } | null;
   /**
    * Fattore di inseguimento.
-   * `<= 0` o `>= 1` aggancia subito (`follow(target, 0)` è lo snap).
-   * Tra 0 e 1 è un lerp sul `dt` (stesso feeling a 30 e 60 fps).
+   * `<= 0` or `>= 1` snaps immediately (`follow(target, 0)` is the snap).
+   * Between 0 and 1 it is a lerp on `dt` (the same feel at 30 and 60 fps).
    */
   smooth: number;
 
   constructor(canvasWidth?: number, canvasHeight?: number);
 
-  /** Aggiorna `w`/`h` solo se il numero è finito e `> 0`, poi riallinea ai bounds. */
+  /** Updates `w`/`h` only when the number is finite and `> 0`, then realigns to the bounds. */
   setSize(width: number, height: number): this;
   /**
    * Limiti mondo. `null` li toglie.
    * Applica il clamp subito, anche senza target.
-   * Numero non finito o lato negativo: non cambia i bounds già impostati.
+   * A non-finite number or a negative side: does not change bounds already set.
    * `Math.round(x/y)` resta dentro il lato, come `apply`.
    */
   setBounds(x: number | null, y?: number, width?: number, height?: number): this;
@@ -397,11 +397,11 @@ export declare class BeeCamera {
     target: BeeCamera["target"],
     smooth?: number
   ): this;
-  /** `true` se questa è `gioco.camera`: un `update` a mano diventa no-op. */
+  /** `true` when this is `gioco.camera`: a manual `update` becomes a no-op. */
   host(on: boolean): this;
   /**
    * Un passo di inseguimento. `dt <= 0`, target assente o `destroyed`: non segue, ma riallinea ai bounds.
-   * Se è hosted, solo il loop (`fromHost === true`) la muove.
+   * When hosted, only the loop (`fromHost === true`) moves it.
    */
   update(dt: number, fromHost?: boolean): this;
   /** Trasla il canvas di `-Math.round(x/y)`. Senza `ctx` esce. */
@@ -433,7 +433,7 @@ export declare class BeeCollisionSystem {
   add(name: string, entity: object): this;
   remove(name: string, entity: object): this;
   solid(moversGroup: string, solidsGroup: string): this;
-  /** Stesso gruppo: una volta per coppia, mai un'entità contro se stessa. */
+  /** Same group: once per pair, never an entity against itself. */
   overlap(groupA: string, groupB: string, callback: BeeOverlapCallback): this;
   run(): void;
 }
@@ -565,7 +565,7 @@ export interface BeePrefabSpec {
 }
 
 /**
- * Fabbrica da dati. Non è `new BeeEnemy(...)` sparso nel gioco.
+ * A factory from data. Not a `new BeeEnemy(...)` scattered through the game.
  */
 export declare class BeePrefab {
   engine: BeeEngine | null;
@@ -876,7 +876,7 @@ export declare class BeeBullet extends BeeEntity {
   ): this;
   recycle(): void;
   update(dt: number, input?: BeeInput, engine?: BeeEngine): void;
-  /** Senza ctx non disegna. La texture è un'immagine di assets.getImage. */
+  /** Without ctx it does not draw. The texture is an image from assets.getImage. */
   draw(ctx: CanvasRenderingContext2D | null | undefined, engine?: BeeEngine): void;
 }
 
@@ -985,9 +985,9 @@ export declare class BeeText extends BeeEntity {
   draw(ctx: CanvasRenderingContext2D | null): void;
 
   /**
-   * Barra in alto. Dopo `save`, `textBaseline` è `alphabetic`.
+   * Bar at the top. After `save`, `textBaseline` is `alphabetic`.
    * `score` non finito vale 0; il segno sta davanti al pad (`-00003`).
-   * `lives` non finito vale 0, altrimenti è un intero ≥ 0. Da 0 a 32 ripete l'icona; sopra scrive il numero.
+   * Non-finite `lives` counts as 0, otherwise an integer ≥ 0. From 0 to 32 it repeats the icon; above that it writes the number.
    */
   static drawHUD(
     ctx: CanvasRenderingContext2D | null,
@@ -1018,7 +1018,7 @@ export declare class BeeTilemap extends BeeEntity {
   solidTiles: number[];
   tileset: CanvasImageSource | null;
   tilesetColumns: number;
-  /** Seguono `tiles`. `cols` è la riga più lunga. */
+  /** Follows `tiles`. `cols` is the longest row. */
   readonly rows: number;
   readonly cols: number;
 
@@ -1026,7 +1026,7 @@ export declare class BeeTilemap extends BeeEntity {
 
   /** Rettangolo dell'intera mappa. Vuota o `tileSize` non valido: width e height 0. */
   getWorldAABB(): BeeRect;
-  /** Cella mancante o `undefined`: 0. Fuori mappa: `null`. 0 è vuoto. */
+  /** Missing cell or `undefined`: 0. Off the map: `null`. 0 is empty. */
   getTile(col: number, row: number): number | null;
   worldToTile(px: number, py: number): { col: number; row: number };
   /** Lo legge il pathfinder. 0 e le celle fuori non sono solide. */
@@ -1082,7 +1082,7 @@ export declare class BeeSprite {
   framesPerRow: number;
   /** Frame nel ciclo. Se omesso vale `framesPerRow` (una riga). */
   frameCount: number;
-  /** Frame al secondo. Default 8. `dt` è in secondi. */
+  /** Frames per second. Default 8. `dt` is in seconds. */
   speed: number;
   frame: number;
 
@@ -1164,7 +1164,7 @@ export interface BeePathfinderOptions {
 }
 
 /**
- * A* + flow field su griglia/tilemap. Non è chase in linea retta.
+ * A* + flow field on a grid/tilemap. Not a straight-line chase.
  */
 export declare class BeePathfinder {
   diagonal: boolean;
@@ -1840,7 +1840,7 @@ export declare class BeeJoystick {
 }
 
 export interface BeeTouchControlsButton {
-  /** Tasto principale. Per `action` è `'Space'`. */
+  /** Primary key. For `action` it is `'Space'`. */
   key: string;
   /** Tutti i tasti che il pulsante accende (`action`: `['Space', ' ']`). */
   keys: string[];
@@ -1869,7 +1869,7 @@ export declare class BeeTouchControls {
 
   /**
    * Cambia i tasti di un pulsante (`'left'`, `'right'`, `'up'`, `'down'`, `'action'`).
-   * `keys` è un array non vuoto di stringhe non vuote; il primo diventa `key`.
+   * `keys` is a non-empty array of non-empty strings; the first one becomes `key`.
    * Pulsante sconosciuto o array non valido: non fa niente. Rilascia prima i tasti
    * che il pulsante sta tenendo.
    */
@@ -1882,7 +1882,7 @@ export declare class BeeTouchControls {
   handleTouchEnd(e: TouchEvent): void;
   /** Senza `ctx` esce in silenzio. */
   draw(ctx: CanvasRenderingContext2D | null | undefined): void;
-  /** Toglie i listener, rilascia i tasti tenuti e svuota `activeTouches`. Si può chiamare più volte. */
+  /** Removes listeners, releases held keys, and clears `activeTouches`. Safe to call more than once. */
   destroy(): void;
 }
 
@@ -1890,7 +1890,7 @@ export declare class BeeSpriteSheet {
   image: CanvasImageSource | null;
   frameWidth: number;
   frameHeight: number;
-  /** Se l'opzione manca vale 1. `0` e `NaN` restano così e `drawFrame` non disegna. */
+  /** When the option is missing it is 1. `0` and `NaN` stay as they are and `drawFrame` does not draw. */
   framesPerRow: number;
   offsetX: number;
   offsetY: number;
@@ -2030,8 +2030,8 @@ export interface BeeLayerInfo {
 }
 
 /**
- * Pipeline di disegno. Non è {@link BEE_LAYER} (bitmask fisica).
- * background / world / ysort stanno sotto la camera; ui è spazio schermo.
+ * Draw pipeline. This is not {@link BEE_LAYER} (the physics bitmask).
+ * background / world / ysort sit under the camera; ui is screen space.
  */
 export declare class BeeLayer {
   readonly size: number;
@@ -2073,14 +2073,14 @@ export declare class BeeVirtualDPad {
   radius: number;
   eightWay: boolean;
   state: { up: boolean; down: boolean; left: boolean; right: boolean };
-  /** `true` finché il dito che ha preso il pad è giù, anche nella zona morta. */
+  /** `true` while the finger that grabbed the pad is down, even in the dead zone. */
   isPressed: boolean;
   /** Il pointer proprietario, oppure `null`. */
   pointerId: number | null;
 
   /**
    * Lancia `BeeVirtualDPad: canvas required`, oppure un errore se `x`, `y` non sono numeri
-   * finiti o `size` non è un numero finito maggiore di 0.
+   * finite, or `size` is not a finite number greater than 0.
    */
   constructor(options: {
     canvas: HTMLCanvasElement;
@@ -2096,7 +2096,7 @@ export declare class BeeVirtualDPad {
   resetState(): void;
   /** Senza ctx non disegna. */
   render(ctx: CanvasRenderingContext2D | null | undefined): void;
-  /** Toglie i listener e azzera lo stato. Si può chiamare più volte. */
+  /** Removes the listeners and clears state. Safe to call more than once. */
   destroy(): void;
 }
 
@@ -2343,7 +2343,7 @@ export declare class BeeInventory implements BeePlugin {
   constructor(options?: BeeInventoryOptions);
   attach(engine: BeeEngine): this;
   detach(): this;
-  /** Id vuoto o già definito: lancia. */
+  /** Empty or already defined id: throws. */
   defineItem(id: string, def?: BeeItemDef): this;
   /** Riempie gli stack esistenti, poi gli slot vuoti. Senza spazio `left > 0`. */
   add(id: string, qty?: number): { added: number; left: number };
@@ -2372,7 +2372,7 @@ export declare class BeeInventory implements BeePlugin {
 export interface BeeDialogueChoice {
   /** Testo letterale (se manca si usa `textKey`). */
   text?: string;
-  /** Chiave `BeeLocale`, risolta solo se c'è un locale. */
+  /** `BeeLocale` key, resolved only when a locale is present. */
   textKey?: string;
   /** Id del nodo successivo; omesso o `null` chiude il dialogo dopo la scelta. */
   next?: string | null;
@@ -2410,7 +2410,7 @@ export interface BeeDialogueOptions {
   cancelKey?: string | null;
 }
 
-/** Nodo corrente con speaker, testo e scelte già risolti. */
+/** Current node with speaker, text, and choices already resolved. */
 export interface BeeDialogueView {
   id: string;
   speaker?: string;
@@ -2455,11 +2455,11 @@ export declare class BeeDialogue implements BeePlugin {
   detach(): this;
   /** Id duplicato, nodo senza id o albero malformato: lancia. `null` svuota. Chiude un dialogo aperto (`'reload'`). */
   load(tree: BeeDialogueTree | null): this;
-  /** Già aperto: restart pulito (`end` con `'restart'`, poi `start`). Nodo sconosciuto: `false`. */
+  /** Already open: a clean restart (`end` with `'restart'`, then `start`). Unknown node: `false`. */
   start(nodeId?: string): boolean;
-  /** Solo su nodo lineare. Con scelte è `false` e avvisa. */
+  /** Linear nodes only. With choices it is `false` and warns. */
   advance(): boolean;
-  /** Solo su nodo con scelte. Indice fuori range è `false` e avvisa. */
+  /** Choice nodes only. An index out of range is `false` and warns. */
   choose(index: number): boolean;
   close(reason?: string): this;
   isOpen(): boolean;
@@ -2485,7 +2485,7 @@ export interface BeeQuestReward {
   type: string;
   /** `'item'`: id oggetto. `'flag'`: chiave del flag. */
   id?: string;
-  /** `'item'`: quantità (default 1). */
+  /** `'item'`: quantity (default 1). */
   qty?: number;
   /** `'flag'`: valore da scrivere (default `true`). */
   value?: unknown;
@@ -2495,7 +2495,7 @@ export interface BeeQuestReward {
 export interface BeeQuestGoal {
   /** Non vuoto, unico dentro la quest. */
   id: string;
-  /** Aperto. Default `'manual'`. v1: `'manual' | 'flag' | 'count'`, più i tipi di `defineGoalType`. */
+  /** Open. Default `'manual'`. v1: `'manual' | 'flag' | 'count'`, plus types from `defineGoalType`. */
   type?: string;
   label?: string;
   /** Chiave `BeeLocale`. */
@@ -2569,7 +2569,7 @@ export interface BeeQuestGoalView {
   /** Solo `count`. */
   progress?: number;
   target?: number;
-  /** `data` del goal più i suoi campi sconosciuti. */
+  /** The goal's `data` plus its unknown fields. */
   data: Record<string, unknown>;
 }
 
@@ -2604,7 +2604,7 @@ export declare class BeeQuest implements BeePlugin {
 
   constructor(options?: BeeQuestOptions);
   attach(engine: BeeEngine): this;
-  /** Non azzera definizioni né stato. */
+  /** Does not clear definitions or state. */
   detach(): this;
   /** Id duplicato, goal senza id o duplicato, `flag` senza `flag`, `equals` con `min`, `count` senza `target`: lancia. */
   define(id: string, def: BeeQuestDef): this;
@@ -2665,7 +2665,7 @@ export declare class BeePost implements BeePlugin {
   attach(engine: BeeEngine): this;
   /** Toglie `'post'` dal registro e ferma gli effetti. */
   detach(): this;
-  /** Un fade in corso riparte dall'alpha già raggiunta. Durata `<= 0`: scatta. */
+  /** A fade already running starts again from the alpha already reached. Duration `<= 0`: snaps. */
   fadeTo(alpha: number, dur?: number): this;
   /** Un flash in corso viene sostituito. */
   flash(color: string, dur?: number): this;
@@ -2680,7 +2680,7 @@ export declare class BeePost implements BeePlugin {
    */
   setPalette(map: Record<string, string> | null): this;
   update(dt: number): this;
-  /** Senza `ctx` non disegna. La palette, se attiva, legge i pixel già disegnati. */
+  /** Without `ctx` it does not draw. The palette, when on, reads pixels already drawn. */
   draw(ctx: CanvasRenderingContext2D | null | undefined): this;
   /** Senza `ctx` esce. Non salva lo stato del contesto. */
   applyShake(ctx: CanvasRenderingContext2D | null | undefined): this;

@@ -211,7 +211,7 @@ export class BeePrefab {
     }
 
     spawnMany(name, spots) {
-        if (!Array.isArray(spots)) throw new Error('BeePrefab.spawnMany: serve un array di posizioni');
+        if (!Array.isArray(spots)) throw new Error('BeePrefab.spawnMany: expected an array of positions');
         const out = [];
         for (let i = 0; i < spots.length; i++) {
             const spot = spots[i];
@@ -225,13 +225,13 @@ export class BeePrefab {
     }
 
     fromList(items, fallbackName = null) {
-        if (!Array.isArray(items)) throw new Error('BeePrefab.fromList: serve un array');
+        if (!Array.isArray(items)) throw new Error('BeePrefab.fromList: expected an array');
         const out = [];
         for (let i = 0; i < items.length; i++) {
             const item = items[i];
             if (!item || typeof item !== 'object') continue;
             const id = item.prefab || fallbackName;
-            if (!id) throw new Error('BeePrefab.fromList: manca prefab');
+            if (!id) throw new Error('BeePrefab.fromList: missing prefab');
             const override = cloneSpec(item);
             delete override.prefab;
             out.push(this.spawn(id, override));
@@ -244,7 +244,7 @@ export class BeePrefab {
      * I tipi senza ricetta si saltano (decorazioni), salvo `strict: true`.
      */
     fromObjects(objects, options = {}) {
-        if (!Array.isArray(objects)) throw new Error('BeePrefab.fromObjects: serve un array');
+        if (!Array.isArray(objects)) throw new Error('BeePrefab.fromObjects: expected an array');
         const key = options.prefabKey || 'prefab';
         const out = [];
         for (let i = 0; i < objects.length; i++) {
@@ -253,7 +253,7 @@ export class BeePrefab {
             const props = tiledProps(obj);
             const id = obj[key] || props.prefab || obj.type || obj.name;
             if (!id || !this.has(id)) {
-                if (options.strict) throw new Error(`BeePrefab.fromObjects: ricetta sconosciuta: ${id}`);
+                if (options.strict) throw new Error(`BeePrefab.fromObjects: unknown recipe: ${id}`);
                 continue;
             }
             out.push(this.spawn(id, {
@@ -271,9 +271,9 @@ export class BeePrefab {
     #resolve(name, seen = new Set()) {
         const id = String(name ?? '');
         if (!this.#recipes.has(id)) {
-            throw new Error(`BeePrefab: ricetta sconosciuta: ${id}`);
+            throw new Error(`BeePrefab: unknown recipe: ${id}`);
         }
-        if (seen.has(id)) throw new Error(`BeePrefab: ciclo in extend: ${id}`);
+        if (seen.has(id)) throw new Error(`BeePrefab: cycle in extend: ${id}`);
         seen.add(id);
         const recipe = this.#recipes.get(id);
         if (!recipe.extend) return cloneSpec(recipe);
@@ -288,13 +288,13 @@ export class BeePrefab {
         if (spec.pool) {
             const engine = this.engine;
             const pool = engine && typeof engine.pool === 'function' ? engine.pool(spec.pool) : null;
-            if (!pool) throw new Error(`BeePrefab.spawn: pool mancante: ${spec.pool}`);
+            if (!pool) throw new Error(`BeePrefab.spawn: missing pool: ${spec.pool}`);
             return pool.acquire(spec);
         }
 
         const factory = spec.create || spec.class || this.#lookupType(spec.type);
         if (!factory) {
-            throw new Error('BeePrefab.spawn: manca type/class/create');
+            throw new Error('BeePrefab.spawn: missing type/class/create');
         }
 
         const x = asNumber(spec.x, 0);
@@ -307,17 +307,17 @@ export class BeePrefab {
         }
         if (typeof factory === 'function') {
             const made = factory(spec, this.engine);
-            if (!made) throw new Error('BeePrefab.spawn: factory ha restituito vuoto');
+            if (!made) throw new Error('BeePrefab.spawn: factory returned nothing');
             return made;
         }
-        throw new Error('BeePrefab.spawn: type non è una factory');
+        throw new Error('BeePrefab.spawn: type is not a factory');
     }
 
     #lookupType(type) {
         if (typeof type === 'function') return type;
         if (typeof type === 'string' && type) {
             const found = this.#types.get(type);
-            if (!found) throw new Error(`BeePrefab.spawn: type sconosciuto: ${type}`);
+            if (!found) throw new Error(`BeePrefab.spawn: unknown type: ${type}`);
             return found;
         }
         return this.#types.get('entity') || BeeEntity;

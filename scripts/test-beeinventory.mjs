@@ -180,7 +180,7 @@ function warnsOf(fn) {
         equipment: { hand: null }
     }));
     assert(unknown.messages.some((line) => line.includes('ghost')), 'id sconosciuto avvisa');
-    assert(unknown.messages.some((line) => line.toLowerCase().includes('eccesso') || line.includes('3')), 'voci in più avvisano');
+    assert(unknown.messages.some((line) => line.toLowerCase().includes('extra') || line.includes('3')), 'voci in più avvisano');
     assert(copy.get(0) === null, 'id sconosciuto saltato');
     assert(copy.get(1).id === 'potion' && copy.get(1).qty === 2, 'la voce valida resta al suo indice');
     assert(copy.list().length === 2, 'le eccedenti non allungano gli slot');

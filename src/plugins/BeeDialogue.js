@@ -81,7 +81,7 @@ export class BeeDialogue {
             return this;
         }
         if (typeof tree !== 'object' || !tree.nodes || typeof tree.nodes !== 'object') {
-            throw new Error('BeeDialogue.load: serve un albero con nodes');
+            throw new Error('BeeDialogue.load: expected a tree with nodes');
         }
 
         const next = new Map();
@@ -103,7 +103,7 @@ export class BeeDialogue {
             if (wanted && next.has(wanted)) {
                 start = wanted;
             } else {
-                if (wanted) console.warn(`BeeDialogue.load: start sconosciuto: ${wanted}, uso il primo nodo`);
+                if (wanted) console.warn(`BeeDialogue.load: unknown start: ${wanted}, using the first node`);
                 start = next.keys().next().value;
             }
         }
@@ -115,13 +115,13 @@ export class BeeDialogue {
     }
 
     /**
-     * Apre dal nodo indicato o da `tree.start`. Già aperto: restart pulito
-     * (`end` con reason 'restart', poi `start`).
+     * Opens at the given node or at `tree.start`. Already open: a clean restart
+     * (`end` with reason 'restart', then `start`).
      */
     start(nodeId) {
         const id = nodeId == null ? this.#start : str(nodeId);
         if (!id || !this.#nodes.has(id)) {
-            console.warn(`BeeDialogue.start: nodo sconosciuto: ${id || '(nessun albero)'}`);
+            console.warn(`BeeDialogue.start: unknown node: ${id || '(no tree)'}`);
             return false;
         }
         if (this.#open) this.close('restart');
@@ -142,7 +142,7 @@ export class BeeDialogue {
         const node = this.#nodes.get(this.#currentId);
         if (!node) return false;
         if (node.choices) {
-            console.warn(`BeeDialogue.advance: "${node.id}" ha scelte, usa choose(index)`);
+            console.warn(`BeeDialogue.advance: "${node.id}" has choices, use choose(index)`);
             return false;
         }
         const from = node.id;
@@ -156,11 +156,11 @@ export class BeeDialogue {
         const node = this.#nodes.get(this.#currentId);
         if (!node) return false;
         if (!node.choices) {
-            console.warn(`BeeDialogue.choose: "${node.id}" non ha scelte, usa advance()`);
+            console.warn(`BeeDialogue.choose: "${node.id}" has no choices, use advance()`);
             return false;
         }
         if (!Number.isInteger(index) || index < 0 || index >= node.choices.length) {
-            console.warn(`BeeDialogue.choose: indice fuori range: ${index}`);
+            console.warn(`BeeDialogue.choose: index out of range: ${index}`);
             return false;
         }
         const choice = node.choices[index];
@@ -189,7 +189,7 @@ export class BeeDialogue {
         return this.#open ? this.#currentId : null;
     }
 
-    /** Copia del nodo corrente con speaker, testo e scelte già risolti. */
+    /** Copy of the current node with speaker, text, and choices already resolved. */
     current() {
         if (!this.#open) return null;
         const node = this.#nodes.get(this.#currentId);
@@ -230,15 +230,15 @@ export class BeeDialogue {
         } else if (typeof locale.t === 'function') {
             this.#locale = locale;
         } else {
-            console.warn('BeeDialogue.setLocale: serve un oggetto con t(key)');
+            console.warn('BeeDialogue.setLocale: expected an object with t(key)');
         }
         return this;
     }
 
     /**
-     * Da chiamare in scene.update. Con scelte: frecce su/giù evidenziano, Digit1..9 scelgono,
-     * lineAdvanceKey conferma l'evidenziata. Senza scelte: lineAdvanceKey avanza.
-     * Fa una sola azione per chiamata.
+     * Call this from scene.update. With choices: up/down arrows highlight, Digit1..9 pick,
+     * lineAdvanceKey confirms the highlight. Without choices: lineAdvanceKey advances.
+     * One action per call.
      */
     handleInput(input) {
         if (!this.#open || !input || typeof input.wasPressed !== 'function') return this;
@@ -373,7 +373,7 @@ export class BeeDialogue {
      */
     fromJSON(data) {
         if (!data || typeof data !== 'object') {
-            console.warn('BeeDialogue.fromJSON: dati non validi');
+            console.warn('BeeDialogue.fromJSON: invalid data');
             return this;
         }
 
@@ -392,7 +392,7 @@ export class BeeDialogue {
         }
 
         if (data.open === true) {
-            console.warn(`BeeDialogue.fromJSON: nodo salvato sconosciuto: ${id || '(vuoto)'}`);
+            console.warn(`BeeDialogue.fromJSON: unknown saved node: ${id || '(empty)'}`);
         }
         if (this.#open) this.close('restore');
         return this;
@@ -407,15 +407,15 @@ export class BeeDialogue {
 
     #addNode(target, raw, key) {
         if (!raw || typeof raw !== 'object') {
-            throw new Error('BeeDialogue.load: nodo non valido');
+            throw new Error('BeeDialogue.load: invalid node');
         }
         const own = raw.id == null ? '' : str(raw.id);
         if (key != null && own && own !== key) {
-            throw new Error(`BeeDialogue.load: id "${own}" diverso dalla chiave "${key}"`);
+            throw new Error(`BeeDialogue.load: id "${own}" does not match key "${key}"`);
         }
         const id = own || (key == null ? '' : key);
-        if (!id) throw new Error('BeeDialogue.load: nodo senza id');
-        if (target.has(id)) throw new Error(`BeeDialogue.load: id duplicato: ${id}`);
+        if (!id) throw new Error('BeeDialogue.load: node has no id');
+        if (target.has(id)) throw new Error(`BeeDialogue.load: duplicate id: ${id}`);
 
         const node = { id };
         if (raw.speaker != null) node.speaker = str(raw.speaker);
@@ -428,7 +428,7 @@ export class BeeDialogue {
         const hasChoices = Array.isArray(raw.choices) && raw.choices.length > 0;
         if (hasChoices) {
             if (raw.next != null) {
-                console.warn(`BeeDialogue.load: "${id}" ha choices e next, ignoro next`);
+                console.warn(`BeeDialogue.load: "${id}" has choices and next, ignoring next`);
             }
             node.choices = [];
             for (let i = 0; i < raw.choices.length; i++) {
@@ -444,14 +444,14 @@ export class BeeDialogue {
 
     #readChoice(raw, nodeId, index) {
         if (!raw || typeof raw !== 'object') {
-            console.warn(`BeeDialogue.load: scelta ${index} di "${nodeId}" non valida, saltata`);
+            console.warn(`BeeDialogue.load: scelta ${index} di "${nodeId}" is invalid, skipped`);
             return null;
         }
         const choice = {};
         if (raw.text != null) choice.text = str(raw.text);
         if (raw.textKey != null) choice.textKey = str(raw.textKey);
         if (choice.text === undefined && choice.textKey === undefined) {
-            console.warn(`BeeDialogue.load: scelta ${index} di "${nodeId}" senza text né textKey`);
+            console.warn(`BeeDialogue.load: scelta ${index} di "${nodeId}" has neither text nor textKey`);
         }
         if (raw.next != null && raw.next !== '') choice.next = str(raw.next);
         const data = copyData(raw.data);
@@ -462,13 +462,13 @@ export class BeeDialogue {
     #warnMissingRefs(nodes) {
         nodes.forEach((node) => {
             if (node.next && !nodes.has(node.next)) {
-                console.warn(`BeeDialogue.load: "${node.id}" punta a un nodo che non esiste: ${node.next}`);
+                console.warn(`BeeDialogue.load: "${node.id}" points at a node that does not exist: ${node.next}`);
             }
             if (!node.choices) return;
             for (let i = 0; i < node.choices.length; i++) {
                 const ref = node.choices[i].next;
                 if (ref && !nodes.has(ref)) {
-                    console.warn(`BeeDialogue.load: scelta ${i} di "${node.id}" punta a un nodo che non esiste: ${ref}`);
+                    console.warn(`BeeDialogue.load: scelta ${i} di "${node.id}" points at a node that does not exist: ${ref}`);
                 }
             }
         });

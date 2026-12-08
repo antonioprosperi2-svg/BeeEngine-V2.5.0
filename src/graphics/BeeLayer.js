@@ -1,10 +1,10 @@
 /**
- * BeeLayer — pipeline di disegno. Non è BEE_LAYER (bitmask della fisica).
+ * BeeLayer — draw pipeline. This is not BEE_LAYER (the physics bitmask).
  *
  * Pass di default: background → world → ysort (spazio mondo, sotto la camera)
  *                  ui (spazio schermo, dopo ctx.restore).
- * Ordinamento stabile: a parità di chiave vince l'indice di raccolta.
- * y-sort: piedi (y + height), oppure entity.sortY se è un numero.
+ * Stable sort: on a tie, the collection index wins.
+ * y-sort: the feet (y + height), or entity.sortY when it is a number.
  */
 
 export const BEE_DRAW = Object.freeze({
@@ -97,7 +97,7 @@ export class BeeLayer {
         const id = String(name ?? '');
         if (!id) throw new Error('BeeLayer.add: name required');
         if (this.#slots.has(id)) {
-            throw new Error(`BeeLayer.add: layer già presente: ${id}`);
+            throw new Error(`BeeLayer.add: layer already present: ${id}`);
         }
 
         const slot = makeSlot(id, spec || {}, this.#adds);

@@ -1,6 +1,6 @@
 /**
  * BeeUI — nodi Control in spazio schermo.
- * Non è un BeeButton su canvas: ancoraggi, stack, nine-slice, focus tastiera/gamepad.
+ * This is not a BeeButton on the canvas: anchors, stack, nine-slice, keyboard/gamepad focus.
  * Vive dopo la camera; i menu restano vivi in pausa.
  */
 

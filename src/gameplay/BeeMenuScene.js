@@ -22,7 +22,7 @@ export class BeeMenuScene {
         this.entities = [];
         this.title = options.title != null ? String(options.title) : '🐝 BEE ENGINE 2D';
         this.subtitle = options.subtitle != null ? String(options.subtitle) : '';
-        this.hint = options.hint != null ? String(options.hint) : 'PREMI INVIO, SPAZIO O TOCCA PER GIOCARE';
+        this.hint = options.hint != null ? String(options.hint) : 'PRESS ENTER, SPACE, OR TAP TO PLAY';
         this.footer = options.footer != null ? String(options.footer) : 'Powered by BeeEngine';
         this.items = Array.isArray(options.items) ? options.items.slice() : [];
         this.next = options.next != null ? options.next : null;
@@ -123,7 +123,7 @@ export class BeeMenuScene {
     #activate(item) {
         const engine = this.engine;
         if (!engine) {
-            console.warn('BeeMenuScene: engine assente — registra la scena con scenes.add() prima di change()');
+            console.warn('BeeMenuScene: no engine — register the scene with scenes.add() before change()');
             return;
         }
 
@@ -147,7 +147,7 @@ export class BeeMenuScene {
             }
             return;
         }
-        console.warn('BeeMenuScene: niente next né onStart — configura il target nel costruttore');
+        console.warn('BeeMenuScene: no next and no onStart — set the target in the constructor');
     }
 
     draw(ctx, engine) {

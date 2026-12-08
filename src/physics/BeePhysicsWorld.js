@@ -1,6 +1,6 @@
 /**
- * BeePhysicsWorld — gravità di scena, contatti, impulsi.
- * BeeCollisionSystem resta il risolutore AABB a gruppi: questo è il mondo.
+ * BeePhysicsWorld — scene gravity, contacts, impulses.
+ * BeeCollisionSystem stays the group AABB solver: this is the world.
  */
 
 import { BeeRigidBody, BEE_BODY_TYPE, BEE_SHAPE } from './BeeRigidBody.js';
@@ -647,7 +647,7 @@ export class BeePhysicsWorld {
         return true;
     }
 
-    /** Pose e AABB dei corpi attivi, anche se step non è mai partito. */
+    /** Pose and AABB of active bodies, even if step has never run. */
     #rebuildHash() {
         const hash = this.hash;
         hash.clear();
@@ -663,7 +663,7 @@ export class BeePhysicsWorld {
 
     /**
      * Chiude gli overlap aperti che contengono questo corpo.
-     * L'altro corpo deve esserci ancora, altrimenti non c'è nessuno da avvisare.
+     * The other body must still be there, otherwise there is nobody to notify.
      */
     #endPairs(body) {
         const id = String(body.id);

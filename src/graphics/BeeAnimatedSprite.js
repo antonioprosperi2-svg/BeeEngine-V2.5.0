@@ -24,7 +24,7 @@ export class BeeAnimatedSprite {
 
     play(name, options = {}) {
         if (!this.animations[name]) {
-            console.warn(`BeeAnimatedSprite: clip "${name}" non esiste.`);
+            console.warn(`BeeAnimatedSprite: clip "${name}" does not exist.`);
             return false;
         }
         if (this.currentAnimName === name && !options.restart) return true;
@@ -41,7 +41,7 @@ export class BeeAnimatedSprite {
     }
 
     /**
-     * @param {number} dt tempo di simulazione (scalato). In pausa è 0: il clip si ferma.
+     * @param {number} dt simulation time (scaled). While paused it is 0: the clip stops.
      */
     update(dt) {
         const anim = this.animations[this.currentAnimName];

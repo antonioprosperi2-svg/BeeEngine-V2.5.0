@@ -1,12 +1,12 @@
 /**
- * BeeTransform — trasformata 2D affine (TRS + pivot).
+ * BeeTransform — affine 2D transform (TRS + pivot).
  *
- * Non è un offset anni '90 (`world = parent.x + x`). È una matrice
+ * This is not a 1990s offset (`world = parent.x + x`). It is a matrix
  *   T(pos) · R · S · T(-pivot)
- * composta con il parent: world = parentWorld · local.
+ * composed with the parent: world = parentWorld · local.
  *
- * La world matrix è lazy: si ricalcola solo se dirty, senza allocare
- * oggetti nuovi nel tick.
+ * The world matrix is lazy: it rebuilds only when dirty, without allocating
+ * new objects in the tick.
  */
 
 export const BEE_TRANSFORM_DEFAULTS = Object.freeze({

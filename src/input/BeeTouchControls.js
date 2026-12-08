@@ -12,8 +12,8 @@ export class BeeTouchControls {
         this.btnSize = 50;
         this.margin = 20;
 
-        // `key` è il nome principale; `keys` sono tutti i tasti che il pulsante accende.
-        // L'azione scrive 'Space' (letto da BeePlayer e BeeMenuScene) e ' ' per compatibilità.
+        // `key` is the primary name; `keys` are every key the button turns on.
+        // The action writes 'Space' (read by BeePlayer and BeeMenuScene) and ' ' for compatibility.
         this.buttons = {
             left: { key: 'ArrowLeft', keys: ['ArrowLeft'], x: 0, y: 0 },
             right: { key: 'ArrowRight', keys: ['ArrowRight'], x: 0, y: 0 },
@@ -54,7 +54,7 @@ export class BeeTouchControls {
 
     /**
      * Allinea i tasti virtuali ai tocchi correnti. Un tasto si rilascia solo quando
-     * nessun dito è più su nessun pulsante che lo accende.
+     * no finger is still on any button that turns it on.
      */
     #sync(touches) {
         const next = {};
@@ -90,10 +90,10 @@ export class BeeTouchControls {
     }
 
     /**
-     * Cambia i tasti di un pulsante. `tasti` è un array non vuoto di stringhe non vuote;
-     * il primo diventa `key`. Pulsante sconosciuto o array non valido: non fa niente.
-     * Prima rilascia i tasti che il pulsante sta tenendo (se un altro pulsante attivo
-     * li accende ancora, restano premuti).
+     * Changes a button's keys. `keys` is a non-empty array of non-empty strings;
+     * the first one becomes `key`. An unknown button or an invalid array does nothing.
+     * It releases the keys this button is holding first (if another active button
+     * still turns them on, they stay pressed).
      */
     setButtonKeys(name, keys) {
         if (typeof name !== 'string' || !Object.prototype.hasOwnProperty.call(this.buttons, name)) return;
@@ -148,7 +148,7 @@ export class BeeTouchControls {
         this.buttons.action.y = h - this.margin - r;
     }
 
-    /** Coordinate canvas del tocco, oppure `null` se il canvas non ha dimensione o il tocco non è valido. */
+    /** Canvas coordinates of the touch, or `null` if the canvas has no size or the touch is invalid. */
     getCanvasCoords(touch) {
         if (!touch) return null;
         const rect = this.canvas.getBoundingClientRect();

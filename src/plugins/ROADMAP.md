@@ -3,13 +3,13 @@
 This page tracks the official BeeEngine plugins: what is done, what is in progress, and what comes next.
 Plugins are ordered by **value vs. risk**: the safest and most useful come first, and nothing here should break the core.
 
-> Want to help? Pick an open issue below, read the [plugin contract](src/plugins/PLUGIN_CONTRACT.md), and open a pull request.
+> Want to help? Pick an open issue below, read the [plugin contract](PLUGIN_CONTRACT.md), and open a pull request.
 
 ---
 
 ## The golden rule: the engine is blind
 
-Every plugin follows [`src/plugins/PLUGIN_CONTRACT.md`](src/plugins/PLUGIN_CONTRACT.md):
+Every plugin follows [`PLUGIN_CONTRACT.md`](PLUGIN_CONTRACT.md):
 
 - A plugin lives in its own file in `src/plugins/` and registers itself with `attach(engine)` / `detach()`.
 - The core does not import or know about plugins.
@@ -117,7 +117,7 @@ Light multiplayer sync (poses, spawns) through a transport the game provides. No
 ## Contributing
 
 1. Pick an issue marked 🟡 above.
-2. Read [`PLUGIN_CONTRACT.md`](src/plugins/PLUGIN_CONTRACT.md).
+2. Read [`PLUGIN_CONTRACT.md`](PLUGIN_CONTRACT.md).
 3. Keep your work in the plugin's own file, plus `src/plugins/index.js`, `index.d.ts` and `README.md`.
 4. Run `npm run typecheck` before opening the pull request.
 

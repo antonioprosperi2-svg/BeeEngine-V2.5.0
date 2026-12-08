@@ -42,7 +42,7 @@ const scene = {
         ctx.font = '16px monospace';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        ctx.fillText(hit ? 'collisione: sì  (angoli vuoti, centro solido)' : 'collisione: no', 24, 40);
+        ctx.fillText(hit ? 'collision: yes  (empty corners, solid center)' : 'collision: no', 24, 40);
     }
 };
 

@@ -1,5 +1,5 @@
 /**
- * Ritaglio di un indice su un foglio. Niente animazione: quella è BeeAnimatedSprite.
+ * Crops one index out of a sheet. No animation: that is BeeAnimatedSprite.
  */
 export class BeeSpriteSheet {
     constructor(image, frameWidth, frameHeight, options = {}) {

@@ -1,6 +1,6 @@
 /**
- * Player semplice di un foglio. Niente clip, flip o animator: quello è BeeAnimatedSprite.
- * `speed` è in frame al secondo; `dt` arriva in secondi. `update` non disegna.
+ * A simple sheet player. No clip, flip, or animator: that is BeeAnimatedSprite.
+ * `speed` is in frames per second; `dt` arrives in seconds. `update` does not draw.
  */
 export class BeeSprite {
     constructor(image, frameWidth, frameHeight, framesPerRow, speed = 8, frameCount) {

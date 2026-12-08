@@ -56,7 +56,7 @@ const scene = {
         ctx.font = '14px monospace';
         ctx.textAlign = 'left';
         ctx.fillText(
-            'WASD/frecce  spazio=salta  F=free/platformer  X=attacco',
+            'WASD/arrows  space=jump  F=free/platformer  X=attack',
             20,
             ctx.canvas.height - 16
         );

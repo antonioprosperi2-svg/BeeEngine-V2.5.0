@@ -196,7 +196,7 @@ assert(FromIndex === BeePost, 'src/plugins/index.js esporta BeePost');
     };
     const first = warnsOf(() => post.draw(ctx));
     assert(first.messages.length === 1, 'SecurityError: un solo avviso');
-    assert(/palette spenta/.test(first.messages[0]), 'l\'avviso dice che la palette si spegne');
+    assert(/palette off/.test(first.messages[0]), 'l\'avviso dice che la palette si spegne');
     assert(reads === 1, 'getImageData è stato chiamato');
     assert(ctx.ops.some((op) => Array.isArray(op) && op[1] === '#000000'), 'dopo l\'errore il fade si disegna lo stesso');
     const second = warnsOf(() => post.draw(ctx));

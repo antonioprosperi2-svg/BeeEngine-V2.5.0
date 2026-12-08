@@ -55,7 +55,7 @@ export class BeeJoystick {
         this.baseX = this.margin + this.radius;
         this.baseY = canvasHeight - this.margin - this.radius;
 
-        // Se non è attivo, il pomello rimane al centro della base
+        // When it is not active, the knob stays at the center of the base
         if (!this.active) {
             this.stickX = this.baseX;
             this.stickY = this.baseY;
@@ -85,7 +85,7 @@ export class BeeJoystick {
         const dy = y - this.baseY;
         const distance = Math.hypot(dx, dy);
 
-        // Leggermente più grande del raggio per facilitare il tocco su mobile
+        // Slightly larger than the radius so the touch is easier on mobile
         return distance <= this.radius + 20;
     }
 
@@ -94,7 +94,7 @@ export class BeeJoystick {
 
         this.updateLayout();
 
-        // Se il joystick è già controllato da un dito, ignora gli altri tocchi
+        // If the joystick is already held by one finger, ignore the other touches
         if (this.active) return;
 
         for (const touch of e.changedTouches) {

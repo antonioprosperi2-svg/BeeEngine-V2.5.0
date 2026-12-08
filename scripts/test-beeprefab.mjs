@@ -70,7 +70,7 @@ threw = false;
 try {
     catalog.spawn('loop-a');
 } catch (err) {
-    threw = String(err.message).includes('ciclo');
+    threw = String(err.message).includes('cycle');
 }
 assert(threw, 'extend ciclico lancia');
 

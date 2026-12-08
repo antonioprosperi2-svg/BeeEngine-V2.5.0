@@ -1,8 +1,8 @@
 /**
- * BeeSpatialHash — indice uniforme a celle.
- * Risponde “chi è vicino a questo AABB?” senza coppie n².
- * Quadtree è meglio con oggetti enormi vs granelli; qui i gameplay
- * (proiettili, nemici, body) sono di taglia simile: l'hash vince.
+ * BeeSpatialHash — uniform cell index.
+ * Answers "who is near this AABB?" without n² pairs.
+ * A quadtree is better for huge objects vs specks; here gameplay bodies
+ * (bullets, enemies, bodies) are a similar size: the hash wins.
  */
 
 export const BEE_SPATIAL_HASH_DEFAULTS = Object.freeze({
@@ -175,7 +175,7 @@ export class BeeSpatialHash {
     }
 
     /**
-     * Ogni coppia unica una volta, anche se gli oggetti condividono più celle.
+     * Each unique pair once, even when the objects share more than one cell.
      */
     forEachPair(callback) {
         if (typeof callback !== 'function') return 0;

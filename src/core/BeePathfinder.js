@@ -152,7 +152,7 @@ export class BeePathfinder {
     }
 
     useGrid(grid, originX = 0, originY = 0) {
-        if (!grid) throw new Error('BeePathfinder.useGrid: serve una BeeGrid');
+        if (!grid) throw new Error('BeePathfinder.useGrid: a BeeGrid is required');
         this.#grid = grid;
         this.#tilemap = null;
         this.#cells = grid.data || null;
@@ -168,7 +168,7 @@ export class BeePathfinder {
     }
 
     useTilemap(tilemap) {
-        if (!tilemap) throw new Error('BeePathfinder.useTilemap: serve una BeeTilemap');
+        if (!tilemap) throw new Error('BeePathfinder.useTilemap: a BeeTilemap is required');
         this.#tilemap = tilemap;
         this.#grid = null;
         this.#cells = tilemap.tiles || null;
@@ -184,7 +184,7 @@ export class BeePathfinder {
     }
 
     useCells(data, cols, rows, cellSize = 32, originX = 0, originY = 0) {
-        if (!Array.isArray(data)) throw new Error('BeePathfinder.useCells: serve data[][]');
+        if (!Array.isArray(data)) throw new Error('BeePathfinder.useCells: data[][] is required');
         this.#grid = null;
         this.#tilemap = null;
         this.#cells = data;

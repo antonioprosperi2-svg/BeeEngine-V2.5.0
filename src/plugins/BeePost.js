@@ -78,7 +78,7 @@ export class BeePost {
     #shaking;
     #ox;
     #oy;
-    /** @type {Map<number, number>|null} colori già convertiti in numeri, o null se spenta */
+    /** @type {Map<number, number>|null} colors already converted to numbers, or null when off */
     #lookup;
 
     attach(engine) {
@@ -100,17 +100,17 @@ export class BeePost {
     }
 
     /**
-     * Porta la copertura nera verso `alpha` (0 trasparente, 1 coprente) in `dur` secondi.
-     * Un fade già in corso viene sostituito: si riparte dall'alpha già raggiunta.
-     * Durata `<= 0`: scatta subito.
+     * Moves the black cover toward `alpha` (0 transparent, 1 opaque) in `dur` seconds.
+     * A fade already running is replaced: it starts again from the alpha already reached.
+     * Duration `<= 0`: snaps immediately.
      */
     fadeTo(alpha, dur = 0) {
         if (!finite(alpha)) {
-            console.warn(`BeePost.fadeTo: alpha non valido: ${alpha}`);
+            console.warn(`BeePost.fadeTo: invalid alpha: ${alpha}`);
             return this;
         }
         if (!finite(dur)) {
-            console.warn(`BeePost.fadeTo: durata non valida: ${dur}`);
+            console.warn(`BeePost.fadeTo: invalid duration: ${dur}`);
             return this;
         }
         const target = Math.min(1, Math.max(0, alpha));
@@ -128,16 +128,16 @@ export class BeePost {
     }
 
     /**
-     * Flash a schermo intero. Un flash già in corso viene sostituito e ricomincia.
-     * Durata `<= 0`: nessun flash.
+     * Full-screen flash. A flash already running is replaced and starts over.
+     * Duration `<= 0`: no flash.
      */
     flash(color, dur = 0) {
         if (typeof color !== 'string' || color.trim() === '') {
-            console.warn(`BeePost.flash: colore non valido: ${color}`);
+            console.warn(`BeePost.flash: invalid color: ${color}`);
             return this;
         }
         if (!finite(dur)) {
-            console.warn(`BeePost.flash: durata non valida: ${dur}`);
+            console.warn(`BeePost.flash: invalid duration: ${dur}`);
             return this;
         }
         if (dur <= 0) {
@@ -152,16 +152,16 @@ export class BeePost {
     }
 
     /**
-     * Sposta il mondo di al massimo `amp` pixel, smorzando fino a zero in `dur` secondi.
-     * Uno shake già in corso viene sostituito. Durata `<= 0`: offset a zero.
+     * Shifts the world by at most `amp` pixels, damping to zero over `dur` seconds.
+     * A shake already running is replaced. Duration `<= 0`: offset back to zero.
      */
     shake(amp, dur = 0) {
         if (!finite(amp) || amp < 0) {
-            console.warn(`BeePost.shake: ampiezza non valida: ${amp}`);
+            console.warn(`BeePost.shake: invalid amplitude: ${amp}`);
             return this;
         }
         if (!finite(dur)) {
-            console.warn(`BeePost.shake: durata non valida: ${dur}`);
+            console.warn(`BeePost.shake: invalid duration: ${dur}`);
             return this;
         }
         if (dur <= 0 || amp === 0) {
@@ -180,16 +180,16 @@ export class BeePost {
     }
 
     /**
-     * Palette per colori esatti. Le chiavi e i valori accettati sono solo `#rgb` e `#rrggbb`:
-     * vengono convertiti in numeri qui, una volta sola, non a ogni frame.
-     * Qualsiasi altro formato (nomi, `rgb()`, `#rrggbbaa`) avvisa e quella voce si ignora.
+     * Palette of exact colors. The only accepted keys and values are `#rgb` and `#rrggbb`:
+     * they are converted to numbers here, once, not every frame.
+     * Any other format (names, `rgb()`, `#rrggbbaa`) warns and that entry is ignored.
      *
-     * Si sostituisce solo il colore identico. Antialiasing e immagini scalate producono
-     * bordi con colori intermedi che non sono nella mappa e restano com'erano: è il
-     * comportamento previsto, non un difetto.
+     * Only an identical color is replaced. Antialiasing and scaled images produce
+     * edge pixels with in-between colors that are not in the map and stay as they were:
+     * that is the intended behavior, not a defect.
      *
-     * `null` spegne la palette. Se il canvas ha disegnato un'immagine di un altro dominio,
-     * la lettura dei pixel fallisce: un solo avviso, la palette si spegne e il disegno continua.
+     * `null` turns the palette off. If the canvas has drawn an image from another origin,
+     * reading pixels fails: one warning, the palette turns off, and drawing continues.
      */
     setPalette(map) {
         if (map == null) {
@@ -197,7 +197,7 @@ export class BeePost {
             return this;
         }
         if (!isPlain(map)) {
-            console.warn('BeePost.setPalette: serve un oggetto { "#rrggbb": "#rrggbb" } oppure null');
+            console.warn('BeePost.setPalette: expected an object { "#rrggbb": "#rrggbb" } or null');
             return this;
         }
 
@@ -207,7 +207,7 @@ export class BeePost {
             const from = parseHex(keys[i]);
             const to = parseHex(map[keys[i]]);
             if (from === null || to === null) {
-                console.warn(`BeePost.setPalette: colore non valido, ignorato: ${keys[i]} → ${map[keys[i]]}`);
+                console.warn(`BeePost.setPalette: invalid color, ignored: ${keys[i]} → ${map[keys[i]]}`);
                 continue;
             }
             lookup.set(from, to);
@@ -249,9 +249,9 @@ export class BeePost {
     }
 
     /**
-     * Copertura nera (fade), flash e, se attiva, la palette sui pixel già disegnati.
-     * La palette legge il canvas: solo colori esatti, vedi `setPalette`.
-     * Senza `ctx` esce. Un canvas illeggibile spegne la palette e non lancia.
+     * Black cover (fade), flash, and, when on, the palette on pixels already drawn.
+     * The palette reads the canvas: exact colors only, see `setPalette`.
+     * Without `ctx` it returns. An unreadable canvas turns the palette off and does not throw.
      */
     draw(ctx) {
         if (!ctx) return this;
@@ -266,7 +266,7 @@ export class BeePost {
         return this;
     }
 
-    /** Trasla il contesto dell'offset corrente. Senza `ctx` esce. Non salva lo stato. */
+    /** Translates the context by the current offset. Without `ctx` it returns. It does not save state. */
     applyShake(ctx) {
         if (!ctx) return this;
         const offset = this.getOffset();
@@ -274,7 +274,7 @@ export class BeePost {
         return this;
     }
 
-    /** Copia dell'offset corrente, in pixel. A shake fermo è `{ x: 0, y: 0 }`. */
+    /** Copy of the current offset, in pixels. When shake is idle it is `{ x: 0, y: 0 }`. */
     getOffset() {
         return { x: this.#ox, y: this.#oy };
     }
@@ -307,7 +307,7 @@ export class BeePost {
             image = ctx.getImageData(0, 0, width, height);
         } catch (error) {
             this.#lookup = null;
-            console.warn('BeePost: palette spenta, il canvas non si può leggere (immagine da un altro dominio)', error);
+            console.warn('BeePost: palette off, the canvas cannot be read (image from another origin)', error);
             return;
         }
 

@@ -686,7 +686,7 @@ assert(FromIndex === BeeQuest, 'src/plugins/index.js esporta BeeQuest');
     loop.defineGoalType('inquieto', () => { loop.setFlag('n', ++n); return false; });
     loop.define('a', { goals: [{ id: 'x', type: 'inquieto' }] });
     const w = warnsOf(() => loop.start('a'));
-    assert(w.messages.some((m) => m.includes('troppi cambi')), 'anello infinito: il tetto avvisa');
+    assert(w.messages.some((m) => m.includes('too many state changes')), 'anello infinito: il tetto avvisa');
     assert(loop.isActive('a'), 'dopo il tetto il motore è ancora usabile');
     const again = warnsOf(() => loop.setFlag('altro', 1));
     assert(again.value === true, 'il plugin risponde dopo il tetto');

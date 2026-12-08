@@ -148,8 +148,8 @@ function fakeCtx() {
     engine.time.elapsed = 0.8;
     const b = fakeCtx();
     menu.draw(b, engine);
-    const hintA = a.calls.fillText.filter((t) => t.includes('INVIO') || t.includes('PREMI'));
-    const hintB = b.calls.fillText.filter((t) => t.includes('INVIO') || t.includes('PREMI'));
+    const hintA = a.calls.fillText.filter((t) => t.includes('ENTER') || t.includes('PRESS'));
+    const hintB = b.calls.fillText.filter((t) => t.includes('ENTER') || t.includes('PRESS'));
     assert(hintA.length && hintB.length, 'hint disegnato da elapsed, non Date.now');
 }
 

@@ -50,7 +50,7 @@ export class BeeBullet extends BeeEntity {
         if (this.destroyed || !engine || !engine.canvas) return;
 
         // Inquadratura, non l'angolo del canvas: con la telecamera un proiettile
-        // inquadrato può avere worldX molto più grande di canvas.width.
+        // a framed view can have a worldX much larger than canvas.width.
         // isRectVisibleInView con width o height 0 ritorna false: il punto morirebbe subito.
         const margin = 200;
         let viewX = 0;

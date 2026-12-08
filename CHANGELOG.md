@@ -2,7 +2,7 @@
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/bee-engine-logo-animated.gif" alt="BeeEngine Official Logo" width="500" />
-  <p><i>Logo Ufficiale BeeEngine</i></p>
+  <p><i>Official BeeEngine logo</i></p>
 </div>
 
 All notable changes to this project are documented in this file.
@@ -11,6 +11,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [2.13.2] - 2026-12-08
+
+### Changed
+
+- Docs and comments translated to English (Italian README kept as README.it.md). No code changes.
+- User-visible error messages and demo labels translated to English. Behavior is unchanged.
 
 ## [2.13.1] - 2026-11-29
 

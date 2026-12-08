@@ -1,5 +1,5 @@
 /**
- * BeeCollisionSystem: gruppi di entità e regole.
+ * BeeCollisionSystem: entity groups and rules.
  * Broadphase: BeeSpatialHash. Narrowphase resta AABB / collidesWith.
  */
 

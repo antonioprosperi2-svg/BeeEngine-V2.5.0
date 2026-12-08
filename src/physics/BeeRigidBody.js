@@ -1,6 +1,6 @@
 /**
- * BeeRigidBody — massa, velocità, forma. Non è Transform.
- * La posa vive sul BeeTransform; questo corpo è ciò che il mondo integra.
+ * BeeRigidBody — mass, velocity, shape. It is not a Transform.
+ * The pose lives on BeeTransform; this body is what the world integrates.
  */
 
 export const BEE_BODY_TYPE = Object.freeze({
@@ -63,7 +63,7 @@ export class BeeRigidBody {
 
     /**
      * Capsula centrata sul pivot, asse locale Y.
-     * `length` è la distanza tra i centri dei due cappucci.
+     * `length` is the distance between the centers of the two caps.
      */
     static capsule(radius, length) {
         return { type: BEE_SHAPE.CAPSULE, radius, length };
@@ -80,7 +80,7 @@ export class BeeRigidBody {
         this.entity = entity;
         this.transform = options.transform || (entity ? entity.transform : null);
         if (!this.transform) {
-            throw new Error('BeeRigidBody: serve un transform');
+            throw new Error('BeeRigidBody: a transform is required');
         }
 
         this.shape = asShape(

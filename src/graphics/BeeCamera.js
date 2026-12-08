@@ -51,7 +51,7 @@ export class BeeCamera {
     }
 
     /**
-     * @param {boolean} on true se questa è `gioco.camera` (il loop chiama update).
+     * @param {boolean} on true when this is `gioco.camera` (the loop calls update).
      */
     host(on) {
         this.#hosted = !!on;
@@ -59,8 +59,8 @@ export class BeeCamera {
     }
 
     /**
-     * @param {number} dt tempo di simulazione (scalato). In pausa è 0: non segue. I bounds si riallineano lo stesso.
-     * @param {boolean} [fromHost] true solo dal loop del motore. Se la camera è hosted, un update a mano è no-op.
+     * @param {number} dt simulation time (scaled). While paused it is 0: it does not follow. Bounds still realign.
+     * @param {boolean} [fromHost] true only from the engine loop. When the camera is hosted, a manual update is a no-op.
      */
     update(dt, fromHost = false) {
         if (this.#hosted && fromHost !== true) return this;
@@ -188,5 +188,5 @@ export class BeeCamera {
 }
 /** 🌟 * Classe BeeCamera: Gestisce l'inquadratura visiva e lo scorrimento del gioco.
  * Segue fluidamente un oggetto bersaglio (di solito il Player) per mostrare
- * la porzione corretta del mondo di gioco quando la mappa è più grande dello schermo.
+ * the right slice of the game world when the map is larger than the screen.
  */

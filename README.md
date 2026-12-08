@@ -1,15 +1,17 @@
-# 🐝 Motore di gioco 2D BeeEngine (v2.13.1 Professional)
+🇮🇹 [Leggi in italiano](README.it.md)
+
+# 🐝 BeeEngine 2D Game Engine (v2.13.2 Professional)
 [![types](https://img.shields.io/npm/types/beeengine)](https://www.npmjs.com/package/beeengine)
 [![npm](https://img.shields.io/npm/v/beeengine)](https://www.npmjs.com/package/beeengine)
 [![download](https://img.shields.io/npm/dm/beeengine)](https://www.npmjs.com/package/beeengine)
 [![](https://data.jsdelivr.com/v1/package/npm/beeengine/badge)](https://www.jsdelivr.com/package/npm/beeengine)
-[![licenza](https://img.shields.io/npm/l/beeengine)](https://github.com/antonioprosperi2-svg/BeeEngine-V2.5.0/blob/main/LICENSE)
+[![license](https://img.shields.io/npm/l/beeengine)](https://github.com/antonioprosperi2-svg/BeeEngine-V2.5.0/blob/main/LICENSE)
 [![Socket Badge](https://badge.socket.dev/npm/package/beeengine)](https://socket.dev/npm/package/beeengine)
 [![size](https://img.shields.io/bundlephobia/minzip/beeengine)](https://bundlephobia.com/package/beeengine)
 [![Snyk](https://snyk.io/test/npm/beeengine/badge.svg)](https://security.snyk.io/package/npm/beeengine)
 
 
-BeeEngine è un motore di gioco 2D leggero, modulare e altamente ottimizzato scritto in puro JavaScript moderno (ES Modules) per HTML5 Canvas.
+BeeEngine is a lightweight, modular, highly optimized 2D game engine written in modern JavaScript (ES Modules) for HTML5 Canvas.
 ## Plugins
 
 BeeEngine has official plugins (Dialogue, Quest, Post, Inventory, Locale…).
@@ -22,110 +24,111 @@ BeeEngine has official plugins (Dialogue, Quest, Post, Inventory, Locale…).
 </p>
 
 
-## 🆕 Novità
+## 🆕 What's new
 
-* **2.13.1** — `BeePhysicsWorld`: `query`, `queryPoint` e `queryRadius` vedono i corpi attivi anche prima del primo `step`, e filtrano l'AABB vero (non tutta la cella). `onEndOverlap` parte anche se il corpo esce dal mondo con un overlap aperto.
-* **2.13.0** — `BeePost`, nuovo plugin di presentazione: `fadeTo`, `flash`, `shake`, palette. Nessun tick: `update` in `scene.update`, `applyShake` in `scene.drawWorld`, `draw` in `scene.draw`. La palette scambia solo colori esatti `#rgb` e `#rrggbb` (i bordi con antialiasing restano). Demo: `examples/post.html`.
-* **2.12.2** — `BeeCollisionSystem`: l'overlap sullo stesso gruppo esce una volta per coppia; `run` non perde i contatti se un callback interroga l'hash; nomi vuoti, `setGroup` non-array e callback mancante lanciano subito; regole `solid` e `overlap` già registrate non si duplicano.
-* **2.12.1** — `BeeBullet`: il fuori-schermo segue l'inquadratura (telecamera o canvas) con 200 pixel di margine, non l'angolo del canvas. `draw` senza contesto esce; la texture arriva da `assets.getImage`. Demo: `examples/bullet.html`.
-* **2.12.0** — `BeeQuest`, nuovo plugin per quest e obiettivi: goal `manual`, `flag` e `count` (più tipi tuoi con `defineGoalType`), flag di gioco, ricompense `item` e `flag` date una sola volta, salvataggio. Non disegna e non ha tick. Demo: `examples/quest.html`.
-* **2.11.4** — `BeeVirtualDPad`: il dito resta del pad finché non si alza (zona morta e fuori dal cerchio non lo perdono più), un solo dito comanda, `destroy`, controlli sul costruttore, croce in un solo percorso. Demo: `examples/virtualdpad.html`.
-* **2.11.3** — `BeeTouchControls.setButtonKeys(nome, tasti)` cambia i tasti di un pulsante (rilascia prima quelli attivi) e `draw` senza contesto esce in silenzio.
-* **2.11.2** — `BeeInput.addTouchBlocker`: un tocco su un pulsante di `BeeTouchControls` non è più un clic del mouse, quindi un `BeeButton` o un `BeeMenuScene` sotto il pulsante non scatta. Demo: `examples/touchcontrols.html` (contatore «clic»).
+* **2.13.2** — docs and comments in English. The Italian README stays as [`README.it.md`](README.it.md). No code changes.
+* **2.13.1** — `BeePhysicsWorld`: `query`, `queryPoint`, and `queryRadius` see active bodies even before the first `step`, and they filter the real AABB (not the whole cell). `onEndOverlap` also fires when a body leaves the world with an overlap still open.
+* **2.13.0** — `BeePost`, a new presentation plugin: `fadeTo`, `flash`, `shake`, palette. No tick: `update` in `scene.update`, `applyShake` in `scene.drawWorld`, `draw` in `scene.draw`. The palette swaps exact `#rgb` and `#rrggbb` colors only (antialiased edges stay). Demo: `examples/post.html`.
+* **2.12.2** — `BeeCollisionSystem`: overlap on the same group fires once per pair; `run` does not drop contacts when a callback queries the hash; empty names, a non-array `setGroup`, and a missing callback throw immediately; `solid` and `overlap` rules that are already registered are not duplicated.
+* **2.12.1** — `BeeBullet`: off-screen follows the view (camera or canvas) with a 200px margin, not the canvas corner. `draw` without a context returns; the texture comes from `assets.getImage`. Demo: `examples/bullet.html`.
+* **2.12.0** — `BeeQuest`, a new plugin for quests and goals: `manual`, `flag`, and `count` goals (plus your own types with `defineGoalType`), game flags, `item` and `flag` rewards granted once, save. It does not draw and it has no tick. Demo: `examples/quest.html`.
+* **2.11.4** — `BeeVirtualDPad`: the finger stays on the pad until it lifts (the dead zone and the area outside the circle no longer drop it), only one finger drives it, `destroy`, constructor checks, one code path for the cross. Demo: `examples/virtualdpad.html`.
+* **2.11.3** — `BeeTouchControls.setButtonKeys(name, keys)` changes a button's keys (it releases the active ones first) and `draw` without a context returns silently.
+* **2.11.2** — `BeeInput.addTouchBlocker`: a touch on a `BeeTouchControls` button is no longer a mouse click, so a `BeeButton` or a `BeeMenuScene` under the button does not fire. Demo: `examples/touchcontrols.html` ("clicks" counter).
 
-Storico completo, dalla versione più recente alla più vecchia: [CHANGELOG.md](CHANGELOG.md).
+Full history, newest first: [CHANGELOG.md](CHANGELOG.md).
 
-## 📦 Moduli
+## 📦 Modules
 
-I moduli con un contratto da spiegare hanno la loro sezione più sotto. Una demo `—` significa che per ora non ce n'è una dedicata.
+Modules that need a contract explained have their own section below. A demo of `—` means there isn't a dedicated one yet.
 
 ### Core
 
-| Modulo | A cosa serve | Demo |
+| Module | What it does | Demo |
 | --- | --- | --- |
-| `BeeEngine` | cuore del motore: loop, coordinamento dei sistemi, registro plugin | `index.html` |
-| `BeeTime` | orologio unico: `dt` di simulazione e `unscaledDt` reale, pausa, `timeScale` | `index.html` |
-| `BeeTimer` | cooldown ed eventi sul clock del motore (`after` / `every`) | — |
-| `BeeEntity` | base delle entità: update, draw, animator/sprite | — |
-| `BeeSceneManager` | cambio scena con replace, non stack | — |
-| `BeeAssetManager` | caricamento centralizzato delle risorse | — |
-| `BeeSave` | persistenza di dati salvati (DTO) | — |
-| `BeeGrid` | griglia di celle (colonne, righe, dimensione cella) | — |
-| `BeePathfinder` | A* e flow field | — |
-| `BeePrefab` | fabbrica di entità da dati | — |
-| `BeeTween` / `BeeTimeline` | interpolazione di proprietà con easing, sequenze | — |
-| `BeePool` | riuso di proiettili e particelle (spawn/release) | — |
-| `BeeTransform` | trasformazioni nel grafo di scena | — |
-| `BeeLadybug` | overlay di debug: hitbox e frame timing (**F2**) | `index.html` |
+| `BeeEngine` | the engine core: loop, system coordination, plugin registry | `index.html` |
+| `BeeTime` | one clock: simulation `dt` and real `unscaledDt`, pause, `timeScale` | `index.html` |
+| `BeeTimer` | cooldowns and events on the engine clock (`after` / `every`) | — |
+| `BeeEntity` | entity base: update, draw, animator/sprite | — |
+| `BeeSceneManager` | scene change by replace, not a stack | — |
+| `BeeAssetManager` | centralized asset loading | — |
+| `BeeSave` | persistence of saved data (DTO) | — |
+| `BeeGrid` | cell grid (columns, rows, cell size) | — |
+| `BeePathfinder` | A* and flow field | — |
+| `BeePrefab` | entity factory from data | — |
+| `BeeTween` / `BeeTimeline` | property interpolation with easing, sequences | — |
+| `BeePool` | reuse of bullets and particles (spawn/release) | — |
+| `BeeTransform` | transforms in the scene graph | — |
+| `BeeLadybug` | debug overlay: hitboxes and frame timing (**F2**) | `index.html` |
 
 ### Gameplay
 
-| Modulo | A cosa serve | Demo |
+| Module | What it does | Demo |
 | --- | --- | --- |
-| `BeePlayer` | giocatore in modalità platformer o libera | `examples/player.html` |
-| `BeeEnemy` | nemico con patrol su `worldX` | `examples/platform.html` |
-| `BeeEnemyShooter` | nemico che spara, con rimbalzo clampato | `examples/platform.html` |
-| `BeePlatform` | piattaforma con sprite | `examples/platform.html` |
-| `BeeCollectible` | oggetto da raccogliere con `collect()` | `examples/inventory.html` |
-| `BeeMenuScene` | menu configurabile che avvia la scena scelta | — |
+| `BeePlayer` | player in platformer or free mode | `examples/player.html` |
+| `BeeEnemy` | enemy with patrol on `worldX` | `examples/platform.html` |
+| `BeeEnemyShooter` | shooting enemy, with clamped bounce | `examples/platform.html` |
+| `BeePlatform` | platform with a sprite | `examples/platform.html` |
+| `BeeCollectible` | pickup collected with `collect()` | `examples/inventory.html` |
+| `BeeMenuScene` | configurable menu that starts the chosen scene | — |
 
 ### Graphics
 
-| Modulo | A cosa serve | Demo |
+| Module | What it does | Demo |
 | --- | --- | --- |
-| `BeeAnimator` | grafo di stati che sceglie quale clip e quando | `examples/anim.html` |
-| `BeeAnimatedSprite` | riproduce un clip del foglio | `examples/anim.html` |
-| `BeeSprite` | player semplice del foglio, a frame al secondo | `examples/sprite.html` |
-| `BeeSpriteSheet` | ritaglia un frame da un foglio di sprite | `examples/sprite.html` |
-| `BeeCamera` | camera con `dt`, follow, bounds, frustum culling | `index.html` |
-| `BeeLayer` | pipeline di disegno a layer | — |
-| `BeeTilemap` | mappa a tile con collisione | `examples/tilemap.html` |
-| `BeeTilemapLoader` | carica mappe Tiled | `examples/tiled.html` |
-| `BeeText` | etichette e HUD (punteggio, vite) | `examples/text.html` |
-| `BeeParticleSystem` | particelle | — |
+| `BeeAnimator` | state graph that picks which clip, and when | `examples/anim.html` |
+| `BeeAnimatedSprite` | plays one clip from the sheet | `examples/anim.html` |
+| `BeeSprite` | simple sheet player, in frames per second | `examples/sprite.html` |
+| `BeeSpriteSheet` | crops one frame from a sprite sheet | `examples/sprite.html` |
+| `BeeCamera` | camera with `dt`, follow, bounds, frustum culling | `index.html` |
+| `BeeLayer` | layered draw pipeline | — |
+| `BeeTilemap` | tile map with collision | `examples/tilemap.html` |
+| `BeeTilemapLoader` | loads Tiled maps | `examples/tiled.html` |
+| `BeeText` | labels and HUD (score, lives) | `examples/text.html` |
+| `BeeParticleSystem` | particles | — |
 
 ### Input
 
-| Modulo | A cosa serve | Demo |
+| Module | What it does | Demo |
 | --- | --- | --- |
-| `BeeInput` | tastiera, mouse e `setKey`; `wasPressed` sul frame di pressione | tutte le demo |
-| `BeeButton` | pulsante a schermo che legge `input.mouse` | `examples/button.html` |
-| `BeeJoystick` | stick analogico su schermo (touch e mouse) | `examples/joystick.html` |
-| `BeeTouchControls` | croce direzionale e pulsante azione su schermo, con `enableTouchControls()` (non `enableJoystick()`, che crea `BeeJoystick`) | `examples/touchcontrols.html` |
-| `BeeVirtualDPad` | croce direzionale a 4 o 8 direzioni | `examples/virtualdpad.html` |
-| `BeeTouchButton` | pulsante tattile rotondo con etichetta | `examples/touchbutton.html` |
+| `BeeInput` | keyboard, mouse, and `setKey`; `wasPressed` on the press frame | every demo |
+| `BeeButton` | on-screen button that reads `input.mouse` | `examples/button.html` |
+| `BeeJoystick` | on-screen analog stick (touch and mouse) | `examples/joystick.html` |
+| `BeeTouchControls` | on-screen D-pad and action button, via `enableTouchControls()` (not `enableJoystick()`, which creates `BeeJoystick`) | `examples/touchcontrols.html` |
+| `BeeVirtualDPad` | 4-way or 8-way D-pad | `examples/virtualdpad.html` |
+| `BeeTouchButton` | round touch button with a label | `examples/touchbutton.html` |
 
 ### Physics
 
-| Modulo | A cosa serve | Demo |
+| Module | What it does | Demo |
 | --- | --- | --- |
-| `BeeCollisionSystem` | gruppi logici, collisioni `solid` e `overlap` | `examples/platform.html` |
-| `BeeRigidBody` / `BeePhysicsWorld` | corpo e mondo fisico a passo fisso | — |
-| `BeeSpatialHash` | query su chi è vicino a un AABB | — |
-| `BeeRectCollider` | collider rettangolare | `examples/platform.html` |
-| `BeeBullet` | proiettile 2D con velocità e durata | `examples/bullet.html` |
+| `BeeCollisionSystem` | logical groups, `solid` and `overlap` collisions | `examples/platform.html` |
+| `BeeRigidBody` / `BeePhysicsWorld` | body and physics world at a fixed step | — |
+| `BeeSpatialHash` | query for who is near an AABB | — |
+| `BeeRectCollider` | rectangle collider | `examples/platform.html` |
+| `BeeBullet` | 2D bullet with velocity and lifetime | `examples/bullet.html` |
 
 ### UI
 
-| Modulo | A cosa serve | Demo |
+| Module | What it does | Demo |
 | --- | --- | --- |
-| `BeeUI` | controlli (panel, stack, label, button, nine-slice), anchor e focus | `index.html` |
+| `BeeUI` | controls (panel, stack, label, button, nine-slice), anchor and focus | `index.html` |
 
 ### Audio
 
-| Modulo | A cosa serve | Demo |
+| Module | What it does | Demo |
 | --- | --- | --- |
-| `BeeAudioMixer` | bus master/music/sfx/ui/voice, fade, ducking, pan 2D | — |
+| `BeeAudioMixer` | master/music/sfx/ui/voice buses, fade, ducking, 2D pan | — |
 
-### Plugin
+### Plugins
 
-| Modulo | A cosa serve | Demo |
+| Module | What it does | Demo |
 | --- | --- | --- |
-| `BeeLocale` | stringhe per lingua con fallback: `t(key)` | `examples/inventory.html` |
-| `BeeInventory` | stack di oggetti, uso, equipaggiamento, salvataggio degli slot | `examples/inventory.html` |
-| `BeeDialogue` | alberi di dialogo con scelte e salvataggio | `examples/dialogue.html` |
-| `BeeQuest` | quest, obiettivi, flag di gioco e ricompense, con salvataggio | `examples/quest.html` |
-| `BeePost` | fade, flash, shake e palette a colori esatti | `examples/post.html` |
+| `BeeLocale` | per-language strings with fallback: `t(key)` | `examples/inventory.html` |
+| `BeeInventory` | item stacks, use, equipment, slot save | `examples/inventory.html` |
+| `BeeDialogue` | dialogue trees with choices and save | `examples/dialogue.html` |
+| `BeeQuest` | quests, goals, game flags, and rewards, with save | `examples/quest.html` |
+| `BeePost` | fade, flash, shake, and exact-color palette | `examples/post.html` |
 
 
 
@@ -137,48 +140,48 @@ I moduli con un contratto da spiegare hanno la loro sezione più sotto. Una demo
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/bee-engine-logo-animated.gif" alt="BeeEngine Official Logo" width="500" />
-  <p><i>Logo Ufficiale BeeEngine</i></p>
+  <p><i>Official BeeEngine logo</i></p>
 </div>
 
-## 📁 Struttura del Progetto Aggiornata
+## 📁 Project layout
 
 ```text
 BeeEngine-V2.11.0/
-├── index.html                  # Punto di ingresso HTML e configurazione Canvas
-├── index.js                    # Barrel ESM (re-export di BeeEngine.js)
-├── main.js                     # Demo visiva (BeeUI: anchor, stack, focus, HUD)
-├── BeeEngine.js                # Il CUORE del motore (Core Loop & System Coordinator)
-├── README.md                   # Documentazione ufficiale e specifiche tecniche
-├── package.json                # Manifest di configurazione per la pubblicazione NPM
-├── tsconfig.json               # Configurazione TypeScript per i controlli dell'IDE
-├── index.d.ts                  # Definizioni di tipo globali per IntelliSense e TypeScript
-├── assets/                     # Gestione centralizzata e ordinata delle risorse
-│   ├── audio/                  # Effetti sonori (.mp3) e musiche di sottofondo
-│   └── images/                 # Texture dei personaggi (.png), sprite e sfondi
+├── index.html                  # HTML entry point and canvas setup
+├── index.js                    # ESM barrel (re-exports BeeEngine.js)
+├── main.js                     # Visual demo (BeeUI: anchor, stack, focus, HUD)
+├── BeeEngine.js                # The engine core (core loop and system coordinator)
+├── README.md                   # Official docs and technical spec
+├── package.json                # Package manifest for the npm publish
+├── tsconfig.json               # TypeScript config for IDE checks
+├── index.d.ts                  # Public type definitions for IntelliSense and TypeScript
+├── assets/                     # Central asset folders
+│   ├── audio/                  # Sound effects (.mp3) and background music
+│   └── images/                 # Character textures (.png), sprites, and backgrounds
 └── src/
-    ├── audio/                  # BeeAudioMixer: bus, fade, duck, pan 2D
+    ├── audio/                  # BeeAudioMixer: bus, fade, duck, 2D pan
     ├── core/                   # BeePathfinder, BeePrefab, BeeTween, BeeTimeline, BeePool, BeeTransform, BeeTime, BeeEntity, BeeTimer, scene, asset, save, grid
     ├── gameplay/               # Player, enemy, platform, collectible, menu
     ├── graphics/               # BeeLayer, BeeAnimator, camera, sprite, tilemap, text, particles
-    ├── input/                  # Tastiera, mouse, joystick, touch, button
+    ├── input/                  # Keyboard, mouse, joystick, touch, button
     ├── ui/                     # BeeUI: Control, panel, stack, label, button, nine-slice
     ├── physics/                # BeeSpatialHash, BeePhysicsWorld, BeeRigidBody, AABB groups
-    ├── plugins/                # contratto + BeeLocale + BeeInventory + BeeDialogue + BeeQuest + BeePost (il motore non importa questi file)
-    └── debug/                  # BeeLadybug: overlay e hitbox
+    ├── plugins/                # contract + BeeLocale + BeeInventory + BeeDialogue + BeeQuest + BeePost (the engine does not import these files)
+    └── debug/                  # BeeLadybug: overlay and hitboxes
 ```
 
-## ⏱ BeeTime (v2.3.0) — orologio di motore
+## ⏱ BeeTime (v2.3.0) — the engine clock
 
-`BeeTime` è l'orologio unico del core loop. Ogni frame fa **un** `tick(timestamp)`; da lì nascono due delta:
+`BeeTime` is the one clock of the core loop. Each frame does **one** `tick(timestamp)`; two deltas come out of it:
 
-| Asse | Campo | Si ferma in pausa? | Segue `timeScale`? | Uso |
+| Axis | Field | Stops while paused? | Follows `timeScale`? | Use |
 | --- | --- | --- | --- | --- |
-| Simulazione | `dt` / `elapsed` | sì (`dt = 0`) | sì | fisica, AI, sprite di gameplay, `BeeTimer` di default |
-| Reale | `unscaledDt` / `unscaledElapsed` | no | no | HUD, UI, mixer audio, timer di interfaccia |
+| Simulation | `dt` / `elapsed` | yes (`dt = 0`) | yes | physics, AI, gameplay sprites, `BeeTimer` by default |
+| Real | `unscaledDt` / `unscaledElapsed` | no | no | HUD, UI, audio mixer, interface timers |
 
-### Integrazione
+### Integration
 
-Il loop di `BeeEngine` chiama sempre `time.tick`, **renderizza sempre** (anche in pausa) e avanza scene/entità solo se il mondo non è in pausa.
+The `BeeEngine` loop always calls `time.tick`, **always renders** (even while paused), and advances scenes and entities only when the world is not paused.
 
 ```javascript
 import { BeeEngine, BeeTimer } from 'beeengine';
@@ -186,7 +189,7 @@ import { BeeEngine, BeeTimer } from 'beeengine';
 const gioco = new BeeEngine('testCanvas', 800, 600);
 gioco.start();
 
-gioco.pause();              // mondo fermo, HUD vivo
+gioco.pause();              // world frozen, HUD still live
 gioco.resume();
 gioco.setTimeScale(0.25);   // slow-motion
 gioco.time.togglePause();
@@ -194,23 +197,23 @@ gioco.time.togglePause();
 const hudTick = gioco.every(1, () => {}, { unscaled: true });
 ```
 
-### API essenziale
+### Essential API
 
-* `gioco.time.dt` — delta di simulazione (`unscaledDt * timeScale`; 0 in pausa). `maxDelta` (default 50 ms) clamp-a il tempo **reale**, prima della scala.
-* `gioco.time.unscaledDt` — delta reale dello stesso frame (vive in pausa).
-* `gioco.time.timeScale` — 0.25 / 1 / 2… (clamp 0–16 via `setScale`; il costruttore non clamp-a).
-* `gioco.time.begin()` — allinea il timestamp senza azzerare elapsed (start / ripartenza dopo `stop`).
-* `gioco.time.fps` — stima su finestra 0.5 s di tempo reale.
-* `gioco.time.consumeFixedSteps(fn)` — il loop lo chiama verso `physics.step` (passo 1/60, max 5). Le entity senza `body` restano a dt variabile.
-* `gioco.after` / `gioco.every` — timer sul clock del motore (vedi BeeTimer).
+* `gioco.time.dt` — simulation delta (`unscaledDt * timeScale`; 0 while paused). `maxDelta` (default 50 ms) clamps **real** time, before the scale.
+* `gioco.time.unscaledDt` — real delta of the same frame (keeps running while paused).
+* `gioco.time.timeScale` — 0.25 / 1 / 2… (clamped 0–16 via `setScale`; the constructor does not clamp).
+* `gioco.time.begin()` — aligns the timestamp without clearing elapsed (start / restart after `stop`).
+* `gioco.time.fps` — estimate over a 0.5 s window of real time.
+* `gioco.time.consumeFixedSteps(fn)` — the loop calls this into `physics.step` (step 1/60, max 5). Entities without a `body` stay on a variable dt.
+* `gioco.after` / `gioco.every` — timers on the engine clock (see BeeTimer).
 
-Demo visiva: apri `index.html` (via `main.js`). **F2** apre BeeLadybug.
+Visual demo: open `index.html` (via `main.js`). **F2** opens BeeLadybug.
 
-## ⏱ BeeTimer (v2.7.0) — cooldown, non un number a mano
+## ⏱ BeeTimer (v2.7.0) — a cooldown, not a hand-rolled number
 
-`BeeTime` è l'orologio. `BeeTimer` è l'evento: spawn, cooldown, durata bonus, tick HUD.
+`BeeTime` is the clock. `BeeTimer` is the event: spawn, cooldown, bonus duration, HUD tick.
 
-`gioco.timers` viene tickato **ogni frame**, anche in pausa. Un timer scalato prende `dt` (si ferma). Uno `unscaled` prende `unscaledDt` (vive). Non passare `dt` e sperare che il flag faccia magie: un numero è uno step esplicito.
+`gioco.timers` is ticked **every frame**, even while paused. A scaled timer takes `dt` (it stops). An `unscaled` one takes `unscaledDt` (it keeps going). Do not pass `dt` and hope the flag does something magic: a number is an explicit step.
 
 ```javascript
 const ricarica = gioco.after(1.5, () => arma.ready = true);
@@ -221,26 +224,26 @@ ricarica.resume();
 hud.cancel();
 ```
 
-| Metodo | Contratto |
+| Method | Contract |
 | --- | --- |
-| `start()` | azzera e parte |
-| `pause()` / `stop()` | ferma, tiene `elapsed` |
-| `resume()` | riparte senza azzerare |
-| `reset()` | azzera il clock, non cambia running |
-| `cancel()` | spegne e toglie dal clock |
+| `start()` | clears and starts |
+| `pause()` / `stop()` | stops, keeps `elapsed` |
+| `resume()` | continues without clearing |
+| `reset()` | clears the clock, does not change running |
+| `cancel()` | turns it off and removes it from the clock |
 
-One-shot: lo stato `finished` si imposta **prima** della callback. Loop: catch-up (max 8 fire a hitch), `duration <= 0` è errore. `BeeEnemyShooter.fire` e il boost temporaneo del player usano questa classe.
+One-shot: the `finished` state is set **before** the callback. Loop: catch-up (max 8 fires on a hitch), `duration <= 0` is an error. `BeeEnemyShooter.fire` and the player's temporary boost use this class.
 
-## 🎬 BeeAnimator — il grafo, non il clip
+## 🎬 BeeAnimator — the graph, not the clip
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/screen-recording-ezgif.com-video-to-gif-converter.gif" alt="🎬 BeeAnimator" width="600" />
-  <p><i>`🎬 BeeAnimatedSprite` riproduce un clip. `BeeAnimator` decide **quale** e **quando**.</i></p>
+  <p><i>`BeeAnimatedSprite` plays a clip. `BeeAnimator` decides **which** one and **when**.</i></p>
 </div>
 
-`BeeAnimatedSprite` riproduce un clip. `BeeAnimator` decide **quale** e **quando**: idle → run → jump, priorità, lock del colpo. Lo sprite resta il renderer. `entity.animator` viene tickato nel loop entity (dt di simulazione: in pausa il clip si ferma). Senza animator, `BeeEntity.update` ticka `entity.sprite` — niente primo frame eterno, niente doppio update se l'animator c'è.
+`BeeAnimatedSprite` plays a clip. `BeeAnimator` decides **which** one and **when**: idle → run → jump, priority, attack lock. The sprite stays the renderer. `entity.animator` is ticked in the entity loop (simulation dt: while paused the clip stops). Without an animator, `BeeEntity.update` ticks `entity.sprite` — no eternal first frame, no double update when the animator is there.
 
-L'Animator è fonte di verità sul loop: `#enter` chiama `sprite.play(clip, { restart: true, loop: next.loop })`. `play` con `loop` booleano sovrascrive `anim.loop` solo per quel play; senza opzione resta il clip. One-shot: ultimo frame + `finished: true`, il timer non accumula. `dt` enorme: al massimo 4 frame di ritardo in `timer`, **un** avanzamento per `update`. `fps` 0 / non numerico cade su 8. `draw` esce se manca `ctx` o i frame, e `restore()` gira sempre.
+The animator is the source of truth for the loop: `#enter` calls `sprite.play(clip, { restart: true, loop: next.loop })`. `play` with a boolean `loop` overrides `anim.loop` for that play only; without the option the clip's own value stays. One-shot: last frame + `finished: true`, the timer does not accumulate. A huge `dt`: at most 4 frames of lag in `timer`, **one** advance per `update`. `fps` of 0 or non-numeric falls back to 8. `draw` returns if `ctx` or the frames are missing, and `restore()` always runs.
 
 ```javascript
 const sprite = gioco.createAnimatedSprite(sheet, {
@@ -265,62 +268,62 @@ actor.sprite = sprite;
 actor.animator = animator;
 ```
 
-| Contratto | Significato |
+| Contract | Meaning |
 | --- | --- |
-| `lock` | finché il clip non è `finished`, gli **stati** con priorità ≤ non interrompono (vanno in coda). `#pick` gira anche sotto lock: priorità alta interrompe, bassa accoda |
-| `exitTo` | dove andare a clip finito (one-shot / lock) |
-| `when('*', to, pred)` | da qualsiasi stato |
-| `play(name, { force })` | richiesta manuale; `force` rompe il lock |
-| `onComplete` | una volta per ingresso nello stato, non ogni frame con `finished` |
+| `lock` | until the clip is `finished`, **states** with priority ≤ do not interrupt (they queue). `#pick` still runs under lock: a higher priority interrupts, a lower one queues |
+| `exitTo` | where to go when the clip ends (one-shot / lock) |
+| `when('*', to, pred)` | from any state |
+| `play(name, { force })` | manual request; `force` breaks the lock |
+| `onComplete` | once per entry into the state, not every frame while `finished` |
 
 
-`BeeAnimatedSprite.play` ritorna `true`/`false` (clip assente: `false` + `console.warn`). Se uno stato `lock:true` parte senza sprite, o `play` fallisce, l'Animator avvisa: resta bloccato, non è un unlock silenzioso.
+`BeeAnimatedSprite.play` returns `true`/`false` (missing clip: `false` + `console.warn`). If a `lock: true` state starts without a sprite, or `play` fails, the animator warns: it stays locked, it is not a silent unlock.
 
-Scelte di design (non bug): il primo `add()` è `initial` di default; `#queued` è uno slot solo; `set()` / `when()` su nomi sbagliati o stati non ancora registrati restano silenziosi.
+Design choices (not bugs): the first `add()` is `initial` by default; `#queued` is a single slot; `set()` / `when()` on bad names or states that are not registered yet stay silent.
 
-Demo: `examples/anim.html` — spazio one-shot, X attacco (`wantsAttack` si spegne in `onEnter`, come `consumeAttack`), H hitch. Test: `node scripts/test-beeanimator.mjs` e `node scripts/test-beeanimatedsprite.mjs`.
+Demo: `examples/anim.html` — space for a one-shot, X to attack (`wantsAttack` clears in `onEnter`, like `consumeAttack`), H for a hitch. Tests: `node scripts/test-beeanimator.mjs` and `node scripts/test-beeanimatedsprite.mjs`.
 
-## 📷 BeeCamera — dt, non un lerp per frame
+## 📷 BeeCamera — dt, not a lerp per frame
 
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/2026-10-1014-17-42-ezgif.com-video-to-gif-converter-1.gif" alt="BeeCamera & UI Demo" width="600" />
-  <p><i>BeeCamera in azione: il mondo scorre con la telecamera mentre la BeeUI mantiene l'HUD fisso in spazio schermo.</i></p>
+  <p><i>BeeCamera in action: the world scrolls with the camera while BeeUI keeps the HUD fixed in screen space.</i></p>
 </div>
 
 
 
-`follow(target)` **tiene** il bersaglio. Il loop, se è `gioco.camera` e c’è un target, chiama **una volta** `update(dt)` **dopo** scene / entity / `gioco.update` e **prima** di `apply`. Non chiamare `camera.update` a mano: due chiamate = due lerp. `follow` in `scene.update` (o una volta in `enter`) va bene. In `gioco.update` ora prende lo stesso frame; prima il tick stava prima e perdevi un frame.
+`follow(target)` **keeps** the target. The loop, when this is `gioco.camera` and there is a target, calls `update(dt)` **once**, **after** scene / entity / `gioco.update` and **before** `apply`. Do not call `camera.update` yourself: two calls = two lerps. `follow` in `scene.update` (or once in `enter`) is fine. In `gioco.update` it now takes the same frame; previously the tick ran first and you lost a frame.
 
-Centro: `worldX`/`worldY` se sono numeri, senno `x`/`y`. `width`/`height` mancanti valgono 0, non NaN. `smooth <= 0` o `>= 1` è snap (è il contratto: `follow(target, 0)` aggancia subito). Tra 0 e 1 è lerp su `dt` (stesso feeling a 30 e 60 fps). `dt` 0 / pausa → non segue il target; se x/y sono fuori dai bounds, li riporta sul bordo. Costruttore: w/h numerici, altrimenti 800×600. Target `destroyed` o `follow(null)`: non avanza, i bounds restano. `setBounds` clamp-a prima di tornare. Un numero non finito o un lato negativo non tocca i bounds già impostati (`setBounds(null)` li toglie).
+Center: `worldX`/`worldY` when they are numbers, otherwise `x`/`y`. Missing `width`/`height` count as 0, not NaN. `smooth <= 0` or `>= 1` is a snap (that is the contract: `follow(target, 0)` locks on immediately). Between 0 and 1 it is a lerp on `dt` (the same feel at 30 and 60 fps). `dt` of 0 / pause → it does not follow the target; if x/y are outside the bounds, it pulls them back to the edge. Constructor: numeric w/h, otherwise 800×600. A `destroyed` target or `follow(null)`: it does not advance, the bounds stay. `setBounds` clamps before returning. A non-finite number or a negative side does not touch bounds already set (`setBounds(null)` clears them).
 
-`enableAutoResize` scala solo il **CSS**. Il view è `canvas.width`/`height`; il motore allinea `camera.w`/`h` a quello (letterbox ≠ mondo più grande). `screenToWorld` / `worldToScreen` usano lo stesso `Math.round` di `apply`.
+`enableAutoResize` scales **CSS** only. The view is `canvas.width`/`height`; the engine aligns `camera.w`/`h` to that (letterbox ≠ a bigger world). `screenToWorld` / `worldToScreen` use the same `Math.round` as `apply`.
 
 ```javascript
 gioco.camera = gioco.createCamera(800, 600);
 gioco.camera.setBounds(0, 0, 1600, 900);
-gioco.camera.follow(hero, 0.08); // scene.update o enter — niente camera.update()
+gioco.camera.follow(hero, 0.08); // scene.update or enter — do not call camera.update()
 ```
 
-| Contratto | Significato |
+| Contract | Meaning |
 | --- | --- |
-| `follow` / `update` / `apply` / `setBounds` / `setSize` | tornano `this` |
-| `gioco.camera` + target | il loop ticka; `update()` a mano è no-op |
-| `apply` senza `ctx` | esce, non lancia |
-| bounds più stretti del view | centra sul bounds, non inverte il clamp |
-| `setBounds(null)` | toglie i limiti |
-| `setBounds` con numeri non validi | non cambia i bounds (niente azzeramento) |
-| bordo dei bounds | `Math.round(x/y)` resta dentro il lato, come `apply` |
-| `getViewBounds` / `isRectVisible` | stesso `Math.round` di `apply` (niente sfasamento 1px con tilemap) |
+| `follow` / `update` / `apply` / `setBounds` / `setSize` | return `this` |
+| `gioco.camera` + target | the loop ticks it; a manual `update()` is a no-op |
+| `apply` without `ctx` | returns, does not throw |
+| bounds tighter than the view | centers on the bounds, does not invert the clamp |
+| `setBounds(null)` | clears the limits |
+| `setBounds` with invalid numbers | does not change the bounds (no reset to zero) |
+| bounds edge | `Math.round(x/y)` stays inside the side, same as `apply` |
+| `getViewBounds` / `isRectVisible` | the same `Math.round` as `apply` (no 1px shift against a tilemap) |
 
-Niente zoom / shake / deadzone in questo giro. Test: `node scripts/test-beecamera.mjs`.
+No zoom / shake / deadzone in this pass. Test: `node scripts/test-beecamera.mjs`.
 
-## 🔊 BeeAudioMixer — bus, non cloneNode
+## 🔊 BeeAudioMixer — buses, not cloneNode
 
-`playSound` / `playMusic` erano one-shot e un loop. `gioco.audio` è il grafo: **master / music / sfx / ui / voice**, volume e mute per canale, fade, ducking della musica quando parla `voice`, pan 2D rispetto al listener (centro camera o canvas). Il mixer ticka ogni frame sul tempo reale.
+`playSound` / `playMusic` used to be a one-shot and a loop. `gioco.audio` is the graph: **master / music / sfx / ui / voice**, volume and mute per channel, fade, music ducking while `voice` is talking, 2D pan against the listener (camera center or canvas). The mixer ticks every frame on real time.
 
 ```javascript
-gioco.audio.unlock();                    // gesto utente
+gioco.audio.unlock();                    // user gesture
 gioco.audio.music(track, { fade: 0.6, volume: 0.5 });
 gioco.audio.play('hit', { bus: 'sfx', x: 120, y: 300 });
 gioco.audio.tone({ frequency: 180, duration: 1.1, bus: 'voice' }); // duck
@@ -328,20 +331,20 @@ gioco.audio.setVolume('sfx', 0.8);
 gioco.audio.fade('music', 0.2, 0.4);
 ```
 
-| Contratto | Significato |
+| Contract | Meaning |
 | --- | --- |
-| `bus` | catena verso master; mute sul padre zittisce i figli |
-| `duck` | default: `voice` abbassa `music` (amount 0.35) |
-| `x, y` | attenuazione + pan vs listener |
-| `tone()` | beep procedurale (demo senza mp3) |
+| `bus` | chain toward master; mute on the parent silences the children |
+| `duck` | default: `voice` lowers `music` (amount 0.35) |
+| `x, y` | attenuation + pan vs the listener |
+| `tone()` | procedural beep (demo without an mp3) |
 
-`playSound` / `playMusic` restano, ma passano dal mixer.
+`playSound` / `playMusic` stay, but they go through the mixer.
 
-## 🎞 BeeTween + BeeTimeline — interpolare proprietà, non un cooldown
+## 🎞 BeeTween + BeeTimeline — interpolate properties, not a cooldown
 
-`BeeTimer` conta i secondi. `BeeTween` **scrive** `x`, `alpha`, `scaleX`, `volume` ogni frame, con easing. `BeeTimeline` mette tween, attese e callback in sequenza (o in parallelo con `at`).
+`BeeTimer` counts seconds. `BeeTween` **writes** `x`, `alpha`, `scaleX`, `volume` every frame, with easing. `BeeTimeline` puts tweens, waits, and callbacks in sequence (or in parallel with `at`).
 
-`gioco.tweens` ticka ogni frame come i timer: scalato in pausa si ferma, `unscaled: true` no. `entity.alpha` (default 1) è applicato in `drawEntity`.
+`gioco.tweens` ticks every frame like the timers: scaled, it stops while paused; `unscaled: true` does not. `entity.alpha` (default 1) is applied in `drawEntity`.
 
 ```javascript
 gioco.to(box, { x: 640, alpha: 1 }, { duration: 0.6, ease: 'backOut' });
@@ -355,52 +358,52 @@ const cut = gioco.timeline()
     .start();
 ```
 
-`.to(a, { duration: 1 }).to(b, { duration: 1, at: 5 }).to(c, { duration: 1 })` — `c` parte a **t = 2** (coda fluent di `a`+`b`), non a t = 6. `at` piazza solo quell'item.
+`.to(a, { duration: 1 }).to(b, { duration: 1, at: 5 }).to(c, { duration: 1 })` — `c` starts at **t = 2** (the fluent tail of `a`+`b`), not at t = 6. `at` places only that item.
 
-| API | Contratto |
+| API | Contract |
 | --- | --- |
-| `gioco.to` / `from` / `fromTo` | un tween, overwrite sulle stesse chiavi |
-| `ease` | nome (`quadOut`, `backOut`, `bounceOut`…) o funzione `t => t` |
-| `yoyo` + `repeat` | andata/ritorno; ogni ciclo senza yoyo riparte dallo snapshot iniziale (non dalla posa finale). `repeat: Infinity` = loop |
-| `timeline().to(..., { at })` | `at` è tempo assoluto di quell'item; il cursore di coda per il prossimo `.to()` senza `at` resta in serie |
-| `timeline().call(fn, at)` / `set(target, props, at)` | marker a durata 0: allungano `duration` almeno fino ad `at` (anche su timeline vuota) |
-| `gioco.tweens.kill(target)` | spegne i tween su quell'oggetto |
+| `gioco.to` / `from` / `fromTo` | one tween, overwrite on the same keys |
+| `ease` | a name (`quadOut`, `backOut`, `bounceOut`…) or a function `t => t` |
+| `yoyo` + `repeat` | out and back; each cycle without yoyo restarts from the initial snapshot (not from the final pose). `repeat: Infinity` = loop |
+| `timeline().to(..., { at })` | `at` is that item's absolute time; the tail cursor for the next `.to()` without `at` stays in series |
+| `timeline().call(fn, at)` / `set(target, props, at)` | zero-duration markers: they extend `duration` at least out to `at` (even on an empty timeline) |
+| `gioco.tweens.kill(target)` | stops the tweens on that object |
 
-Limiti accettati (non sono bug): `onComplete` del tween figlio **non** scatta durante `seek()` — usa `call()` o `timeline.onComplete`. Il residuo di `dt` oltre la fine del ciclo non viene recuperato (nessun catch-up).
+Accepted limits (not bugs): a child tween's `onComplete` does **not** fire during `seek()` — use `call()` or `timeline.onComplete`. The leftover `dt` past the end of a cycle is not recovered (no catch-up).
 
 
 
-## 🖼 BeeLayer — pipeline di disegno, non l'array di entity
+## 🖼 BeeLayer — a draw pipeline, not the entity array
 
-Oggi l'ordine non è più «come stanno nell'array». `gioco.layers` è la pipeline: **background → world → ysort** in spazio mondo (sotto la camera), poi **ui** in spazio schermo *dopo* `restore`. HUD e mondo non condividono lo stesso passaggio.
+Order is no longer "however they sit in the array". `gioco.layers` is the pipeline: **background → world → ysort** in world space (under the camera), then **ui** in screen space *after* `restore`. HUD and world do not share the same pass.
 
-`BEE_LAYER` (fisica) è un bitmask. `BeeLayer` / `BEE_DRAW` sono pass di render. Non mescolarli.
+`BEE_LAYER` (physics) is a bitmask. `BeeLayer` / `BEE_DRAW` are render passes. Do not mix them.
 
 ```javascript
-entity.drawLayer = BEE_DRAW.YSORT;   // personaggi, alberi
-label.drawLayer = BEE_DRAW.UI;       // BeeText è già ui
+entity.drawLayer = BEE_DRAW.YSORT;   // characters, trees
+label.drawLayer = BEE_DRAW.UI;       // BeeText is already ui
 gioco.layers.add('fx', { space: 'world', sort: 'stable', order: 25 });
 ```
 
-Y-sort usa i piedi (`y + height`) o `entity.sortY`. A parità di Y l'ordine di raccolta resta stabile (chi è stato raccolto prima resta sotto).
+Y-sort uses the feet (`y + height`) or `entity.sortY`. On a Y tie, collection order stays stable (whoever was collected first stays underneath).
 
-| API | Contratto |
+| API | Contract |
 | --- | --- |
-| `BEE_DRAW.BACKGROUND / WORLD / YSORT` | spazio mondo, camera applicata |
-| `BEE_DRAW.UI` | spazio schermo, dopo la camera. Culling sul canvas, non sul frustum |
-| `sort: 'stable'` | ordine di raccolta, nessun shuffle |
-| `sort: 'y'` | piedi, poi indice (stabile) |
-| `scene.drawWorld` | sfondo mondo, prima delle entity, sotto la camera |
-| `scene.draw` | solo HUD, dopo `restore` — non un secondo `for` sulle entity |
-| figlio con altro `drawLayer` | esce dal parent e va nel suo pass (UI figlia di un actor) |
+| `BEE_DRAW.BACKGROUND / WORLD / YSORT` | world space, camera applied |
+| `BEE_DRAW.UI` | screen space, after the camera. Culling against the canvas, not the frustum |
+| `sort: 'stable'` | collection order, no shuffle |
+| `sort: 'y'` | feet, then index (stable) |
+| `scene.drawWorld` | world background, before entities, under the camera |
+| `scene.draw` | HUD only, after `restore` — not a second `for` over the entities |
+| a child with its own `drawLayer` | leaves the parent and goes to its own pass (UI child of an actor) |
 
-Limite: i figli *senza* `drawLayer` proprio si disegnano col parent (cappello sull'head), non vengono y-sorted da soli.
+Limit: children *without* their own `drawLayer` draw with the parent (a hat on the head). They are not y-sorted on their own.
 
-## 🧱 BeePrefab — fabbrica da dati, non `new` sparso
+## 🧱 BeePrefab — a factory from data, not scattered `new`
 
-Livelli, wave e oggetti tilemap istanziamo **la stessa ricetta** con override (`x`, `y`, `hp`). `new BeeEnemy(...)` resta nella factory del tipo, non nel gioco.
+Levels, waves, and tilemap objects instantiate **the same recipe** with overrides (`x`, `y`, `hp`). `new BeeEnemy(...)` stays inside the type's factory, not in the game.
 
-`gioco.prefabs` è già sull'engine. Tipi pronti: `entity`, `enemy`, `player`, `shooter`, `platform`, `collectible`, `text`. `gioco.spawn(name)` è il **pool**. `gioco.prefabs.spawn(name)` è la ricetta.
+`gioco.prefabs` is already on the engine. Built-in types: `entity`, `enemy`, `player`, `shooter`, `platform`, `collectible`, `text`. `gioco.spawn(name)` is the **pool**. `gioco.prefabs.spawn(name)` is the recipe.
 
 ```javascript
 gioco.prefabs.define('slime', {
@@ -421,106 +424,106 @@ gioco.prefabs.fromList([{ prefab: 'slime', x: 10, y: 20 }, { prefab: 'drone', x:
 gioco.prefabs.fromObjects(map.layers[2].objects); // Tiled: type/name/properties
 ```
 
-`extend` eredita un'altra ricetta. `setup(entity, spec, engine)` è l'ultimo gancio. I campi custom stanno in `props`. Spawn **non** muta la ricetta.
+`extend` inherits another recipe. `setup(entity, spec, engine)` is the last hook. Custom fields live in `props`. Spawn does **not** mutate the recipe.
 
-| API | Contratto |
+| API | Contract |
 | --- | --- |
-| `type(name, Class\|fn)` | registra come si costruisce quel tipo |
-| `define(name, spec)` | ricetta; sovrascrive se lo stesso nome |
-| `spawn(name, override)` | istanza nuova; `addToScene` default true |
-| `spawnMany` / `fromList` | wave / livello da array |
-| `fromObjects` | oggetti Tiled; tipi senza ricetta si saltano (salvo `strict`) |
+| `type(name, Class\|fn)` | registers how that type is built |
+| `define(name, spec)` | a recipe; overwrites the same name |
+| `spawn(name, override)` | a new instance; `addToScene` defaults to true |
+| `spawnMany` / `fromList` | a wave / level from an array |
+| `fromObjects` | Tiled objects; types with no recipe are skipped (unless `strict`) |
 | `collider: true` | `addRectCollider()` |
-| `children` | prefab annidati, non aggiunti di nuovo alla scena |
+| `children` | nested prefabs, not added to the scene again |
 
-`BeePool` è il riuso GC. `BeePrefab` è il template. Si possono combinare con `pool: 'enemy'` sulla ricetta (acquire + apply).
+`BeePool` is the GC reuse. `BeePrefab` is the template. They combine with `pool: 'enemy'` on the recipe (acquire + apply).
 
-## 🎁 BeeCollectible — raccogliere, non solo cadere
+## 🎁 BeeCollectible — pick it up, don't just let it fall
 
-Cade a `speed` fissa su **`worldY`** (non `y` locale). Fuori dallo schermo in basso: `reset()` in cima. Toccare il player non fa nulla da solo — la scena chiama `collect(collector)`.
+It falls at a fixed `speed` on **`worldY`** (not local `y`). Off the bottom of the screen: `reset()` at the top. Touching the player does nothing by itself — the scene calls `collect(collector)`.
 
 ```javascript
 if (player.collidesWith(item)) item.collect(player);
-// oppure
+// or
 gioco.collisions.overlap('player', 'loot', (p, item) => item.collect(p));
 ```
 
-`collect` è no-op se `destroyed` o `!active`. Chiama `onCollect(item, collector)` e poi `destroy()` (release se pooled, teardown altrimenti). `gravity`/`vx`/`vy` restano a 0: il moto è solo `speed`, `integrate()` non lo muove. `recycle()` esiste come hook di pool; oggi è vuoto perché `reset()` rigenera già posa e velocità all'`acquire`.
+`collect` is a no-op if `destroyed` or `!active`. It calls `onCollect(item, collector)` and then `destroy()` (release if pooled, teardown otherwise). `gravity`/`vx`/`vy` stay 0: motion is only `speed`, `integrate()` does not move it. `recycle()` exists as a pool hook; today it is empty because `reset()` already rebuilds pose and speed on `acquire`.
 
-## 👾 BeeEnemy — patrol su `worldX`, muro vero
+## 👾 BeeEnemy — patrol on `worldX`, a real wall
 
-`update` esce se `destroyed` / `!active`. Cammina su **`worldX`**, non `x` locale. `setPatrolBounds(minX, maxX)` è AABB: a destra `worldX + width`, non il bordo sinistro dello sprite. Oltre il limite: clamp + inversione di `speed`. Il moto è solo `speed` — non accendere `vx`/`gravity` insieme.
+`update` returns if `destroyed` / `!active`. It walks on **`worldX`**, not local `x`. `setPatrolBounds(minX, maxX)` is an AABB: on the right, `worldX + width`, not the sprite's left edge. Past the limit: clamp + `speed` reverses. Motion is only `speed` — do not turn on `vx`/`gravity` as well.
 
 
-## 🟫 BeePlatform — sprite, non un collider
+## 🟫 BeePlatform — a sprite, not a collider
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/screen-recording-ezgif.com-video-to-gif-converter-3.gif" alt="BeePlatform" width="600" />
-  <p><i>🟫 BeePlatform: Sprite statico per i solidi: color / textureKey, la fisica sta su collisions.solid</i></p>
+  <p><i>🟫 BeePlatform: a static sprite for solids. color / textureKey; physics lives on collisions.solid</i></p>
 </div>
 
-Rettangolo o texture. La solidità **non** vive sulla classe: la scena fa `collisions.solid('player', 'solids')` e il mover chiama `resolvePlatformCollision`. `draw` fa `save`/`restore` e chiama `getAsset` solo se esiste.
+A rectangle or a texture. Solidity does **not** live on the class: the scene does `collisions.solid('player', 'solids')` and the mover calls `resolvePlatformCollision`. `draw` does `save`/`restore` and calls `getAsset` only when it exists.
 
-Demo: apri `examples/platform.html` (WASD / frecce, spazio per saltare).
+Demo: open `examples/platform.html` (WASD / arrows, space to jump).
 
 
 
-## 🧍 BeePlayer — platformer / free, non un sasso senza input
+## 🧍 BeePlayer — platformer / free, not a rock without input
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/screen-recording-ezgif.com-video-to-gif-converter-1-1.gif" alt="BeePlayer" width="600" />
-  <p><i>🧍BeePlayer: Senza 'input' la fisica gira lo stesso</i></p>
+  <p><i>🧍 BeePlayer: without `input` the physics still runs</i></p>
 </div>
 
-Senza `input` la fisica gira lo stesso (`integrate`, gravità, figli). Solo `destroyed` / `!active` escono. `setMode('free')` mette `gravity = 0`; `setMode('platformer')` la rimette a 500. Non assegnare `this.mode` a mano.
+Without `input` the physics still runs (`integrate`, gravity, children). Only `destroyed` / `!active` return. `setMode('free')` sets `gravity = 0`; `setMode('platformer')` puts it back to 500. Do not assign `this.mode` by hand.
 
-`consumeAttack()` legge e spegne `wantsAttack` (X/J). Chiamalo in **`scene.lateUpdate`** (dopo il tick entity dello stesso frame), non in `scene.update`. `boostJump` è permanente; `boostJumpTemporary` copre e allo scadere torna al permanente, non a `baseJumpForce` secco. In prefab `mode: 'free'` vince su un eventuale `gravity` nella stessa ricetta (`setMode` è applicato dopo).
+`consumeAttack()` reads and clears `wantsAttack` (X/J). Call it in **`scene.lateUpdate`** (after the same frame's entity tick), not in `scene.update`. `boostJump` is permanent; `boostJumpTemporary` overrides it and, when it expires, returns to the permanent value, not to a bare `baseJumpForce`. In a prefab, `mode: 'free'` wins over a `gravity` in the same recipe (`setMode` is applied after).
 
-`draw` avvolge sprite/texture/rettangolo in `save`/`restore`.
+`draw` wraps sprite / texture / rectangle in `save` / `restore`.
 
-Limiti d'uso (non bug): `takeDamage` non ha invulnerabilità; il salto in platformer funziona se `collisions.run()` gira **prima** dell'update entity (come la demo); `potenziaSalto*` sono solo alias.
+Limits (not bugs): `takeDamage` has no invulnerability; the platformer jump works if `collisions.run()` runs **before** the entity update (as in the demo); `potenziaSalto*` are aliases only.
 
-Demo: `examples/player.html` — F cambia modalità, X attacca.
+Demo: `examples/player.html` — F changes mode, X attacks.
 
-## 🔫 BeeEnemyShooter — rimbalzo clampato, non flip del segno
+## 🔫 BeeEnemyShooter — clamped bounce, not a sign flip
 
-`update` esce se `destroyed` / `!active`. Rimbalza su `worldX`/`worldY` dentro `setBounds` (se manca, il canvas). Oltre il bordo: clamp + `Math.abs` sulla velocità — niente jitter. Il moto è `vx`/`vy`; `speed` resta 0 così il patrol locale di `BeeEnemy` non si somma.
+`update` returns if `destroyed` / `!active`. It bounces on `worldX`/`worldY` inside `setBounds` (the canvas, if bounds are missing). Past the edge: clamp + `Math.abs` on velocity — no jitter. Motion is `vx`/`vy`; `speed` stays 0 so `BeeEnemy`'s local patrol does not add on top.
 
-`shoot()` mette il proiettile in `bulletGroup` (default `'hazards'`) via `collisions.add`. Fermato (`vx === vy === 0`) spara in giù, non in su. In pool: `recycle()` cancella `fire`, `reset()` fa `fire.start()` (stesso `BeeTimer`, niente new).
+`shoot()` puts the bullet in `bulletGroup` (default `'hazards'`) through `collisions.add`. Stopped (`vx === vy === 0`) it fires downward, not upward. In a pool: `recycle()` clears `fire`, `reset()` calls `fire.start()` (same `BeeTimer`, no `new`).
 
-## 🧭 BeePathfinder — A* e flow field, non chase in linea retta
+## 🧭 BeePathfinder — A* and flow field, not a straight chase
 
-`gioco.pathfinder` cammina su `BeeGrid` / `BeeTilemap`. 0 è camminabile (o `walkable` custom). I solidi della tilemap usano `isSolidTile`. `setBlocked` aggiunge ostacoli runtime (porte, corpi) e invalida i path. `track` ricalcola solo se cambiano goal o versione.
+`gioco.pathfinder` walks on `BeeGrid` / `BeeTilemap`. `0` is walkable (or a custom `walkable`). Tilemap solids use `isSolidTile`. `setBlocked` adds runtime obstacles (doors, bodies) and invalidates paths. `track` recomputes only when the goal or the version changes.
 
 ```javascript
 gioco.setGrid(new BeeGrid(25, 18, 32));
 const nav = gioco.pathfinder;
-nav.useTilemap(mappa);          // oppure useGrid / useCells
+nav.useTilemap(mappa);          // or useGrid / useCells
 
 const path = nav.find(hunter, target);
 nav.follow(hunter, path, dt, hunter.speed);
-nav.chase(hunter, target, dt);  // track + follow, path su hunter.path
+nav.chase(hunter, target, dt);  // track + follow, path on hunter.path
 
-nav.flow(target);               // un goal, tanti agenti
+nav.flow(target);               // one goal, many agents
 const dir = nav.sampleFlow(agent);
 ```
 
-Diagonale octile, **niente taglio angolo** (`cornerCut: false`): non si passa tra due muri in diagonale. Fuori mappa = solido. Il goal su una cella bloccata → `found: false`. Lo start sì (l'agente è già lì).
+Octile diagonal, **no corner cutting** (`cornerCut: false`): you cannot pass between two walls diagonally. Off the map = solid. A goal on a blocked cell → `found: false`. The start cell is allowed (the agent is already there).
 
-| API | Contratto |
+| API | Contract |
 | --- | --- |
-| `find` / `findCells` | A* → `BeePath` (celle + punti mondo al centro) |
-| `track` | riusa il path se goal e muri sono gli stessi |
-| `follow` | avanza i waypoint, scrive `worldX/Y` |
-| `chase` | inseguimento; ricalcola se il target cambia cella |
-| `flow` / `sampleFlow` | campo verso un goal (wave / stormo) |
-| `setBlocked(c, r)` | ostacolo extra, bump `version` |
+| `find` / `findCells` | A* → `BeePath` (cells + world points at the center) |
+| `track` | reuses the path if the goal and the walls are the same |
+| `follow` | steps the waypoints, writes `worldX/Y` |
+| `chase` | pursuit; recomputes when the target changes cell |
+| `flow` / `sampleFlow` | a field toward one goal (wave / flock) |
+| `setBlocked(c, r)` | extra obstacle, bumps `version` |
 
-Limite: non è steering con raggio. Un agent più grosso di una cella va trattato con celle “inflate” (blocca i vicini) — non lo fa da solo.
+Limit: this is not radius steering. An agent bigger than a cell has to be handled with inflated cells (block the neighbors) — it does not do that by itself.
 
-## 🖥 BeeUI — Control, non un bottone su canvas
+## 🖥 BeeUI — Control, not a button on the canvas
 
-`gioco.ui` è un albero in **spazio schermo**, dopo `restore` della camera. Vive in pausa. Ancoraggi tipo Godot `Control` / uGUI: frazioni 0–1 + offset in pixel. `BeeButton` resta il widget legacy su entity; i menu nuovi usano `BeeUIButton`.
+`gioco.ui` is a tree in **screen space**, after the camera `restore`. It stays alive while paused. Anchors match Godot `Control` / uGUI: fractions 0–1 plus a pixel offset. `BeeButton` stays the legacy entity widget; new menus use `BeeUIButton`.
 
 ```javascript
 const ui = gioco.ui;
@@ -538,26 +541,26 @@ menu.add(new BeeUIButton({ text: 'Lento', onClick: () => gioco.setTimeScale(0.25
 ui.add(menu);
 ```
 
-Tab / Shift+Tab, frecce (o WASD), Enter/Space, D-pad e A del gamepad. Focus con bordo. Nine-slice: `drawNineSlice` + `panel.image` / `panel.slice`.
+Tab / Shift+Tab, arrows (or WASD), Enter/Space, D-pad and gamepad A. Focus draws a border. Nine-slice: `drawNineSlice` + `panel.image` / `panel.slice`.
 
-| API | Contratto |
+| API | Contract |
 | --- | --- |
-| `anchor(preset, { x, y, width, height, margin })` | `topLeft` / `topRight` / `center` / `full` / lati |
-| `BeeStack` | `v` o `h`, gap, padding; i figli non usano l'array mondo |
-| `BeePanel` | fill, bordo, nine-slice |
-| `focusNext` / `focusToward` | anello dei `focusable` visibili |
-| `update` | ogni frame, anche in pausa, prima di `input.endFrame` |
+| `anchor(preset, { x, y, width, height, margin })` | `topLeft` / `topRight` / `center` / `full` / sides |
+| `BeeStack` | `v` or `h`, gap, padding; children do not use the world array |
+| `BeePanel` | fill, border, nine-slice |
+| `focusNext` / `focusToward` | ring of visible `focusable` nodes |
+| `update` | every frame, even while paused, before `input.endFrame` |
 
-Limite: non è HTML/DOM. Niente input text nativo, scroll view o flex wrap — quelli sono plugin.
+Limit: this is not HTML/DOM. No native text input, scroll view, or flex wrap — those are plugins.
 
-## 🔌 Plugin — registro cieco (2.9.0)
+## 🔌 Plugins — blind registry (2.9.0)
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/screen-recording-ezgif.com-video-to-gif-converter-5.gif" alt="🔌 Plugin" width="600" />
-  <p><i> #BeeLocale: pura lettura #BeeInventornon: disegna e non entra nel loopy </i></p>
+  <p><i>BeeLocale is read-only. BeeInventory draws nothing and does not enter the loop.</i></p>
 </div>
 
-Il motore **non importa** i plugin. Contratto in `src/plugins/PLUGIN_CONTRACT.md`: `attach` / `detach`, `registerPlugin` / `unregisterPlugin`. Se serve un frame: `engine.onTick(fn)`, mai `loop()` né sovrascrivere `update`.
+The engine **does not import** plugins. The contract is `src/plugins/PLUGIN_CONTRACT.md`: `attach` / `detach`, `registerPlugin` / `unregisterPlugin`. If you need a frame: `engine.onTick(fn)`, never `loop()` and never override `update`.
 
 ```javascript
 import { BeeEngine } from 'beeengine';
@@ -575,7 +578,7 @@ const locale = new BeeLocale({
 locale.attach(gioco);
 locale.t('play');   // Gioca
 locale.t('hint');   // Press start (fallback)
-locale.t('ghost');  // ghost (chiave visibile, non "")
+locale.t('ghost');  // ghost (the key stays visible, never "")
 
 const inventory = new BeeInventory({ slots: 1, equipSlots: ['hand'], engine: gioco });
 inventory.defineItem('potion', {
@@ -598,7 +601,7 @@ dialogue.load({
         { id: 'map', speaker: 'Guida', text: 'Il villaggio è a est.' }
     ]
 });
-// nella scena: scene.update → dialogue.handleInput(input); scene.draw → dialogue.draw(ctx)
+// in the scene: scene.update → dialogue.handleInput(input); scene.draw → dialogue.draw(ctx)
 
 const quest = new BeeQuest({ engine: gioco, inventory, locale });
 quest.define('chiave', {
@@ -611,43 +614,43 @@ quest.define('chiave', {
     rewards: [{ type: 'item', id: 'potion' }]
 });
 quest.start('chiave');
-quest.setFlag('parlato', true);          // chiude 'parla'
+quest.setFlag('parlato', true);          // closes 'parla'
 quest.addProgress('chiave', 'monete');   // 1/3
 quest.onChange((ev) => { /* start, goal, progress, done, fail, reset, flag, reward, ... */ });
 ```
 
-`BeeLocale` è pura lettura. Chi disegna chiama `t(key)`. `BeeInventory` non disegna e non entra nel loop: `add` dice sempre cosa non è entrato (`left`), `equip` / `unequip` o riescono per intero o lasciano lo stato com'era. Le definizioni restano nel codice; `toJSON` salva solo slot ed equipaggiamento. Demo: `examples/inventory.html` (collectible + conteggi via `BeeLocale.t`). Test: `node scripts/test-beeinventory.mjs`.
+`BeeLocale` is read-only. Whoever draws calls `t(key)`. `BeeInventory` does not draw and does not enter the loop: `add` always says what did not fit (`left`), `equip` / `unequip` either succeed completely or leave the state as it was. Definitions stay in code; `toJSON` saves slots and equipment only. Demo: `examples/inventory.html` (collectible + counts through `BeeLocale.t`). Test: `node scripts/test-beeinventory.mjs`.
 
-`BeeDialogue` tiene lo stato di un albero di dialogo (speaker, testo, scelte) e non ha né tick né listener propri: la scena chiama `handleInput(input)` in `update` e `draw(ctx)` in `scene.draw` (spazio schermo, dopo la camera). Un nodo senza `choices` si avanza con `advance()`, uno con `choices` con `choose(index)`; il verbo sbagliato è `false` e avvisa. `*Key` si risolve con un locale (opzione, `setLocale` o `engine.plugin('locale')`), senza locale vale il letterale o la chiave grezza, mai vuoto. `onChange` emette `start`, `node`, `choice`, `advance`, `end` (con `reason`: `finished`, `cancel`, `restart`, `reload`, `missing-node`). `start()` da aperto fa un restart pulito. L'albero con id duplicati o malformato lancia al `load`; un `next` che non esiste avvisa al load e a runtime chiude con `missing-node`. `toJSON` salva albero e stato; `fromJSON` riapre sul nodo salvato emettendo solo `node`. Demo: `examples/dialogue.html` (E interagisci, L cambia lingua). Test: `node scripts/test-beedialogue.mjs`. 
+`BeeDialogue` holds the state of a dialogue tree (speaker, text, choices) and has neither a tick nor its own listeners: the scene calls `handleInput(input)` in `update` and `draw(ctx)` in `scene.draw` (screen space, after the camera). A node without `choices` advances with `advance()`, a node with `choices` with `choose(index)`; the wrong verb is `false` and warns. `*Key` resolves through a locale (the option, `setLocale`, or `engine.plugin('locale')`); without a locale the literal or the raw key is used, never empty. `onChange` emits `start`, `node`, `choice`, `advance`, `end` (with `reason`: `finished`, `cancel`, `restart`, `reload`, `missing-node`). `start()` while open does a clean restart. A tree with duplicate ids or a malformed tree throws at `load`; a `next` that does not exist warns at load and at runtime closes with `missing-node`. `toJSON` saves the tree and the state; `fromJSON` reopens on the saved node and emits only `node`. Demo: `examples/dialogue.html` (E interact, L switches language). Test: `node scripts/test-beedialogue.mjs`. 
 
-`BeeQuest` tiene lo stato di quest e obiettivi e non disegna né ha tick: il gioco chiama `setFlag`, `complete`, `addProgress` e legge lo stato con `describe(id)` / `list(status)` (copie con i testi già risolti). Una quest ha `mode` (`all` o `any`), `order` (`free` o `sequential`) e `requires`; un goal `optional` non blocca il completamento. I goal `flag` e quelli dei tipi registrati si chiudono da soli quando cambia lo stato; dopo un `fromJSON` chiama tu `evaluate()`. Gli eventi di `onChange` (`define`, `start`, `goal`, `progress`, `done`, `fail`, `reset`, `flag`, `reward`, `restore`) partono in ordine, a stato già coerente, e un listener può cambiare lo stato senza anelli. Le ricompense sono dichiarative: `item` (via `BeeInventory.add`, consegnato per intero o per niente), `flag`, oppure un tipo tuo che arriva solo come evento con `granted: false`. Una definizione malformata lancia in `define`; il resto avvisa e ritorna `false`. `toJSON` salva solo lo stato (flag, quest, goal), non le definizioni. Demo: `examples/quest.html` (E parla, C moneta, O segreto, Q diario, S salva, L carica, G lingua, R ricomincia). Test: `node scripts/test-beequest.mjs`.
+`BeeQuest` holds quest and goal state and does not draw or tick: the game calls `setFlag`, `complete`, `addProgress` and reads state with `describe(id)` / `list(status)` (copies with text already resolved). A quest has `mode` (`all` or `any`), `order` (`free` or `sequential`) and `requires`; an `optional` goal does not block completion. `flag` goals and goals of registered types close by themselves when state changes; after `fromJSON` you call `evaluate()`. `onChange` events (`define`, `start`, `goal`, `progress`, `done`, `fail`, `reset`, `flag`, `reward`, `restore`) fire in order, on state that is already consistent, and a listener can change state without loops. Rewards are declarative: `item` (through `BeeInventory.add`, delivered in full or not at all), `flag`, or your own type that arrives only as an event with `granted: false`. A malformed definition throws in `define`; everything else warns and returns `false`. `toJSON` saves state only (flags, quests, goals), not definitions. Demo: `examples/quest.html` (E talk, C coin, O secret, Q journal, S save, L load, G language, R restart). Test: `node scripts/test-beequest.mjs`.
 
-`BeePost` è la presentazione, non la camera. Non ha tick: `update(dt)` sta in `scene.update`, `applyShake(ctx)` all'inizio di `scene.drawWorld` (il mondo si sposta, l'HUD no, perché il motore ripristina il contesto prima di `scene.draw`) e `draw(ctx)` in `scene.draw`, sopra il mondo. Un `fadeTo`, un `flash` o uno `shake` già in corso viene sostituito dal nuovo. La palette accetta solo `#rgb` e `#rrggbb` e li converte in numeri una volta, in `setPalette`. Sostituisce solo il colore identico: antialiasing e immagini scalate creano bordi con colori intermedi che non sono nella mappa e restano com'erano, ed è il comportamento previsto. Se il canvas ha disegnato un'immagine di un altro dominio, `getImageData` non può leggerlo: un solo avviso, la palette si spegne e il resto del disegno continua. Demo: `examples/post.html` (F fade, G flash, S shake, P palette). Test: `node scripts/test-beepost.mjs`. Prossimi (uno alla volta): Light, Net, Spine.
+`BeePost` is presentation, not the camera. It has no tick: `update(dt)` goes in `scene.update`, `applyShake(ctx)` at the start of `scene.drawWorld` (the world moves, the HUD does not, because the engine restores the context before `scene.draw`), and `draw(ctx)` in `scene.draw`, above the world. A `fadeTo`, `flash`, or `shake` already running is replaced by the new one. The palette accepts only `#rgb` and `#rrggbb` and converts them to numbers once, in `setPalette`. It replaces an identical color only: antialiasing and scaled images create edge pixels with in-between colors that are not in the map and stay as they were, and that is the intended behavior. If the canvas has drawn an image from another origin, `getImageData` cannot read it: one warning, the palette turns off, and the rest of the drawing continues. Demo: `examples/post.html` (F fade, G flash, S shake, P palette). Test: `node scripts/test-beepost.mjs`. Next (one at a time): Light, Net, Spine.
 
-## 🎬 BeeSceneManager — replace, non stack
+## 🎬 BeeSceneManager — replace, not a stack
 
-`change` sostituisce la scena. Stesso nome = restart (`onExit`/`exit` → sweep entity → `onEnter`/`enter`). Non è uno stack: niente push/pop/fade.
+`change` replaces the scene. The same name = restart (`onExit`/`exit` → entity sweep → `onEnter`/`enter`). It is not a stack: no push/pop/fade.
 
-Il manager è l’unico owner del **tick** entity. Il **disegno** delle entity è di `BeeLayer`. `scene.drawWorld` è lo sfondo mondo; `scene.draw` è HUD.
+The manager is the only owner of the entity **tick**. Entity **drawing** belongs to `BeeLayer`. `scene.drawWorld` is the world background; `scene.draw` is the HUD.
 
-| API | Contratto |
+| API | Contract |
 | --- | --- |
-| `add(name, scene)` | registra; `add(null)` lancia |
-| `change(name, data)` | replace + restart; `change` dentro `update` slitta le entity al frame dopo |
-| `scene.lateUpdate` | dopo il tick entity dello stesso frame (`consumeAttack`, reazioni) |
-| `remove(name)` | sweep + toglie dalla Map |
-| `persistEntities: true` | uscire non distrugge le entity |
-| `gioco.addEntity` | se c’è una scena corrente, va lì, non in `engine.entities` |
+| `add(name, scene)` | registers; `add(null)` throws |
+| `change(name, data)` | replace + restart; `change` inside `update` defers entities to the next frame |
+| `scene.lateUpdate` | after the same frame's entity tick (`consumeAttack`, reactions) |
+| `remove(name)` | sweep + removes it from the Map |
+| `persistEntities: true` | leaving does not destroy entities |
+| `gioco.addEntity` | if there is a current scene, it goes there, not into `engine.entities` |
 
-`gioco.setScene(name)` chiama `destroy()` su ogni voce di `engine.entities` (body esce dal world; pooled torna in pila), poi svuota l’array e fa `scenes.change`. Senza quel ciclo il body restava nel world — leak silenzioso.
+`gioco.setScene(name)` calls `destroy()` on every entry in `engine.entities` (the body leaves the world; pooled objects return to the stack), then empties the array and calls `scenes.change`. Without that loop the body stayed in the world — a silent leak.
 
-`engine.destroy()` chiama `scenes.destroy()` (exit della corrente, sweep di tutte, Map vuota). Stacca resize, unlock audio, `BeeInput` e il joystick.
+`engine.destroy()` calls `scenes.destroy()` (exit the current one, sweep all of them, empty Map). It detaches resize, audio unlock, `BeeInput`, and the joystick.
 
-`enableAutoResize` sostituisce l’handler precedente: due chiamate non accumulano listener `resize`.
+`enableAutoResize` replaces the previous handler: two calls do not stack `resize` listeners.
 
-## 📋 BeeMenuScene — menu, non splash verso `'game'`
+## 📋 BeeMenuScene — a menu, not a splash toward `'game'`
 
-Scena riusabile: `enter` / `exit` / `update` / `draw`. Il target non è mai hardcodato.
+A reusable scene: `enter` / `exit` / `update` / `draw`. The target is never hardcoded.
 
 ```javascript
 gioco.scenes.add('menu', new BeeMenuScene({
@@ -661,57 +664,57 @@ gioco.scenes.add('menu', new BeeMenuScene({
 }));
 ```
 
-Senza `items`: Invio / Spazio / click → `next` o `onStart(engine)`. Con `items`: frecce / WASD, conferma, click sulla voce. `draw` fa `save`/`restore`. Il blink usa `engine.time.elapsed`, non `Date.now()`. Senza engine: `console.warn`, non no-op muto.
+Without `items`: Enter / Space / click → `next` or `onStart(engine)`. With `items`: arrows / WASD, confirm, click the row. `draw` does `save`/`restore`. The blink uses `engine.time.elapsed`, not `Date.now()`. Without an engine: `console.warn`, not a silent no-op.
 
-Il loop **non** chiama `scenes.update` in pausa. Un menu + `engine.pause()` è schermo fermo — non è un bug della scena, è il contratto del loop.
+The loop does **not** call `scenes.update` while paused. A menu plus `engine.pause()` is a frozen screen — that is the loop contract, not a scene bug.
 
-## 🧭 BeeTransform (v2.5.0) — scena grafo affine
+## 🧭 BeeTransform (v2.5.0) — affine scene graph
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/download.png" alt="🧭 BeeTransform " width="600" />
-  <p><i>🧭 BeeTransform è la geometria.</i></p>
+  <p><i>🧭 BeeTransform is the geometry.</i></p>
 </div>
 
-`BeeTransform` è la geometria. `BeeEntity` ne possiede una (`entity.transform`) e non ricalcola più il mondo come somma di offset.
+`BeeTransform` is the geometry. `BeeEntity` owns one (`entity.transform`) and no longer rebuilds the world as a sum of offsets.
 
-Matrice locale: `T(pos) · R · S · T(-pivot)`.  
-Matrice mondo: `parent.world · local`. Cache dirty-flag, zero allocazioni nel tick.
+Local matrix: `T(pos) · R · S · T(-pivot)`.
+World matrix: `parent.world · local`. Dirty-flag cache, zero allocations in the tick.
 
-| Locale | Mondo |
+| Local | World |
 | --- | --- |
 | `x`, `y`, `rotation`, `scaleX/Y`, `pivotX/Y` | `worldX/Y`, `worldRotation`, `worldScaleX/Y` |
-| `setPivot` / `setPivotNormalized` | `setWorldOrigin` (inverte la catena, non sottrae) |
-| `applyWorldTo(ctx)` | disegna in spazio locale |
+| `setPivot` / `setPivotNormalized` | `setWorldOrigin` (inverts the chain, it does not subtract) |
+| `applyWorldTo(ctx)` | draws in local space |
 
 ```javascript
 hub.transform.setPivot(36, 36);
 hub.angularVelocity = 0.8;
-hub.addChild(satellite);          // satellite.x/y restano locali
+hub.addChild(satellite);          // satellite.x/y stay local
 ctx.save();
 entity.applyWorldTransform(ctx);
 ctx.fillRect(0, 0, entity.width, entity.height);
 ctx.restore();
 ```
 
-`getWorldAABB()` è l'AABB dell'OBB ruotato: Ladybug disegna i quattro spigoli, il culling usa i bounds giusti.
+`getWorldAABB()` is the AABB of the rotated OBB: Ladybug draws the four corners, culling uses the real bounds.
 
-## ⚖ BeeRigidBody + BeePhysicsWorld — corpo e mondo, non AABB a gruppi
+## ⚖ BeeRigidBody + BeePhysicsWorld — body and world, not group AABBs
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/beephysics-crop.gif" alt="⚖ BeeRigidBody + BeePhysicsWorld " width="600" />
-  <p><i>⚖ BeeRigidBody + BeePhysicsWorld gravità di scena, massa, impulsi.</i></p>
+  <p><i>⚖ BeeRigidBody + BeePhysicsWorld: scene gravity, mass, impulses.</i></p>
 </div>
 
-`BeeEntity` resta dati. `BeeTransform` resta geometria. La fisica vive in `gioco.physics` (`BeePhysicsWorld`): gravità di scena, massa, impulsi, layer/mask, forme box/cerchio/capsula. `BeeCollisionSystem` **non** è questo: è ancora il risolutore AABB a gruppi per il platformer.
+`BeeEntity` stays data. `BeeTransform` stays geometry. Physics lives in `gioco.physics` (`BeePhysicsWorld`): scene gravity, mass, impulses, layer/mask, box/circle/capsule shapes. `BeeCollisionSystem` is **not** this: it is still the group AABB solver for the platformer.
 
-Il loop chiama `time.consumeFixedSteps` → `physics.step`. Se l'entità ha un `body`, `integrate()` non si muove da sola. `query`, `queryPoint` e `queryRadius` ricostruiscono l'hash dai corpi attivi e tengono solo l'AABB vero, anche se `step` non è mai partito. `onEndOverlap` chiude la coppia anche quando un corpo esce dal mondo (`remove` o entity `destroyed`) con l'overlap ancora aperto.
+The loop calls `time.consumeFixedSteps` → `physics.step`. If the entity has a `body`, `integrate()` does not move it on its own. `query`, `queryPoint`, and `queryRadius` rebuild the hash from active bodies and keep only the real AABB, even if `step` has never run. `onEndOverlap` closes the pair even when a body leaves the world (`remove`, or a `destroyed` entity) with the overlap still open.
 
-| Layer | Uso tipico |
+| Layer | Typical use |
 | --- | --- |
-| `BEE_LAYER.WORLD` | pavimento, muri |
-| `BEE_LAYER.PLAYER` | corpi dinamici di gameplay |
-| `BEE_LAYER.TRIGGER` | sensor: `isTrigger`, niente bounce |
-| `BEE_LAYER.GHOST` | il player lo ignora se non è nel `mask` |
+| `BEE_LAYER.WORLD` | floor, walls |
+| `BEE_LAYER.PLAYER` | gameplay dynamic bodies |
+| `BEE_LAYER.TRIGGER` | sensors: `isTrigger`, no bounce |
+| `BEE_LAYER.GHOST` | ignored by the player unless it is in the `mask` |
 
 ```javascript
 const body = entity.addRigidBody({
@@ -725,34 +728,34 @@ const body = entity.addRigidBody({
 body.applyImpulse(0, -420);
 
 gioco.physics.gravityY = 980;
-gioco.physics.onBeginOverlap = (a, b) => { /* trigger o sensor */ };
+gioco.physics.onBeginOverlap = (a, b) => { /* trigger or sensor */ };
 ```
 
-Click in demo: impulso verso il puntatore. F2 Ladybug disegna la forma del body, non solo il rettangolo.
+Click in the demo: an impulse toward the pointer. F2 Ladybug draws the body shape, not only the rectangle.
 
-## 🗺 BeeSpatialHash — chi è vicino a questo AABB?
+## 🗺 BeeSpatialHash — who is near this AABB?
 
-Le coppie n² esplodono con decine di proiettili. `BeeSpatialHash` è un indice a celle (non un quadtree: i body di gameplay hanno taglia simile, l'hash è più stabile). `gioco.physics.hash` si ricostruisce ogni `step`. `gioco.spatial` è lo stesso indice, per i query di gioco.
+n² pairs explode with dozens of bullets. `BeeSpatialHash` is a cell index (not a quadtree: gameplay bodies are a similar size, the hash is more stable). `gioco.physics.hash` is rebuilt every `step`. `gioco.spatial` is the same index, for gameplay queries.
 
 ```javascript
 const hits = gioco.physics.queryRadius(x, y, 80);
 for (let i = 0; i < hits.length; i++) {
-    hits[i].applyImpulse(0, -300);   // esplosione
+    hits[i].applyImpulse(0, -300);   // explosion
 }
 ```
 
-`BeeCollisionSystem` e Ladybug usano lo stesso broadphase. Cella default 64px (`cellSize`).
+`BeeCollisionSystem` and Ladybug use the same broadphase. Default cell 64px (`cellSize`).
 
-## ♻️ BeePool (v2.6.0) — spawn/release, non create/destroy
+## ♻️ BeePool (v2.6.0) — spawn/release, not create/destroy
 
-Create/destroy di bullet e particelle è il hitch GC più comune in Canvas. `BeePool` prealloca, `acquire`/`release`, resetta lo stato. Se il pool è pieno, riutilizza il più vecchio ancora in uso (`reclaim`). `entity.destroy()` su un oggetto pooled lo rimette in pila: non smonta transform/body.
+Create/destroy of bullets and particles is the most common GC hitch on Canvas. `BeePool` preallocates, `acquire`/`release`, and resets state. If the pool is full, it reuses the oldest object still in use (`reclaim`). `entity.destroy()` on a pooled object puts it back on the stack: it does not tear down transform/body.
 
-`gioco.bullets` è il pool di default (32 prewarm, max 256). `BeeEnemyShooter` lo usa. `BeeParticleSystem` ha un pool interno (`particlePool`) e compatta l'array live senza `filter`. `getWorldAABB` racchiude le particelle vive (centro ± `size`); senza particelle il lato è 0, così `drawEntity` non le scarta sul box 32×32 dell'entity. `emit` con count non valido o sistema `destroyed` non acquisisce. `dt` non finito o `<= 0` non le muove. `destroy` / `dispose` svuotano pool e array. Test: `node scripts/test-beeparticlesystem.mjs`.
+`gioco.bullets` is the default pool (32 prewarm, max 256). `BeeEnemyShooter` uses it. `BeeParticleSystem` has an internal pool (`particlePool`) and compacts the live array without `filter`. `getWorldAABB` encloses live particles (center ± `size`); with no particles the side is 0, so `drawEntity` does not drop them on the entity's 32×32 box. `emit` with an invalid count or a `destroyed` system does not acquire. Non-finite `dt` or `<= 0` does not move them. `destroy` / `dispose` empty the pool and the array. Test: `node scripts/test-beeparticlesystem.mjs`.
 
 ```javascript
 const colpo = gioco.bullets.acquire(x, y, 0, 280, 10, 10);
 gioco.addEntity(colpo);
-colpo.destroy();   // release, non teardown
+colpo.destroy();   // release, not teardown
 
 const fx = new BeeParticleSystem({ x, y, initial: 64, max: 256 });
 fx.emit(24, { color: '#ffcc66' });
@@ -766,25 +769,25 @@ gioco.createPool('spark', {
 });
 ```
 
-| Campo | Significato |
+| Field | Meaning |
 | --- | --- |
-| `available` | oggetti dormienti in pila |
-| `inUse` | oggetti vivi |
-| `size` | available + inUse (non cresce oltre `max`) |
+| `available` | objects sleeping on the stack |
+| `inUse` | live objects |
+| `size` | available + inUse (does not grow past `max`) |
 
 `gioco.spawn('bullet', x, y, vx, vy)` = acquire + `addEntity`.
 
-## 💾 BeeSave — persistenza DTO, non `setItem` nudo
+## 💾 BeeSave — DTO persistence, not a bare `setItem`
 
-`BeeSave` non è più una facade cieca su `localStorage`. Ogni record è un envelope `{ __bee, v, t, d }`. `read()` distingue **missing / ok / corrupt / unavailable / rejected / quota**. Un JSON rotto non è un primo avvio.
+`BeeSave` is no longer a blind facade over `localStorage`. Every record is an envelope `{ __bee, v, t, d }`. `read()` tells **missing / ok / corrupt / unavailable / rejected / quota** apart. Broken JSON is not a first launch.
 
-| Metodo | Significato |
+| Method | Meaning |
 | --- | --- |
-| `read(key)` | record onesto: usa questo per i progressi |
-| `load(key, fallback)` | valore se `ok` (anche `null` salvato); missing → fallback |
-| `exists(key)` | record **valido**; un blob corrotto è `false` |
-| `has(key)` | chiave presente sul disco, anche se rotta |
-| `configure({ namespace, version, migrate })` | una volta all'avvio: isola i denti sullo stesso dominio |
+| `read(key)` | an honest record: use this for progress |
+| `load(key, fallback)` | the value if `ok` (including a saved `null`); missing → fallback |
+| `exists(key)` | a **valid** record; a corrupt blob is `false` |
+| `has(key)` | the key is on disk, even if it is broken |
+| `configure({ namespace, version, migrate })` | once at startup: isolates saves on the same domain |
 
 ```javascript
 gioco.save.configure({ namespace: 'orbit', version: 2, migrate(data, from) {
@@ -793,73 +796,73 @@ gioco.save.configure({ namespace: 'orbit', version: 2, migrate(data, from) {
 }});
 
 const slot = gioco.save.readSlot(0);
-if (slot.status === 'missing') { /* primo avvio */ }
-if (slot.status === 'corrupt') { /* ripara o wipe, non trattarlo come new game */ }
+if (slot.status === 'missing') { /* first launch */ }
+if (slot.status === 'corrupt') { /* repair or wipe, do not treat it as a new game */ }
 if (slot.ok) { apply(slot.value); }
 
-gioco.save.save('settings', { muted: true });   // DTO piatto
-// BeeSave.save('p', player) → rejected: niente entità vive
+gioco.save.save('settings', { muted: true });   // flat DTO
+// BeeSave.save('p', player) → rejected: no live entities
 ```
 
-Safari privato / storage assente: fallback in memoria di sessione (`fallback: 'memory'`). `save` non lancia. I record pre-envelope restano leggibili come `legacy`.
+Private Safari / missing storage: in-memory session fallback (`fallback: 'memory'`). `save` does not throw. Pre-envelope records stay readable as `legacy`.
 
 
-## 🐞 BeeLadybug (v2.4.0) — debug visivo e monitoraggio
+## 🐞 BeeLadybug (v2.4.0) — visual debug and monitoring
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/screen-recording-ezgif.com-video-to-gif-converter-1.gif" alt="🐞 BeeLadybug" width="800" />
-  <p><i>🐞 BeeLadybug: l'occhio del motore</i></p>
+  <p><i>🐞 BeeLadybug: the engine's eye</i></p>
 </div>
 
-`BeeLadybug` è l'occhio del motore: non è una classe di gameplay. Vive in `src/debug/` e disegna **dopo** il mondo (hitbox in spazio camera, overlay in spazio schermo).
+`BeeLadybug` is the engine's eye: it is not a gameplay class. It lives in `src/debug/` and draws **after** the world (hitboxes in camera space, overlay in screen space).
 
-### Perché F2
+### Why F2
 
-* **F12** è DevTools del browser: non lo tocchiamo.
-* La **tilde** sui layout italiani non è un tasto unico.
-* **F2** è libero, ed è lo standard dei pannelli debug nei motori.
+* **F12** is the browser DevTools: we do not touch it.
+* **Tilde** is not a single key on Italian layouts.
+* **F2** is free, and it is the usual debug-panel key in engines.
 
-### Cosa mostra
+### What it shows
 
-* Hitbox AABB di ogni entità (scene + `engine.entities` + figli + gruppi di collisione). Se l'entità ha un `BeeTransform`, Ladybug traccia anche l'OBB (i quattro spigoli ruotati).
-* **Verde** = attiva, **rosso** = in overlap con un'altra AABB, **grigio** = inattiva.
-* Overlay: FPS (`BeeTime.fps`), entità attive / in memoria, durata ciclo (`unscaledDt` in ms), `timeScale`, stato RUN/FREEZE.
+* AABB hitbox of every entity (scenes + `engine.entities` + children + collision groups). If the entity has a `BeeTransform`, Ladybug also traces the OBB (the four rotated corners).
+* **Green** = active, **red** = overlapping another AABB, **gray** = inactive.
+* Overlay: FPS (`BeeTime.fps`), entities active / in memory, frame time (`unscaledDt` in ms), `timeScale`, RUN/FREEZE state.
 
-### Controlli
+### Controls
 
-| Tasto | Azione |
+| Key | Action |
 | --- | --- |
-| F2 | mostra / nasconde la coccinella |
-| F3 | alterna slow-motion `0.25x` e `1x` |
-| F4 | freeze / unfreeze della simulazione (`BeeTime.pause`) |
+| F2 | show / hide the ladybug |
+| F3 | toggle slow-motion `0.25x` and `1x` |
+| F4 | freeze / unfreeze the simulation (`BeeTime.pause`) |
 
-I tre pulsanti sull'overlay fanno la stessa cosa. Il freeze ferma `dt` ma il loop continua a disegnare: puoi ispezionare le hitbox da fermo.
+The three overlay buttons do the same thing. Freeze stops `dt` but the loop keeps drawing: you can inspect hitboxes while the sim is still.
 
 ```javascript
 const gioco = new BeeEngine('testCanvas', 800, 600);
-gioco.enableLadybug();          // visibile; F2 la nasconde
-// oppure: gioco.debug.toggle();
+gioco.enableLadybug();          // visible; F2 hides it
+// or: gioco.debug.toggle();
 gioco.start();
 ```
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/Registrazione2026-08-22111711-ezgif.com-video-to-gif-converter.gif" alt="BeeJoystick" width="800" />
-  <p><i>BeeJoystick Attivazione rapida</i></p>
+  <p><i>BeeJoystick — quick enable</i></p>
 </div>
 
-## 🛠️ Esempio d'Uso Rapido (v2.2.0)
+## 🛠️ Quick example (v2.2.0)
 
 ```javascript
 import { BeeEngine, BeeVirtualDPad, BeeTouchButton } from 'beeengine';
 
-// 1. Inizializzazione Motore
+// 1. Create the engine
 const gioco = new BeeEngine("testCanvas", 800, 600);
 gioco.enableAutoResize(800, 600, 100);
 
-// 2. Attivazione controlli mobile nativi (v2.2)
+// 2. Enable the built-in mobile controls (v2.2)
 gioco.enableJoystick();
 
-// Configurazione opzionale D-Pad e Pulsanti Touch personalizzati
+// Optional custom D-pad and touch buttons
 const dPad = new BeeVirtualDPad({
     canvas: gioco.canvas,
     x: 100,
@@ -876,12 +879,12 @@ const pulsanteSalto = new BeeTouchButton({
     label: "SALTA"
 });
 
-// 3. Regole Collisioni
+// 3. Collision rules
 gioco.collisions.setGroup('solidi', piattaforme);
 gioco.collisions.setGroup('giocatore', [giocatore]);
 gioco.collisions.solid('giocatore', 'solidi');
 
-// 4. Avvio Ciclo di Gioco
+// 4. Start the game loop
 gioco.start();
 ```
 

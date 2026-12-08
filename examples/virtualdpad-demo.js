@@ -50,7 +50,7 @@ const scene = {
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         ctx.fillText(`modo: ${pad.eightWay ? '8 direzioni' : '4 direzioni'} (T cambia)`, 24, 24);
-        ctx.fillText(`dito sul pad: ${pad.isPressed ? 'sì' : 'no'} · direzioni: ${names.length ? names.join(' + ') : 'nessuna'}`, 24, 50);
+        ctx.fillText(`finger on pad: ${pad.isPressed ? 'yes' : 'no'} · directions: ${names.length ? names.join(' + ') : 'none'}`, 24, 50);
     }
 };
 

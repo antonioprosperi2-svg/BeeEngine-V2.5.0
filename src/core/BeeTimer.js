@@ -71,7 +71,7 @@ export class BeeTimer {
             : BEE_TIMER_DEFAULTS.maxCatchUp;
 
         if (this.loop && this.duration <= 0) {
-            throw new Error('BeeTimer: loop richiede duration > 0');
+            throw new Error('BeeTimer: loop requires duration > 0');
         }
 
         this.elapsed = 0;
@@ -111,7 +111,7 @@ export class BeeTimer {
 
     start() {
         if (this.loop && this.duration <= 0) {
-            throw new Error('BeeTimer: loop richiede duration > 0');
+            throw new Error('BeeTimer: loop requires duration > 0');
         }
 
         this.elapsed = 0;
@@ -162,7 +162,7 @@ export class BeeTimer {
 
     /**
      * @param {import('./BeeTime.js').BeeTime|number|{ dt?: number, unscaledDt?: number }} dtOrTime
-     * BeeTime usa `unscaled`. Un numero è uno step esplicito (niente flag magico).
+     * BeeTime uses `unscaled`. A number is an explicit step (no magic flag).
      */
     update(dtOrTime) {
         if (!this.running || this.finished || this.cancelled) return this;

@@ -5,7 +5,7 @@
  * - scaled: tempo di simulazione (fisica, AI, animazioni di gameplay).
  *
  * `timeScale` 0.25 = slow-motion, 1 = normale, 2 = fast-forward.
- * In pausa dt scalato è 0, unscaledDt continua.
+ * While paused, scaled dt is 0 and unscaledDt keeps going.
  */
 export const BEE_TIME_DEFAULTS = Object.freeze({
     maxDelta: 0.05,
@@ -161,7 +161,7 @@ export class BeeTime {
 
     /**
      * Un tick = un frame. Chiamare una sola volta per loop, sempre,
-     * anche in pausa: così l'HUD reale non si ferma.
+     * even while paused, so a real-time HUD does not stop.
      * @param {number} timestamp performance.now() / rAF
      */
     tick(timestamp) {

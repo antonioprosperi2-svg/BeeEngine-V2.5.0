@@ -1,7 +1,7 @@
 /**
  * BeePool — prealloca, spawn, release.
- * Create/destroy a ogni sparo è il hitch GC più comune in Canvas.
- * Se il pool è pieno, riutilizza il più vecchio ancora in uso (anello).
+ * Create/destroy on every shot is the most common GC hitch on Canvas.
+ * When the pool is full, it reuses the oldest object still in use (a ring).
  */
 
 export const BEE_POOL_DEFAULTS = Object.freeze({
@@ -23,7 +23,7 @@ export class BeePool {
      */
     constructor(options = {}) {
         if (typeof options.create !== 'function') {
-            throw new Error('BeePool: serve create()');
+            throw new Error('BeePool: create() is required');
         }
 
         this.create = options.create;

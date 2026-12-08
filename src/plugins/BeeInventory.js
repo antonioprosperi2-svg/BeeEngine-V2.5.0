@@ -16,7 +16,7 @@ export class BeeInventory {
         const rawSlots = options.slots;
         const count = rawSlots == null ? 20 : Number(rawSlots);
         if (!Number.isInteger(count) || count < 0) {
-            console.warn('BeeInventory: slots non valido, uso 20');
+            console.warn('BeeInventory: invalid slots, using 20');
             this.#count = 20;
         } else {
             this.#count = count;
@@ -69,7 +69,7 @@ export class BeeInventory {
         const key = id == null ? '' : String(id);
         if (!key) throw new Error('BeeInventory.defineItem: id required');
         if (this.#defs.has(key)) {
-            throw new Error(`BeeInventory.defineItem: item già definito: ${key}`);
+            throw new Error(`BeeInventory.defineItem: item already defined: ${key}`);
         }
 
         const spec = def && typeof def === 'object' ? def : {};
@@ -77,7 +77,7 @@ export class BeeInventory {
         if (spec.maxStack != null) {
             const max = Number(spec.maxStack);
             if (Number.isInteger(max) && max >= 1) maxStack = max;
-            else console.warn(`BeeInventory.defineItem: maxStack non valido per ${key}`);
+            else console.warn(`BeeInventory.defineItem: invalid maxStack for ${key}`);
         }
 
         const equipSlot = spec.equipSlot == null || spec.equipSlot === ''
@@ -112,7 +112,7 @@ export class BeeInventory {
         if (!this.#qtyOk(qty, 'remove')) return 0;
         const key = id == null ? '' : String(id);
         if (!key || !this.#defs.has(key)) {
-            console.warn(`BeeInventory.remove: item sconosciuto: ${id}`);
+            console.warn(`BeeInventory.remove: unknown item: ${id}`);
             return 0;
         }
 
@@ -149,7 +149,7 @@ export class BeeInventory {
 
     get(index) {
         if (!this.#inRange(index)) {
-            console.warn(`BeeInventory.get: indice fuori range: ${index}`);
+            console.warn(`BeeInventory.get: index out of range: ${index}`);
             return null;
         }
         return copyStack(this.#slots[index]);
@@ -163,7 +163,7 @@ export class BeeInventory {
 
     move(from, to) {
         if (!this.#inRange(from) || !this.#inRange(to)) {
-            console.warn(`BeeInventory.move: indice fuori range: ${from} → ${to}`);
+            console.warn(`BeeInventory.move: index out of range: ${from} → ${to}`);
             return false;
         }
         if (from === to) return true;
@@ -171,7 +171,7 @@ export class BeeInventory {
         const source = this.#slots[from];
         const dest = this.#slots[to];
         if (!source) {
-            console.warn(`BeeInventory.move: slot ${from} vuoto`);
+            console.warn(`BeeInventory.move: slot ${from} is empty`);
             return false;
         }
         if (!dest) {
@@ -199,17 +199,17 @@ export class BeeInventory {
 
     use(index, ctx) {
         if (!this.#inRange(index)) {
-            console.warn(`BeeInventory.use: indice fuori range: ${index}`);
+            console.warn(`BeeInventory.use: index out of range: ${index}`);
             return false;
         }
         const stack = this.#slots[index];
         if (!stack) {
-            console.warn(`BeeInventory.use: slot ${index} vuoto`);
+            console.warn(`BeeInventory.use: slot ${index} is empty`);
             return false;
         }
         const def = this.#defs.get(stack.id);
         if (!def || typeof def.onUse !== 'function') {
-            console.warn(`BeeInventory.use: ${stack.id} non è usabile`);
+            console.warn(`BeeInventory.use: ${stack.id} is not usable`);
             return false;
         }
 
@@ -236,18 +236,18 @@ export class BeeInventory {
 
     equip(index) {
         if (!this.#inRange(index)) {
-            console.warn(`BeeInventory.equip: indice fuori range: ${index}`);
+            console.warn(`BeeInventory.equip: index out of range: ${index}`);
             return false;
         }
         const stack = this.#slots[index];
         if (!stack) {
-            console.warn(`BeeInventory.equip: slot ${index} vuoto`);
+            console.warn(`BeeInventory.equip: slot ${index} is empty`);
             return false;
         }
         const def = this.#defs.get(stack.id);
         const slotName = def && def.equipSlot;
         if (!slotName || !this.#allowed.has(slotName)) {
-            console.warn(`BeeInventory.equip: ${stack.id} non ha uno slot di equipaggiamento`);
+            console.warn(`BeeInventory.equip: ${stack.id} has no equipment slot`);
             return false;
         }
 
@@ -259,7 +259,7 @@ export class BeeInventory {
         if (previous) {
             const back = this.#placeInto(next, previous.id, previous.qty);
             if (back.left > 0) {
-                console.warn(`BeeInventory.equip: inventario pieno, ${previous.id} non torna`);
+                console.warn(`BeeInventory.equip: inventory full, ${previous.id} does not fit back`);
                 return false;
             }
         }
@@ -273,19 +273,19 @@ export class BeeInventory {
     unequip(equipSlot) {
         const name = equipSlot == null ? '' : String(equipSlot);
         if (!name || !this.#allowed.has(name)) {
-            console.warn(`BeeInventory.unequip: slot sconosciuto: ${equipSlot}`);
+            console.warn(`BeeInventory.unequip: unknown slot: ${equipSlot}`);
             return false;
         }
         const current = this.#equip[name];
         if (!current) {
-            console.warn(`BeeInventory.unequip: ${name} è vuoto`);
+            console.warn(`BeeInventory.unequip: ${name} is empty`);
             return false;
         }
 
         const next = this.#cloneSlots();
         const back = this.#placeInto(next, current.id, current.qty);
         if (back.left > 0) {
-            console.warn(`BeeInventory.unequip: inventario pieno, ${current.id} non torna`);
+            console.warn(`BeeInventory.unequip: inventory full, ${current.id} does not fit back`);
             return false;
         }
 
@@ -324,7 +324,7 @@ export class BeeInventory {
         const src = data && typeof data === 'object' ? data : {};
         const incoming = Array.isArray(src.slots) ? src.slots : [];
         if (incoming.length > this.#count) {
-            console.warn(`BeeInventory.fromJSON: ${incoming.length - this.#count} voci in eccesso scartate`);
+            console.warn(`BeeInventory.fromJSON: ${incoming.length - this.#count} extra entries discarded`);
         }
 
         const next = new Array(this.#count).fill(null);
@@ -341,7 +341,7 @@ export class BeeInventory {
         for (let i = 0; i < keys.length; i++) {
             const name = keys[i];
             if (!this.#allowed.has(name)) {
-                console.warn(`BeeInventory.fromJSON: slot equip sconosciuto: ${name}`);
+                console.warn(`BeeInventory.fromJSON: unknown equip slot: ${name}`);
                 continue;
             }
             const stack = this.#readSaved(savedEquip[name]);
@@ -362,13 +362,13 @@ export class BeeInventory {
     #known(id, method) {
         const key = id == null ? '' : String(id);
         if (key && this.#defs.has(key)) return true;
-        console.warn(`BeeInventory.${method}: item sconosciuto: ${id}`);
+        console.warn(`BeeInventory.${method}: unknown item: ${id}`);
         return false;
     }
 
     #qtyOk(qty, method) {
         if (Number.isInteger(qty) && qty > 0) return true;
-        console.warn(`BeeInventory.${method}: qty non valida: ${qty}`);
+        console.warn(`BeeInventory.${method}: invalid qty: ${qty}`);
         return false;
     }
 
@@ -406,16 +406,16 @@ export class BeeInventory {
         const id = entry.id == null ? '' : String(entry.id);
         const qty = Number(entry.qty);
         if (!id || !this.#defs.has(id)) {
-            console.warn(`BeeInventory.fromJSON: id sconosciuto: ${id || entry.id}`);
+            console.warn(`BeeInventory.fromJSON: unknown id: ${id || entry.id}`);
             return null;
         }
         if (!Number.isInteger(qty) || qty <= 0) {
-            console.warn(`BeeInventory.fromJSON: qty non valida: ${entry.qty}`);
+            console.warn(`BeeInventory.fromJSON: invalid qty: ${entry.qty}`);
             return null;
         }
         const max = this.#defs.get(id).maxStack;
         if (qty > max) {
-            console.warn(`BeeInventory.fromJSON: qty sopra maxStack per ${id}`);
+            console.warn(`BeeInventory.fromJSON: qty above maxStack for ${id}`);
             return { id, qty: max };
         }
         return { id, qty };

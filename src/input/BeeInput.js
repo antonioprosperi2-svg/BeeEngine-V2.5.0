@@ -133,7 +133,7 @@ export class BeeInput {
         return false;
     }
 
-    /** Primo tocco della lista che non è stato preso da un pulsante virtuale. */
+    /** First touch in the list that was not taken by a virtual button. */
     #firstReal(list) {
         for (let i = 0; i < list.length; i++) {
             if (!this.#virtualIds.has(list[i].id)) return list[i];
@@ -145,8 +145,8 @@ export class BeeInput {
         this.#block(e);
         this.touches = this.#readTouches(e && e.touches);
 
-        // Con un blocker attivo, un tocco che nasce su un pulsante virtuale non è un clic.
-        // Resta virtuale finché il dito non si alza.
+        // With a blocker active, a touch that starts on a virtual button is not a click.
+        // It stays virtual until the finger lifts.
         let real = true;
         if (this.#blockers.length > 0) {
             const fresh = e && e.changedTouches && e.changedTouches.length > 0
@@ -202,7 +202,7 @@ export class BeeInput {
                 this.mouse.y = first.y;
                 return;
             }
-            // Restano solo dita sui pulsanti virtuali: il clic è finito.
+            // Only fingers on virtual buttons remain: the click is over.
             if (!lastWasVirtual && last) {
                 const pos = this.getCanvasPosition(last.clientX, last.clientY);
                 this.mouse.x = pos.x;

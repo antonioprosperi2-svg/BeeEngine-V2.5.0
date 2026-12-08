@@ -305,7 +305,7 @@ assert(FromIndex === BeeDialogue, 'src/plugins/index.js esporta BeeDialogue');
     const both = warnsOf(() => new BeeDialogue().load({
         nodes: [{ id: 'a', next: 'b', choices: [{ text: 'x', next: 'b' }] }, { id: 'b' }]
     }));
-    assert(both.messages.some((line) => line.includes('choices e next')), 'choices + next avvisa');
+    assert(both.messages.some((line) => line.includes('choices and next')), 'choices + next avvisa');
     const ignoring = new BeeDialogue();
     warnsOf(() => ignoring.load({
         nodes: [{ id: 'a', next: 'b', choices: [{ text: 'x', next: 'b' }] }, { id: 'b' }]

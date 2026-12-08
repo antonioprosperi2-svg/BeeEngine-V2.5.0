@@ -5,7 +5,7 @@ export class BeeGrid {
         this.cellSize = cellSize;
         this.data = Array(rows).fill().map(() => Array(cols).fill(0));
     }
-    // Questa è quella nuova e sicura che hai appena cambiato:
+    // This is the current safe close of the method:
     setCell(c, r, val) {
         if (this.data[r] && c >= 0 && c < this.cols) {
             this.data[r][c] = val;
@@ -17,7 +17,7 @@ export class BeeGrid {
         return (this.data[r] && c >= 0 && c < this.cols) ? this.data[r][c] : null;
     }
 
-    // Questa è la chiusura corretta del metodo draw della classe BeeGrid
+    // This closes the draw method of the BeeGrid class
     draw(ctx, drawFunction) {
         for (let r = 0; r < this.rows; r++) {
             for (let c = 0; c < this.cols; c++) {

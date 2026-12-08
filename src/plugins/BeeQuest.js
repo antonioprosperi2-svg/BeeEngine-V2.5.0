@@ -1,8 +1,8 @@
 /**
- * BeeQuest — stato di quest e obiettivi (goal), flag di gioco e ricompense dichiarative.
- * Solo logica e stato: niente disegno, niente ciclo del motore. Il gioco chiama i metodi
- * (setFlag, complete, addProgress, evaluate, ...) e legge lo stato con describe/list.
- * Il motore non carica questo file e il file non dipende da nessun altro.
+ * BeeQuest — quest and goal state, game flags, and declarative rewards.
+ * Logic and state only: no drawing, no engine loop. The game calls the methods
+ * (setFlag, complete, addProgress, evaluate, ...) and reads state with describe/list.
+ * The engine does not load this file, and the file depends on nothing else.
  */
 
 const SAVE_VERSION = 1;
@@ -83,7 +83,7 @@ export class BeeQuest {
     #inventory = null;
     #locale = null;
 
-    // Assestamento: gli eventi si accodano e partono quando lo stato è coerente.
+    // Settle: events queue and fire once the state is consistent.
     #queue = [];
     #depth = 0;
     #dirty = false;
@@ -100,7 +100,7 @@ export class BeeQuest {
         return this;
     }
 
-    /** Smonta dal registro. Non azzera definizioni né stato. */
+    /** Removes itself from the registry. It does not clear definitions or state. */
     detach() {
         if (this.engine && typeof this.engine.unregisterPlugin === 'function') {
             this.engine.unregisterPlugin('quest');
@@ -114,9 +114,9 @@ export class BeeQuest {
     /** Definisce una quest. Una definizione malformata lancia. */
     define(id, def) {
         if (typeof id !== 'string' || id === '') {
-            throw new Error('BeeQuest.define: id richiesto (stringa non vuota)');
+            throw new Error('BeeQuest.define: id required (non-empty string)');
         }
-        if (this.#defs.has(id)) throw new Error(`BeeQuest.define: quest già definita: ${id}`);
+        if (this.#defs.has(id)) throw new Error(`BeeQuest.define: quest already defined: ${id}`);
 
         const norm = this.#normalize(id, def);
         this.#defs.set(id, norm);
@@ -132,7 +132,7 @@ export class BeeQuest {
         if (Array.isArray(defs)) {
             for (let i = 0; i < defs.length; i++) {
                 const item = defs[i];
-                if (!item || typeof item !== 'object') throw new Error('BeeQuest.defineAll: voce non valida');
+                if (!item || typeof item !== 'object') throw new Error('BeeQuest.defineAll: invalid entry');
                 const { id, ...rest } = item;
                 this.define(id, rest);
             }
@@ -140,7 +140,7 @@ export class BeeQuest {
             const keys = Object.keys(defs);
             for (let i = 0; i < keys.length; i++) this.define(keys[i], defs[keys[i]]);
         } else {
-            throw new Error('BeeQuest.defineAll: serve { id: def } oppure un array di { id, ...def }');
+            throw new Error('BeeQuest.defineAll: expected { id: def } or an array of { id, ...def }');
         }
         return this;
     }
@@ -148,15 +148,15 @@ export class BeeQuest {
     /**
      * Registra una condizione personalizzata. `check(goal, api)` deve essere pura:
      * `api = { flag(key), progress(goalId), status(questId) }` (progress riguarda la quest del goal).
-     * Un tipo già incluso viene ignorato con un avviso.
+     * A built-in type is ignored, with a warning.
      */
     defineGoalType(type, check) {
         if (typeof type !== 'string' || type === '' || typeof check !== 'function') {
-            console.warn('BeeQuest.defineGoalType: servono un type (stringa) e una funzione check');
+            console.warn('BeeQuest.defineGoalType: type (string) and a check function are required');
             return this;
         }
         if (BUILTIN_TYPES.includes(type)) {
-            console.warn(`BeeQuest.defineGoalType: "${type}" è un tipo incluso, ignoro`);
+            console.warn(`BeeQuest.defineGoalType: "${type}" is a built-in type, ignoring`);
             return this;
         }
         this.#types.set(type, check);
@@ -180,13 +180,13 @@ export class BeeQuest {
             if (!found) return false;
             const { def, st } = found;
             if (st.status !== 'inactive') {
-                console.warn(`BeeQuest.start: "${id}" è già ${st.status}`);
+                console.warn(`BeeQuest.start: "${id}" is already ${st.status}`);
                 return false;
             }
             for (let i = 0; i < def.requires.length; i++) {
                 const need = this.#state.get(def.requires[i]);
                 if (!need || need.status !== 'done') {
-                    console.warn(`BeeQuest.start: "${id}" richiede "${def.requires[i]}" completata`);
+                    console.warn(`BeeQuest.start: "${id}" requires "${def.requires[i]}" to be completed`);
                     return false;
                 }
             }
@@ -204,15 +204,15 @@ export class BeeQuest {
             if (!found) return false;
             const { def, st, goal, gs, index } = found;
             if (st.status !== 'active') {
-                console.warn(`BeeQuest.complete: "${questId}" non è attiva (${st.status})`);
+                console.warn(`BeeQuest.complete: "${questId}" is not active (${st.status})`);
                 return false;
             }
             if (gs.done) {
-                console.warn(`BeeQuest.complete: goal "${goalId}" già fatto`);
+                console.warn(`BeeQuest.complete: goal "${goalId}" already done`);
                 return false;
             }
             if (!this.#unlocked(def, st, index)) {
-                console.warn(`BeeQuest.complete: goal "${goalId}" ancora bloccato`);
+                console.warn(`BeeQuest.complete: goal "${goalId}" still locked`);
                 return false;
             }
             this.#closeGoal(questId, goal, gs);
@@ -227,23 +227,23 @@ export class BeeQuest {
             if (!found) return false;
             const { def, st, goal, gs, index } = found;
             if (goal.type !== 'count') {
-                console.warn(`BeeQuest.addProgress: goal "${goalId}" non è di tipo count`);
+                console.warn(`BeeQuest.addProgress: goal "${goalId}" is not a count goal`);
                 return false;
             }
             if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) {
-                console.warn(`BeeQuest.addProgress: amount non valido: ${amount}`);
+                console.warn(`BeeQuest.addProgress: invalid amount: ${amount}`);
                 return false;
             }
             if (st.status !== 'active') {
-                console.warn(`BeeQuest.addProgress: "${questId}" non è attiva (${st.status})`);
+                console.warn(`BeeQuest.addProgress: "${questId}" is not active (${st.status})`);
                 return false;
             }
             if (gs.done) {
-                console.warn(`BeeQuest.addProgress: goal "${goalId}" già fatto`);
+                console.warn(`BeeQuest.addProgress: goal "${goalId}" already done`);
                 return false;
             }
             if (!this.#unlocked(def, st, index)) {
-                console.warn(`BeeQuest.addProgress: goal "${goalId}" ancora bloccato`);
+                console.warn(`BeeQuest.addProgress: goal "${goalId}" still locked`);
                 return false;
             }
 
@@ -263,7 +263,7 @@ export class BeeQuest {
             const found = this.#lookup(id, 'completeQuest');
             if (!found) return false;
             if (found.st.status !== 'active') {
-                console.warn(`BeeQuest.completeQuest: "${id}" non è attiva (${found.st.status})`);
+                console.warn(`BeeQuest.completeQuest: "${id}" is not active (${found.st.status})`);
                 return false;
             }
             this.#finishQuest(id, found.def, found.st);
@@ -277,7 +277,7 @@ export class BeeQuest {
             const found = this.#lookup(id, 'fail');
             if (!found) return false;
             if (found.st.status !== 'active') {
-                console.warn(`BeeQuest.fail: "${id}" non è attiva (${found.st.status})`);
+                console.warn(`BeeQuest.fail: "${id}" is not active (${found.st.status})`);
                 return false;
             }
             found.st.status = 'failed';
@@ -301,7 +301,7 @@ export class BeeQuest {
 
     /** Rivaluta i goal automatici (`flag` e tipi registrati) delle quest attive. */
     evaluate() {
-        // Una check che chiama evaluate() mentre la passata è in corso non deve rilanciarla all'infinito.
+        // A check that calls evaluate() while a pass is running must not start it again forever.
         if (this.#evaluating) return this;
         this.#mutate(() => {
             this.#touch();
@@ -374,11 +374,11 @@ export class BeeQuest {
     setFlag(key, value) {
         return this.#mutate(() => {
             if (typeof key !== 'string' || key === '') {
-                console.warn(`BeeQuest.setFlag: chiave non valida: ${key}`);
+                console.warn(`BeeQuest.setFlag: invalid key: ${key}`);
                 return false;
             }
             if (!isFlagValue(value)) {
-                console.warn(`BeeQuest.setFlag: valore non valido per "${key}" (serve string, number finito, boolean o null)`);
+                console.warn(`BeeQuest.setFlag: invalid value for "${key}" (expected string, finite number, boolean, or null)`);
                 return false;
             }
             return this.#writeFlag(key, value) === 'changed';
@@ -412,7 +412,7 @@ export class BeeQuest {
         } else if (typeof inventory.add === 'function') {
             this.#inventory = inventory;
         } else {
-            console.warn('BeeQuest.setInventory: serve un oggetto con add(id, qty)');
+            console.warn('BeeQuest.setInventory: expected an object with add(id, qty)');
         }
         return this;
     }
@@ -423,7 +423,7 @@ export class BeeQuest {
         } else if (typeof locale.t === 'function') {
             this.#locale = locale;
         } else {
-            console.warn('BeeQuest.setLocale: serve un oggetto con t(key)');
+            console.warn('BeeQuest.setLocale: expected an object with t(key)');
         }
         return this;
     }
@@ -464,11 +464,11 @@ export class BeeQuest {
      */
     fromJSON(data) {
         if (!data || typeof data !== 'object' || Array.isArray(data)) {
-            console.warn('BeeQuest.fromJSON: dati non validi');
+            console.warn('BeeQuest.fromJSON: invalid data');
             return this;
         }
         if (typeof data.version === 'number' && data.version > SAVE_VERSION) {
-            console.warn(`BeeQuest.fromJSON: version ${data.version} più recente della ${SAVE_VERSION}, leggo il possibile`);
+            console.warn(`BeeQuest.fromJSON: version ${data.version} is newer than ${SAVE_VERSION}, reading what I can`);
         }
 
         const nextFlags = new Map();
@@ -477,7 +477,7 @@ export class BeeQuest {
             for (let i = 0; i < keys.length; i++) {
                 const value = data.flags[keys[i]];
                 if (isFlagValue(value)) nextFlags.set(keys[i], value);
-                else console.warn(`BeeQuest.fromJSON: flag "${keys[i]}" con valore non valido, ignorato`);
+                else console.warn(`BeeQuest.fromJSON: flag "${keys[i]}" has an invalid value, ignored`);
             }
         }
 
@@ -485,7 +485,7 @@ export class BeeQuest {
         const names = Object.keys(saved);
         for (let i = 0; i < names.length; i++) {
             if (!this.#defs.has(names[i])) {
-                console.warn(`BeeQuest.fromJSON: quest sconosciuta, ignorata: ${names[i]}`);
+                console.warn(`BeeQuest.fromJSON: unknown quest, ignored: ${names[i]}`);
             }
         }
 
@@ -522,10 +522,10 @@ export class BeeQuest {
 
     #normalize(id, def) {
         if (!def || typeof def !== 'object' || Array.isArray(def)) {
-            throw new Error(`BeeQuest.define: "${id}" richiede una definizione (oggetto)`);
+            throw new Error(`BeeQuest.define: "${id}" requires a definition (object)`);
         }
         if (!Array.isArray(def.goals)) {
-            throw new Error(`BeeQuest.define: "${id}" richiede goals (array, anche vuoto)`);
+            throw new Error(`BeeQuest.define: "${id}" requires goals (array, may be empty)`);
         }
 
         const quest = { id, goals: [] };
@@ -540,13 +540,13 @@ export class BeeQuest {
         if (def.requires === undefined) {
             quest.requires = [];
         } else {
-            if (!Array.isArray(def.requires)) throw new Error(`BeeQuest.define: "${id}".requires deve essere un array`);
+            if (!Array.isArray(def.requires)) throw new Error(`BeeQuest.define: "${id}".requires must be an array`);
             for (let i = 0; i < def.requires.length; i++) {
                 if (typeof def.requires[i] !== 'string' || def.requires[i] === '') {
-                    throw new Error(`BeeQuest.define: "${id}".requires contiene un id non valido`);
+                    throw new Error(`BeeQuest.define: "${id}".requires contains an invalid id`);
                 }
                 if (def.requires[i] === id) {
-                    throw new Error(`BeeQuest.define: "${id}" non può richiedere se stessa`);
+                    throw new Error(`BeeQuest.define: "${id}" cannot require itself`);
                 }
             }
             quest.requires = def.requires.slice();
@@ -558,7 +558,7 @@ export class BeeQuest {
         const seen = new Set();
         for (let i = 0; i < def.goals.length; i++) {
             const goal = this.#normalizeGoal(id, def.goals[i], i);
-            if (seen.has(goal.id)) throw new Error(`BeeQuest.define: "${id}" ha il goal duplicato "${goal.id}"`);
+            if (seen.has(goal.id)) throw new Error(`BeeQuest.define: "${id}" has a duplicate goal "${goal.id}"`);
             seen.add(goal.id);
             quest.goals.push(goal);
         }
@@ -568,19 +568,19 @@ export class BeeQuest {
     #choice(value, allowed, fallback, where) {
         if (value == null) return fallback;
         if (allowed.includes(value)) return value;
-        console.warn(`BeeQuest.define: ${where} non valido (${value}), uso "${fallback}"`);
+        console.warn(`BeeQuest.define: ${where} invalid (${value}), using "${fallback}"`);
         return fallback;
     }
 
     #normalizeGoal(questId, raw, index) {
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-            throw new Error(`BeeQuest.define: "${questId}" goal ${index} non valido`);
+            throw new Error(`BeeQuest.define: "${questId}" goal ${index} is invalid`);
         }
         if (typeof raw.id !== 'string' || raw.id === '') {
-            throw new Error(`BeeQuest.define: "${questId}" goal ${index} senza id`);
+            throw new Error(`BeeQuest.define: "${questId}" goal ${index} has no id`);
         }
 
-        // La copia profonda tiene anche i campi sconosciuti: li ritrovano le check e describe().
+        // The deep copy keeps unknown fields too: checks and describe() can still see them.
         const goal = deepCopy(raw);
         const where = `"${questId}"/"${goal.id}"`;
         goal.type = raw.type == null ? 'manual' : str(raw.type);
@@ -596,32 +596,32 @@ export class BeeQuest {
 
         if (goal.type === 'flag') {
             if (typeof raw.flag !== 'string' || raw.flag === '') {
-                throw new Error(`BeeQuest.define: ${where} è di tipo flag ma manca "flag"`);
+                throw new Error(`BeeQuest.define: ${where} is a flag goal but "flag" is missing`);
             }
             if (raw.equals !== undefined && raw.min !== undefined) {
-                throw new Error(`BeeQuest.define: ${where} ha equals e min insieme`);
+                throw new Error(`BeeQuest.define: ${where} has both equals and min`);
             }
             if (raw.min !== undefined && (typeof raw.min !== 'number' || !Number.isFinite(raw.min))) {
-                throw new Error(`BeeQuest.define: ${where} ha un min non numerico`);
+                throw new Error(`BeeQuest.define: ${where} has a non-numeric min`);
             }
         } else if (goal.type === 'count') {
             if (!Number.isInteger(raw.target) || raw.target < 1) {
-                throw new Error(`BeeQuest.define: ${where} è di tipo count ma target non è un intero >= 1`);
+                throw new Error(`BeeQuest.define: ${where} is a count goal but target is not an integer >= 1`);
             }
         } else if (goal.type !== 'manual' && !this.#types.has(goal.type)) {
-            console.warn(`BeeQuest.define: ${where} ha un type sconosciuto ("${goal.type}"), si comporta come manual`);
+            console.warn(`BeeQuest.define: ${where} has an unknown type ("${goal.type}"), treating it as manual`);
         }
         return goal;
     }
 
     #normalizeRewards(raw, where) {
         if (raw === undefined) return [];
-        if (!Array.isArray(raw)) throw new Error(`BeeQuest.define: ${where} rewards deve essere un array`);
+        if (!Array.isArray(raw)) throw new Error(`BeeQuest.define: ${where} rewards must be an array`);
         const out = [];
         for (let i = 0; i < raw.length; i++) {
             const reward = raw[i];
             if (!reward || typeof reward !== 'object' || typeof reward.type !== 'string' || reward.type === '') {
-                console.warn(`BeeQuest.define: ${where} ricompensa ${i} senza type, saltata`);
+                console.warn(`BeeQuest.define: ${where} reward ${i} has no type, skipped`);
                 continue;
             }
             out.push(deepCopy(reward));
@@ -644,7 +644,7 @@ export class BeeQuest {
         if (STATUSES.includes(entry.status)) {
             st.status = entry.status;
         } else {
-            console.warn(`BeeQuest.fromJSON: status non valido per "${id}", uso inactive`);
+            console.warn(`BeeQuest.fromJSON: invalid status for "${id}", using inactive`);
         }
         st.rewarded = entry.rewarded === true;
 
@@ -669,7 +669,7 @@ export class BeeQuest {
     #lookup(questId, method) {
         const def = typeof questId === 'string' ? this.#defs.get(questId) : undefined;
         if (!def) {
-            console.warn(`BeeQuest.${method}: quest sconosciuta: ${questId}`);
+            console.warn(`BeeQuest.${method}: unknown quest: ${questId}`);
             return null;
         }
         return { def, st: this.#state.get(questId) };
@@ -680,14 +680,14 @@ export class BeeQuest {
         if (!found) return null;
         const index = found.def.goals.findIndex((g) => g.id === goalId);
         if (index < 0) {
-            console.warn(`BeeQuest.${method}: goal sconosciuto in "${questId}": ${goalId}`);
+            console.warn(`BeeQuest.${method}: unknown goal in "${questId}": ${goalId}`);
             return null;
         }
         const goal = found.def.goals[index];
         return { ...found, goal, index, gs: found.st.goals.get(goal.id) };
     }
 
-    /** Con `order: 'sequential'` un goal è sbloccato quando tutti i precedenti sono fatti (opzionali compresi). */
+    /** With `order: 'sequential'` a goal unlocks when every previous one is done (optional ones included). */
     #unlocked(def, st, index) {
         if (def.order !== 'sequential') return true;
         for (let i = 0; i < index; i++) {
@@ -716,9 +716,9 @@ export class BeeQuest {
     }
 
     /**
-     * Rivaluta finché lo stato non si stabilizza, poi emette gli eventi in ordine. Una chiamata
-     * che arriva da un listener o da una check cambia lo stato e basta: la passata in corso
-     * la raccoglie a fine giro, senza ricorsione.
+     * Re-evaluates until the state settles, then emits events in order. A call
+     * that arrives from a listener or a check only changes state: the pass already
+     * running picks it up at the end of the turn, with no recursion.
      */
     #settle() {
         if (this.#settling) return;
@@ -727,7 +727,7 @@ export class BeeQuest {
             let steps = 0;
             for (;;) {
                 if (++steps > MAX_STEPS) {
-                    console.warn('BeeQuest: troppi cambi di stato di fila (una check o un listener non si stabilizza?), mi fermo');
+                    console.warn('BeeQuest: too many state changes in a row (a check or a listener never settles), stopping');
                     this.#dirty = false;
                     this.#queue.length = 0;
                     break;
@@ -783,7 +783,7 @@ export class BeeQuest {
             try {
                 return custom(deepCopy(goal), api) === true;
             } catch (error) {
-                console.warn(`BeeQuest: la check di "${goal.type}" ha lanciato`, error);
+                console.warn(`BeeQuest: the check for "${goal.type}" threw`, error);
                 return false;
             }
         }
@@ -826,7 +826,7 @@ export class BeeQuest {
 
     // --------------------------------------------------------------- ricompense
 
-    /** Una sola volta per quest/goal, finché non c'è un reset. */
+    /** Once per quest/goal, until there is a reset. */
     #deliver(rewards, holder, questId, goalId) {
         if (holder.rewarded) return;
         holder.rewarded = true;
@@ -844,23 +844,23 @@ export class BeeQuest {
         if (reward.type === 'item') return this.#grantItem(reward);
         if (reward.type === 'flag') {
             if (typeof reward.id !== 'string' || reward.id === '') {
-                console.warn('BeeQuest: ricompensa flag senza id');
+                console.warn('BeeQuest: flag reward has no id');
                 return false;
             }
             const value = has(reward, 'value') ? reward.value : true;
             if (!isFlagValue(value)) {
-                console.warn(`BeeQuest: valore non valido per la ricompensa flag "${reward.id}"`);
+                console.warn(`BeeQuest: invalid value for flag reward "${reward.id}"`);
                 return false;
             }
             return this.#writeFlag(reward.id, value) !== 'invalid';
         }
-        return false; // tipo sconosciuto: solo evento, lo gestisce il gioco
+        return false; // unknown type: event only, the game handles it
     }
 
     /**
-     * BeeInventory.add(id, qty) ritorna `{ added, left }` e non lancia: l'oggetto è consegnato
-     * per intero solo con `added === qty` e `left === 0`. Una consegna a metà viene annullata
-     * con `remove` (se c'è), così `granted: false` vuol dire che non è entrato niente.
+     * BeeInventory.add(id, qty) returns `{ added, left }` and does not throw: the item is
+     * delivered in full only when `added === qty` and `left === 0`. A partial delivery is
+     * undone with `remove` (when it exists), so `granted: false` means nothing was kept.
      */
     #grantItem(reward) {
         const inventory = this.#activeInventory();
@@ -870,11 +870,11 @@ export class BeeQuest {
         try {
             result = inventory.add(reward.id, qty);
         } catch (error) {
-            console.warn(`BeeQuest: add("${reward.id}") ha lanciato`, error);
+            console.warn(`BeeQuest: add("${reward.id}") threw`, error);
             return false;
         }
         if (!result || typeof result !== 'object') {
-            console.warn(`BeeQuest: add("${reward.id}") non ha ritornato { added, left }`);
+            console.warn(`BeeQuest: add("${reward.id}") did not return { added, left }`);
             return false;
         }
         if (result.added === qty && result.left === 0) return true;
@@ -882,7 +882,7 @@ export class BeeQuest {
             try {
                 inventory.remove(reward.id, result.added);
             } catch (error) {
-                console.warn(`BeeQuest: remove("${reward.id}") ha lanciato`, error);
+                console.warn(`BeeQuest: remove("${reward.id}") threw`, error);
             }
         }
         return false;
@@ -951,7 +951,7 @@ export class BeeQuest {
             view.target = goal.target;
         }
 
-        // I campi sconosciuti del goal si ritrovano qui; `data` del gioco vince in caso di conflitto.
+        // Unknown goal fields show up here; the game's `data` wins on a conflict.
         const data = {};
         const keys = Object.keys(goal);
         for (let i = 0; i < keys.length; i++) {
@@ -971,7 +971,7 @@ export class BeeQuest {
             try {
                 list[i](event);
             } catch (error) {
-                console.warn('BeeQuest: un listener onChange ha lanciato', error);
+                console.warn('BeeQuest: an onChange listener threw', error);
             }
         }
     }

@@ -1,30 +1,30 @@
-# Contratto plugin BeeEngine
+# BeeEngine plugin contract
 
-Il motore è cieco. Non importa e non conosce il contenuto dei plugin — come il core di BeeLadybug non sa cosa sono Ant/Spider. Un plugin si registra da solo.
+The engine is blind. It does not import plugins and it does not know what is inside them — the same way BeeLadybug's core does not know what an Ant or a Spider is. A plugin registers itself.
 
-## Registrazione
+## Registration
 
 ```js
-plugin.attach(engine);           // il plugin chiama engine.registerPlugin(name, this)
-plugin.detach();                 // il plugin chiama engine.unregisterPlugin(name)
+plugin.attach(engine);           // the plugin calls engine.registerPlugin(name, this)
+plugin.detach();                 // the plugin calls engine.unregisterPlugin(name)
 ```
 
-`registerPlugin` / `unregisterPlugin` sono solo un registro (`Map`). Non chiamano `attach`/`detach` — altrimenti ricorsione. Stesso schema di un adapter: chi si agganci si sganci.
+`registerPlugin` / `unregisterPlugin` are only a registry (`Map`). They do not call `attach` / `detach` — that would recurse. Same shape as an adapter: whoever attaches also detaches.
 
-Obbligatorio su ogni plugin: **`attach(engine)`** e **`detach()`**. Nient’altro.
+Required on every plugin: **`attach(engine)`** and **`detach()`**. Nothing else.
 
-## Cosa può leggere
+## What a plugin may read
 
-`engine.time`, `engine.ui`, `engine.prefabs` (e il resto dell’API pubblica). Non è un secondo motore.
+`engine.time`, `engine.ui`, `engine.prefabs` (and the rest of the public API). It is not a second engine.
 
-## Cosa non può fare
+## What a plugin must not do
 
-- chiamare `engine.loop()`
-- sovrascrivere `engine.update` / `engine.render`
-- inserirsi nel ciclo principale (niente monkey-patch di `loop`)
+- call `engine.loop()`
+- overwrite `engine.update` / `engine.render`
+- insert itself into the main cycle (no monkey-patch of `loop`)
 
-Se serve un richiamo ogni frame: `engine.onTick(fn)` (restituisce `off`). Il motore chiama gli hook; il plugin non tocca il loop. `offTick(fn)` toglie l’hook. In `detach()` va sempre spento.
+If you need a callback every frame: `engine.onTick(fn)` (it returns `off`). The engine calls the hooks; the plugin does not touch the loop. `offTick(fn)` removes the hook. `detach()` always turns it off.
 
-## Locale e compagni
+## Locale and the others
 
-Un plugin di sola lettura (`BeeLocale.t(key)`) non usa `onTick`. Chi disegna il testo lo chiama. Non il contrario.
+A read-only plugin (`BeeLocale.t(key)`) does not use `onTick`. Whoever draws the text calls it. Not the other way around.

@@ -61,8 +61,8 @@ export class BeeCollectible extends BeeEntity {
 
     /** Pool hook: called on release, when the item goes back to sleep. */
     recycle() {
-        // Nessuno stato volatile da ripulire oggi: reset() già rigenera
-        // posizione/velocità a ogni riacquisto dal pool.
+        // No volatile state to clear today: reset() already rebuilds
+        // position and velocity on every acquire from the pool.
     }
 
     draw(ctx, engine) {

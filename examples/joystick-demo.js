@@ -28,15 +28,15 @@ const scene = {
 
     draw(ctx) {
         const names = [];
-        if (gioco.input.isPressed('ArrowLeft') || gioco.input.isPressed('KeyA')) names.push('sinistra');
-        if (gioco.input.isPressed('ArrowRight') || gioco.input.isPressed('KeyD')) names.push('destra');
-        if (gioco.input.isPressed('ArrowUp') || gioco.input.isPressed('KeyW')) names.push('su');
-        if (gioco.input.isPressed('ArrowDown') || gioco.input.isPressed('KeyS')) names.push('giù');
+        if (gioco.input.isPressed('ArrowLeft') || gioco.input.isPressed('KeyA')) names.push('left');
+        if (gioco.input.isPressed('ArrowRight') || gioco.input.isPressed('KeyD')) names.push('right');
+        if (gioco.input.isPressed('ArrowUp') || gioco.input.isPressed('KeyW')) names.push('up');
+        if (gioco.input.isPressed('ArrowDown') || gioco.input.isPressed('KeyS')) names.push('down');
         ctx.fillStyle = '#ffe08a';
         ctx.font = '20px monospace';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
-        ctx.fillText(names.length ? names.join(' ') : 'nessuna freccia', 24, 24);
+        ctx.fillText(names.length ? names.join(' ') : 'no arrow', 24, 24);
     }
 };
 

@@ -1,7 +1,7 @@
 /** 🌟
  * Classe BeeAssetManager: Gestisce il caricamento centralizzato di tutte le risorse.
  * Carica in memoria file multimediali (immagini, sprite, tracce audio, JSON) 
- * prima dell'avvio del gioco, rendendoli subito accessibili a tutte le altre entità.
+ * before the game starts, so every other entity can use them immediately.
  */
 export class BeeAssetManager {
     constructor() {
@@ -68,7 +68,7 @@ export class BeeAssetManager {
         const response = await fetch(src);
         if (!response.ok) {
             const errorText = await response.text().catch(() => '');
-            throw new Error(`Errore caricamento JSON: ${src} (${response.status} ${response.statusText})${errorText ? ` - ${errorText}` : ''}`);
+            throw new Error(`JSON load failed: ${src} (${response.status} ${response.statusText})${errorText ? ` - ${errorText}` : ''}`);
         }
         const data = await response.json();
         this.jsons.set(name, data);

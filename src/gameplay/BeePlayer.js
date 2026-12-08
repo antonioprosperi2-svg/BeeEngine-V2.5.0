@@ -3,8 +3,8 @@ import { BeeTimer } from '../core/BeeTimer.js';
 
 /**
  * BeePlayer: personaggio giocabile (platformer o volo libero).
- * wantsAttack è un impulso: X/J lo accende, consumeAttack() lo legge e lo spegne
- * (animator / scena). Nessuna invulnerabilità in takeDamage.
+ * wantsAttack is a pulse: X/J turns it on, consumeAttack() reads it and turns it off
+ * (animator / scene). takeDamage has no invulnerability.
  */
 export class BeePlayer extends BeeEntity {
     /**
@@ -36,8 +36,8 @@ export class BeePlayer extends BeeEntity {
     }
 
     /**
-     * `'platformer'` (gravità 500) o `'free'` (gravità 0, volo 360).
-     * Non assegnare `this.mode` a mano: la gravità segue questo metodo.
+     * `'platformer'` (gravity 500) or `'free'` (gravity 0, 360 flight).
+     * Do not assign `this.mode` by hand: gravity follows this method.
      */
     setMode(mode) {
         this.mode = mode;

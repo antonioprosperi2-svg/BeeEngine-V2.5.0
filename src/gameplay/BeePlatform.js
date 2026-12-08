@@ -1,10 +1,10 @@
 import { BeeEntity } from '../core/BeeEntity.js';
 
 /**
- * BeePlatform: sprite statico (rettangolo o texture) pensato per essere
- * registrato in un gruppo di collisione "solido" (es. collisions.solid('player', 'solids')).
- * La solidità (camminarci sopra, atterrarci) non è gestita qui: la fornisce
- * chi si muove, chiamando resolvePlatformCollision (su BeeEntity) contro questo gruppo.
+ * BeePlatform: a static sprite (rectangle or texture) meant to be
+ * registered in a "solid" collision group (e.g. collisions.solid('player', 'solids')).
+ * Solidity (walking on it, landing on it) is not handled here: it comes from
+ * whoever is moving, by calling resolvePlatformCollision (on BeeEntity) against this group.
  */
 export class BeePlatform extends BeeEntity {
     constructor(x, y, width = 100, height = 20, color = '#ffd700', textureKey = null) {

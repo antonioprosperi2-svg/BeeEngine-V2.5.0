@@ -138,8 +138,8 @@ function tweenOptions(durationOrOptions, extra = {}) {
 }
 
 /**
- * Interpola proprietà numeriche su un target (entity.x, alpha, volume, scaleX…).
- * Non è un cooldown: BeeTimer conta, BeeTween scrive i valori ogni frame.
+ * Interpolates numeric properties on a target (entity.x, alpha, volume, scaleX…).
+ * This is not a cooldown: BeeTimer counts, BeeTween writes the values every frame.
  */
 export class BeeTween {
     constructor(options = {}) {

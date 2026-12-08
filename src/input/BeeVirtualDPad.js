@@ -6,7 +6,7 @@ export class BeeVirtualDPad {
    * @param {HTMLCanvasElement} config.canvas - Il canvas principale del gioco
    * @param {number} config.x - Centro X del D-Pad
    * @param {number} config.y - Centro Y del D-Pad
-   * @param {number} [config.size=120] - Dimensione totale del D-Pad (il raggio è size / 2)
+   * @param {number} [config.size=120] - Total D-pad size (the radius is size / 2)
    * @param {boolean} [config.eightWay=false] - Se true abilita 8 direzioni, altrimenti 4
    */
   constructor(config) {
@@ -88,7 +88,7 @@ export class BeeVirtualDPad {
 
   /**
    * Punto del pointer in coordinate canvas, oppure `null` se il canvas non ha dimensione
-   * o la scala non è finita.
+   * or the scale is not finite.
    */
   canvasPoint(e) {
     if (!e) return null;
@@ -103,7 +103,7 @@ export class BeeVirtualDPad {
   }
 
   /**
-   * Calcola le direzioni dal vettore centro → dito. Non c'è un limite esterno:
+   * Directions come from the center → finger vector. There is no outer limit:
    * fuori dal cerchio la direzione segue ancora il dito. Nella zona morta
    * tutte le direzioni sono false ma il pointer resta del pad.
    */

@@ -1,7 +1,7 @@
 /**
  * BeeSceneManager — registro di scene e una sola corrente.
- * `change` è replace, non uno stack: stesso nome = restart (exit + sweep + enter).
- * Il manager è l'unico owner del loop entity.
+ * `change` is a replace, not a stack: the same name = restart (exit + sweep + enter).
+ * The manager is the only owner of the entity loop.
  * scene.drawWorld = sfondo in spazio mondo (sotto la camera).
  * scene.draw = HUD in spazio schermo (dopo la camera). Le entity le dipinge BeeLayer.
  */
@@ -9,7 +9,7 @@
 export class BeeSceneManager {
     constructor(engine) {
         if (!engine) {
-            throw new Error('BeeSceneManager: serve un engine');
+            throw new Error('BeeSceneManager: an engine is required');
         }
         this.engine = engine;
         this.ctx = engine.ctx;
@@ -48,7 +48,7 @@ export class BeeSceneManager {
     change(name, data = null) {
         const id = this.#id(name, 'change');
         if (!this.scenes.has(id)) {
-            throw new Error(`BeeSceneManager: scena non trovata: ${id}`);
+            throw new Error(`BeeSceneManager: scene not found: ${id}`);
         }
 
         const next = this.scenes.get(id);

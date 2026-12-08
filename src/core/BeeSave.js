@@ -1,12 +1,12 @@
 /**
- * BeeSave — persistenza DTO su storage del browser.
+ * BeeSave — DTO persistence on browser storage.
  *
- * Non è un `localStorage.setItem` nudo. Ogni record è un envelope
+ * This is not a bare `localStorage.setItem`. Every record is an envelope
  *   { __bee, v, t, d }
- * così missing, corrupt e primo avvio non sono la stessa cosa.
+ * so missing, corrupt, and a first launch are not the same thing.
  *
- * Solo JSON piatto: niente entità vive, funzioni, cicli.
- * Stessa origin = stesso disco: `configure({ namespace })` all'avvio.
+ * Flat JSON only: no live entities, functions, or cycles.
+ * Same origin = same disk: `configure({ namespace })` at startup.
  */
 
 export const BEE_SAVE_DEFAULTS = Object.freeze({
@@ -354,7 +354,7 @@ export class BeeSaveStore {
             try {
                 backend.removeItem(this.storageKey(key));
             } catch {
-                // il record resta; lo status è comunque corrupt
+                // the record stays; the status is still corrupt
             }
         }
         return result(BEE_SAVE_STATUS.CORRUPT, {
@@ -366,8 +366,8 @@ export class BeeSaveStore {
     }
 
     /**
-     * Valore se il record è valido (anche `null` salvato).
-     * Chiave assente → default. Corrupt non è un primo avvio: usa `read()`.
+     * The value when the record is valid (including a saved `null`).
+     * Missing key → default. Corrupt is not a first launch: use `read()`.
      */
     load(key, defaultValue = null) {
         const record = this.read(key);

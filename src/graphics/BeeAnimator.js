@@ -1,6 +1,6 @@
 /**
  * BeeAnimator — grafo di stati. Lo sprite riproduce il clip; l'animator decide quale e quando.
- * Transizioni, priorità, lock (attacco non interrompibile), coda, exitTo.
+ * Transitions, priority, lock (an attack that cannot be cut off), queue, exitTo.
  */
 
 export const BEE_ANIMATOR_DEFAULTS = Object.freeze({
@@ -94,7 +94,7 @@ export class BeeAnimator {
      */
     when(from, to, predicate, options = {}) {
         if (typeof predicate !== 'function') {
-            throw new Error('BeeAnimator.when: serve un predicato');
+            throw new Error('BeeAnimator.when: a predicate is required');
         }
         const dest = String(to ?? '');
         if (!dest) throw new Error('BeeAnimator.when: to required');
@@ -255,13 +255,13 @@ export class BeeAnimator {
             if (ok === false) {
                 next.__lockDead = true;
                 if (next.lock) {
-                    console.warn(`BeeAnimator: "${next.name}" è lock:true ma la clip non è partita — il lock non viene applicato.`);
+                    console.warn(`BeeAnimator: "${next.name}" is lock:true but the clip did not start — the lock is not applied.`);
                 }
             }
         } else {
             next.__lockDead = true;
             if (next.lock) {
-                console.warn(`BeeAnimator: stato "${next.name}" ha lock:true ma non c'è nessuno sprite collegato — il lock non viene applicato.`);
+                console.warn(`BeeAnimator: stato "${next.name}" has lock:true but no sprite is attached — the lock is not applied.`);
             }
         }
         if (next.onEnter) next.onEnter(this, prev);

@@ -83,7 +83,7 @@ const mainScene = {
         ctx.font = '14px monospace';
         ctx.textAlign = 'left';
         ctx.fillText(
-            'WASD / frecce  spazio=salta   BeePlatform e solo uno sprite',
+            'WASD / arrows  space=jump   BeePlatform is only a sprite',
             20,
             ctx.canvas.height - 16
         );

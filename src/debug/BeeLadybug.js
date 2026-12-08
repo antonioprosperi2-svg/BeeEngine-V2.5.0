@@ -3,7 +3,7 @@
  *
  * Overlay in spazio schermo (dopo la camera) + hitbox AABB in spazio mondo.
  * F2 apre/chiude. F3 slow-motion. F4 freeze del frame (pausa simulazione).
- * Non usa F12 né la tilde: sui layout italiani la tilde non è un tasto unico.
+ * It does not use F12 or tilde: on Italian layouts tilde is not a single key.
  */
 import { BeeSpatialHash } from '../physics/BeeSpatialHash.js';
 export const BEE_LADYBUG_DEFAULTS = Object.freeze({
@@ -355,8 +355,8 @@ export class BeeLadybug {
         ctx.font = '12px monospace';
         const lines = [
             `FPS      ${fps.toFixed(0)}`,
-            `ENTITA   ${activeCount} attive / ${list.length} in memoria`,
-            `CICLO    ${cycleMs.toFixed(2)} ms`,
+            `ENTITIES ${activeCount} active / ${list.length} in memory`,
+            `FRAME    ${cycleMs.toFixed(2)} ms`,
             `SCALE    ${scale.toFixed(2)}x   SIM ${frozen ? 'FREEZE' : 'RUN'}`
         ];
         for (let i = 0; i < lines.length; i++) {
@@ -389,7 +389,7 @@ export class BeeLadybug {
         ctx.textBaseline = 'top';
         ctx.fillStyle = '#9aa0aa';
         ctx.font = '10px monospace';
-        ctx.fillText('F2 mostra/nasconde   verde=ok  rosso=collide', x + 12, y + 146);
+        ctx.fillText('F2 show/hide   green=ok  red=hit', x + 12, y + 146);
 
         ctx.restore();
     }
