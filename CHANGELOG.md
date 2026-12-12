@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.14.0] - 2026-12-12
+
+### Added
+
+- `BeeTransition`: fade out, change scene, then fade in, without core changes. `to(sceneName, { duration, color })` (`duration` is milliseconds for each half), `isBusy()`, `draw(ctx)`, `onDone`. Timing uses `engine.onTick` and `time.unscaledDt`, so the fade still runs while the game is paused. The tick never draws. Demo: `examples/transition.html`. Test: `node scripts/test-beetransition.mjs`.
+
 ## [2.13.2] - 2026-12-08
 
 ### Changed

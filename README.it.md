@@ -1,4 +1,4 @@
-# 🐝 Motore di gioco 2D BeeEngine (v2.13.1 Professional)
+# 🐝 Motore di gioco 2D BeeEngine (v2.14.0 Professional)
 [![types](https://img.shields.io/npm/types/beeengine)](https://www.npmjs.com/package/beeengine)
 [![npm](https://img.shields.io/npm/v/beeengine)](https://www.npmjs.com/package/beeengine)
 [![download](https://img.shields.io/npm/dm/beeengine)](https://www.npmjs.com/package/beeengine)
@@ -12,7 +12,7 @@
 BeeEngine è un motore di gioco 2D leggero, modulare e altamente ottimizzato scritto in puro JavaScript moderno (ES Modules) per HTML5 Canvas.
 ## Plugins
 
-BeeEngine has official plugins (Dialogue, Quest, Post, Inventory, Locale…).
+BeeEngine has official plugins (Dialogue, Quest, Post, Transition, Inventory, Locale…).
 
 - 🗺️ [Plugin roadmap](src/plugins/ROADMAP.md): what is done, what is next, open issues
 - 📜 [Plugin contract](src/plugins/PLUGIN_CONTRACT.md): the rules every plugin follows
@@ -24,6 +24,7 @@ BeeEngine has official plugins (Dialogue, Quest, Post, Inventory, Locale…).
 
 ## 🆕 Novità
 
+* **2.14.0** — `BeeTransition`, nuovo plugin: dissolvenza in uscita, `scenes.change`, dissolvenza in entrata. `to`, `isBusy`, `draw`, `onDone`. Il tempo sta su `onTick` con `unscaledDt` (la dissolvenza continua anche in pausa). Nessuna modifica al core. Demo: `examples/transition.html`.
 * **2.13.1** — `BeePhysicsWorld`: `query`, `queryPoint` e `queryRadius` vedono i corpi attivi anche prima del primo `step`, e filtrano l'AABB vero (non tutta la cella). `onEndOverlap` parte anche se il corpo esce dal mondo con un overlap aperto.
 * **2.13.0** — `BeePost`, nuovo plugin di presentazione: `fadeTo`, `flash`, `shake`, palette. Nessun tick: `update` in `scene.update`, `applyShake` in `scene.drawWorld`, `draw` in `scene.draw`. La palette scambia solo colori esatti `#rgb` e `#rrggbb` (i bordi con antialiasing restano). Demo: `examples/post.html`.
 * **2.12.2** — `BeeCollisionSystem`: l'overlap sullo stesso gruppo esce una volta per coppia; `run` non perde i contatti se un callback interroga l'hash; nomi vuoti, `setGroup` non-array e callback mancante lanciano subito; regole `solid` e `overlap` già registrate non si duplicano.
@@ -126,6 +127,7 @@ I moduli con un contratto da spiegare hanno la loro sezione più sotto. Una demo
 | `BeeDialogue` | alberi di dialogo con scelte e salvataggio | `examples/dialogue.html` |
 | `BeeQuest` | quest, obiettivi, flag di gioco e ricompense, con salvataggio | `examples/quest.html` |
 | `BeePost` | fade, flash, shake e palette a colori esatti | `examples/post.html` |
+| `BeeTransition` | dissolvenza in uscita, cambio scena, dissolvenza in entrata | `examples/transition.html` |
 
 
 
@@ -163,7 +165,7 @@ BeeEngine-V2.11.0/
     ├── input/                  # Tastiera, mouse, joystick, touch, button
     ├── ui/                     # BeeUI: Control, panel, stack, label, button, nine-slice
     ├── physics/                # BeeSpatialHash, BeePhysicsWorld, BeeRigidBody, AABB groups
-    ├── plugins/                # contratto + BeeLocale + BeeInventory + BeeDialogue + BeeQuest + BeePost (il motore non importa questi file)
+    ├── plugins/                # contratto + BeeLocale + BeeInventory + BeeDialogue + BeeQuest + BeePost + BeeTransition (il motore non importa questi file)
     └── debug/                  # BeeLadybug: overlay e hitbox
 ```
 
@@ -561,7 +563,7 @@ Il motore **non importa** i plugin. Contratto in `src/plugins/PLUGIN_CONTRACT.md
 
 ```javascript
 import { BeeEngine } from 'beeengine';
-import { BeeLocale, BeeInventory, BeeDialogue, BeeQuest, BeePost } from 'beeengine/plugins';
+import { BeeLocale, BeeInventory, BeeDialogue, BeeQuest, BeePost, BeeTransition } from 'beeengine/plugins';
 
 const gioco = new BeeEngine('testCanvas', 800, 600);
 const locale = new BeeLocale({
@@ -623,6 +625,17 @@ quest.onChange((ev) => { /* start, goal, progress, done, fail, reset, flag, rewa
 `BeeQuest` tiene lo stato di quest e obiettivi e non disegna né ha tick: il gioco chiama `setFlag`, `complete`, `addProgress` e legge lo stato con `describe(id)` / `list(status)` (copie con i testi già risolti). Una quest ha `mode` (`all` o `any`), `order` (`free` o `sequential`) e `requires`; un goal `optional` non blocca il completamento. I goal `flag` e quelli dei tipi registrati si chiudono da soli quando cambia lo stato; dopo un `fromJSON` chiama tu `evaluate()`. Gli eventi di `onChange` (`define`, `start`, `goal`, `progress`, `done`, `fail`, `reset`, `flag`, `reward`, `restore`) partono in ordine, a stato già coerente, e un listener può cambiare lo stato senza anelli. Le ricompense sono dichiarative: `item` (via `BeeInventory.add`, consegnato per intero o per niente), `flag`, oppure un tipo tuo che arriva solo come evento con `granted: false`. Una definizione malformata lancia in `define`; il resto avvisa e ritorna `false`. `toJSON` salva solo lo stato (flag, quest, goal), non le definizioni. Demo: `examples/quest.html` (E parla, C moneta, O segreto, Q diario, S salva, L carica, G lingua, R ricomincia). Test: `node scripts/test-beequest.mjs`.
 
 `BeePost` è la presentazione, non la camera. Non ha tick: `update(dt)` sta in `scene.update`, `applyShake(ctx)` all'inizio di `scene.drawWorld` (il mondo si sposta, l'HUD no, perché il motore ripristina il contesto prima di `scene.draw`) e `draw(ctx)` in `scene.draw`, sopra il mondo. Un `fadeTo`, un `flash` o uno `shake` già in corso viene sostituito dal nuovo. La palette accetta solo `#rgb` e `#rrggbb` e li converte in numeri una volta, in `setPalette`. Sostituisce solo il colore identico: antialiasing e immagini scalate creano bordi con colori intermedi che non sono nella mappa e restano com'erano, ed è il comportamento previsto. Se il canvas ha disegnato un'immagine di un altro dominio, `getImageData` non può leggerlo: un solo avviso, la palette si spegne e il resto del disegno continua. Demo: `examples/post.html` (F fade, G flash, S shake, P palette). Test: `node scripts/test-beepost.mjs`. Prossimi (uno alla volta): Light, Net, Spine.
+
+`BeeTransition` fa una dissolvenza in uscita, cambia scena e poi una dissolvenza in entrata. Non modifica il core. Il tempo usa `engine.onTick` e `time.unscaledDt`, quindi la dissolvenza continua anche se il gioco è in pausa. Dal tick non disegna (parte prima di `clearRect`): `draw(ctx)` va per ultima in `scene.draw`. `to()` mentre è occupato viene ignorato. `duration: 0` cambia scena subito. `detach()` a metà toglie la copertura. Demo: `examples/transition.html` (SPAZIO o clic, 1 nero, 2 bianco, 0 immediato). Test: `node scripts/test-beetransition.mjs`.
+
+```js
+const transition = new BeeTransition();
+transition.attach(engine);
+transition.to('level2', { duration: 400, color: '#000' });
+
+// in scene.draw(ctx), come ultima riga:
+transition.draw(ctx);
+```
 
 ## 🎬 BeeSceneManager — replace, non stack
 

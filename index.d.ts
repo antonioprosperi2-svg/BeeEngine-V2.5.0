@@ -2687,6 +2687,41 @@ export declare class BeePost implements BeePlugin {
   getOffset(): { x: number; y: number };
 }
 
+export interface BeeTransitionOptions {
+  /** Constructor only. When set, `attach` runs immediately. */
+  engine?: BeeEngine;
+  /** Milliseconds for each half (out, then in). Default 500. `0`, negative, or not finite: instant change. */
+  duration?: number;
+  /** Cover color. Default `#000`. */
+  color?: string;
+}
+
+/**
+ * Fade out, change scene, fade in. Timing is `onTick` plus `time.unscaledDt`
+ * (it still runs while paused). `draw` is called by the game, last in `scene.draw`.
+ */
+export declare class BeeTransition implements BeePlugin {
+  engine: BeeEngine | null;
+  /** Called once when the fade-in ends, or right after an instant change. Default `null`. */
+  onDone: (() => void) | null;
+
+  constructor(options?: BeeTransitionOptions);
+  /** Registers `'transition'` and subscribes one tick. A second call does not add another hook. */
+  attach(engine: BeeEngine): this;
+  /** Turns off the tick, unregisters `'transition'`, and clears the cover. */
+  detach(): this;
+  /**
+   * Fade out, `scenes.change` once, fade in.
+   * Ignored while busy. Unknown scene, missing scenes, or not attached: one warning, `false`.
+   */
+  to(sceneName: string, options?: Pick<BeeTransitionOptions, 'duration' | 'color'>): boolean;
+  isBusy(): boolean;
+  /** Cover opacity, 0 to 1. */
+  readonly alpha: number;
+  /** Without `ctx`, or when alpha is 0, it does not draw. */
+  draw(ctx: CanvasRenderingContext2D | null | undefined): void;
+}
+
 export declare class BeeEngine {
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;

@@ -28,7 +28,7 @@ Every plugin follows [`PLUGIN_CONTRACT.md`](PLUGIN_CONTRACT.md):
 | 1 | **BeeDialogue** | Dialogue trees with speakers and choices | ✅ Done | Low |
 | 2 | **BeeQuest** | Quests, goals, flags, rewards | ✅ Done | Low |
 | 3 | **BeePost** | Fade, flash, shake, palette effects | ✅ Done | Medium |
-| 4 | **BeeTransition** | Fade between scenes | 🟡 [Issue #6](https://github.com/antonioprosperi2-svg/BeeEngine-V2.5.0/issues/6) | Medium |
+| 4 | **BeeTransition** | Fade between scenes | ✅ Done | Medium |
 | 5 | **BeeActions** | Action map for keys and gamepad, with remapping | ⚪ Planned | Medium-low |
 | 6 | **BeePreload** | Loading progress bar + logo | 🟡 [Issue #4](https://github.com/antonioprosperi2-svg/BeeEngine-V2.5.0/issues/4), [#5](https://github.com/antonioprosperi2-svg/BeeEngine-V2.5.0/issues/5) | Low |
 | 7 | **BeeAtlas** | Texture atlas frames by name | ⚪ Planned | Low |
@@ -64,16 +64,17 @@ Presentation effects on Canvas 2D: fade, flash, shake, palette. The game calls `
 It does not touch audio fades or `BeeCamera`.
 File: `src/plugins/BeePost.js`
 
----
-
-## In progress
-
-### BeeTransition: [#6](https://github.com/antonioprosperi2-svg/BeeEngine-V2.5.0/issues/6)
-`BeeSceneManager` only replaces scenes instantly. BeeTransition fades out, calls `engine.scenes.change(name)`, then fades in, without modifying `BeeSceneManager.js`.
+### BeeTransition
+Fade out, change scene, fade in. Timing uses `engine.onTick` and `time.unscaledDt` (it still runs while paused). The game calls `draw(ctx)` last in `scene.draw`. No changes to the core.
+File: `src/plugins/BeeTransition.js`
 
 ```js
 transition.to('level2', { duration: 400, color: '#000' });
 ```
+
+---
+
+## In progress
 
 ### BeePreload: [#4](https://github.com/antonioprosperi2-svg/BeeEngine-V2.5.0/issues/4) (progress bar), [#5](https://github.com/antonioprosperi2-svg/BeeEngine-V2.5.0/issues/5) (logo)
 `BeeAssetManager` loads assets but gives no percentage. BeePreload wraps the public `engine.assets` API, reports progress from 0 to 1, and draws a progress bar with the BeeEngine logo (or the game's own logo, or none).

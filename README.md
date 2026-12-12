@@ -1,6 +1,6 @@
 🇮🇹 [Leggi in italiano](README.it.md)
 
-# 🐝 BeeEngine 2D Game Engine (v2.13.2 Professional)
+# 🐝 BeeEngine 2D Game Engine (v2.14.0 Professional)
 [![types](https://img.shields.io/npm/types/beeengine)](https://www.npmjs.com/package/beeengine)
 [![npm](https://img.shields.io/npm/v/beeengine)](https://www.npmjs.com/package/beeengine)
 [![download](https://img.shields.io/npm/dm/beeengine)](https://www.npmjs.com/package/beeengine)
@@ -14,7 +14,7 @@
 BeeEngine is a lightweight, modular, highly optimized 2D game engine written in modern JavaScript (ES Modules) for HTML5 Canvas.
 ## Plugins
 
-BeeEngine has official plugins (Dialogue, Quest, Post, Inventory, Locale…).
+BeeEngine has official plugins (Dialogue, Quest, Post, Transition, Inventory, Locale…).
 
 - 🗺️ [Plugin roadmap](src/plugins/ROADMAP.md): what is done, what is next, open issues
 - 📜 [Plugin contract](src/plugins/PLUGIN_CONTRACT.md): the rules every plugin follows
@@ -26,6 +26,7 @@ BeeEngine has official plugins (Dialogue, Quest, Post, Inventory, Locale…).
 
 ## 🆕 What's new
 
+* **2.14.0** — `BeeTransition`, a new plugin: fade out, `scenes.change`, fade in. `to`, `isBusy`, `draw`, `onDone`. Timing on `onTick` with `unscaledDt` (the fade still runs while paused). No core changes. Demo: `examples/transition.html`.
 * **2.13.2** — docs and comments in English. The Italian README stays as [`README.it.md`](README.it.md). No code changes.
 * **2.13.1** — `BeePhysicsWorld`: `query`, `queryPoint`, and `queryRadius` see active bodies even before the first `step`, and they filter the real AABB (not the whole cell). `onEndOverlap` also fires when a body leaves the world with an overlap still open.
 * **2.13.0** — `BeePost`, a new presentation plugin: `fadeTo`, `flash`, `shake`, palette. No tick: `update` in `scene.update`, `applyShake` in `scene.drawWorld`, `draw` in `scene.draw`. The palette swaps exact `#rgb` and `#rrggbb` colors only (antialiased edges stay). Demo: `examples/post.html`.
@@ -129,6 +130,7 @@ Modules that need a contract explained have their own section below. A demo of `
 | `BeeDialogue` | dialogue trees with choices and save | `examples/dialogue.html` |
 | `BeeQuest` | quests, goals, game flags, and rewards, with save | `examples/quest.html` |
 | `BeePost` | fade, flash, shake, and exact-color palette | `examples/post.html` |
+| `BeeTransition` | fade out, change scene, fade in | `examples/transition.html` |
 
 
 
@@ -166,7 +168,7 @@ BeeEngine-V2.11.0/
     ├── input/                  # Keyboard, mouse, joystick, touch, button
     ├── ui/                     # BeeUI: Control, panel, stack, label, button, nine-slice
     ├── physics/                # BeeSpatialHash, BeePhysicsWorld, BeeRigidBody, AABB groups
-    ├── plugins/                # contract + BeeLocale + BeeInventory + BeeDialogue + BeeQuest + BeePost (the engine does not import these files)
+    ├── plugins/                # contract + BeeLocale + BeeInventory + BeeDialogue + BeeQuest + BeePost + BeeTransition (the engine does not import these files)
     └── debug/                  # BeeLadybug: overlay and hitboxes
 ```
 
@@ -564,7 +566,7 @@ The engine **does not import** plugins. The contract is `src/plugins/PLUGIN_CONT
 
 ```javascript
 import { BeeEngine } from 'beeengine';
-import { BeeLocale, BeeInventory, BeeDialogue, BeeQuest, BeePost } from 'beeengine/plugins';
+import { BeeLocale, BeeInventory, BeeDialogue, BeeQuest, BeePost, BeeTransition } from 'beeengine/plugins';
 
 const game = new BeeEngine('testCanvas', 800, 600);
 const locale = new BeeLocale({
@@ -626,6 +628,17 @@ quest.onChange((ev) => { /* start, goal, progress, done, fail, reset, flag, rewa
 `BeeQuest` holds quest and goal state and does not draw or tick: the game calls `setFlag`, `complete`, `addProgress` and reads state with `describe(id)` / `list(status)` (copies with text already resolved). A quest has `mode` (`all` or `any`), `order` (`free` or `sequential`) and `requires`; an `optional` goal does not block completion. `flag` goals and goals of registered types close by themselves when state changes; after `fromJSON` you call `evaluate()`. `onChange` events (`define`, `start`, `goal`, `progress`, `done`, `fail`, `reset`, `flag`, `reward`, `restore`) fire in order, on state that is already consistent, and a listener can change state without loops. Rewards are declarative: `item` (through `BeeInventory.add`, delivered in full or not at all), `flag`, or your own type that arrives only as an event with `granted: false`. A malformed definition throws in `define`; everything else warns and returns `false`. `toJSON` saves state only (flags, quests, goals), not definitions. Demo: `examples/quest.html` (E talk, C coin, O secret, Q journal, S save, L load, G language, R restart). Test: `node scripts/test-beequest.mjs`.
 
 `BeePost` is presentation, not the camera. It has no tick: `update(dt)` goes in `scene.update`, `applyShake(ctx)` at the start of `scene.drawWorld` (the world moves, the HUD does not, because the engine restores the context before `scene.draw`), and `draw(ctx)` in `scene.draw`, above the world. A `fadeTo`, `flash`, or `shake` already running is replaced by the new one. The palette accepts only `#rgb` and `#rrggbb` and converts them to numbers once, in `setPalette`. It replaces an identical color only: antialiasing and scaled images create edge pixels with in-between colors that are not in the map and stay as they were, and that is the intended behavior. If the canvas has drawn an image from another origin, `getImageData` cannot read it: one warning, the palette turns off, and the rest of the drawing continues. Demo: `examples/post.html` (F fade, G flash, S shake, P palette). Test: `node scripts/test-beepost.mjs`. Next (one at a time): Light, Net, Spine.
+
+`BeeTransition` fades out, changes scene, then fades in. It does not modify the core. Timing uses `engine.onTick` and `time.unscaledDt`, so the fade still runs while the game is paused. It never draws from the tick (that runs before `clearRect`): call `draw(ctx)` last in `scene.draw`. `to()` while busy is ignored. `duration: 0` changes the scene immediately. `detach()` in the middle clears the cover. Demo: `examples/transition.html` (SPACE or click, 1 black, 2 white, 0 instant). Test: `node scripts/test-beetransition.mjs`.
+
+```js
+const transition = new BeeTransition();
+transition.attach(engine);
+transition.to('level2', { duration: 400, color: '#000' });
+
+// in scene.draw(ctx), as the last line:
+transition.draw(ctx);
+```
 
 ## 🎬 BeeSceneManager — replace, not a stack
 
