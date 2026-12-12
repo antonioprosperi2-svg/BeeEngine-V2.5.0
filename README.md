@@ -10,7 +10,7 @@
 [![size](https://img.shields.io/bundlephobia/minzip/beeengine)](https://bundlephobia.com/package/beeengine)
 [![Snyk](https://snyk.io/test/npm/beeengine/badge.svg)](https://security.snyk.io/package/npm/beeengine)
 
-
+🐝 Part of the [Bee Ecosystem](#-the-bee-ecosystem): BeeSchool · BeeEngine JS · BeeLadybug
 BeeEngine is a lightweight, modular, highly optimized 2D game engine written in modern JavaScript (ES Modules) for HTML5 Canvas.
 ## Plugins
 
@@ -819,6 +819,23 @@ game.save.save('settings', { muted: true });   // flat DTO
 
 Private Safari / missing storage: in-memory session fallback (`fallback: 'memory'`). `save` does not throw. Pre-envelope records stay readable as `legacy`.
 
+## 🐝 The Bee Ecosystem
+
+A family of lightweight, open-source tools in pure JavaScript, to learn, build and debug on the web:
+
+```mermaid
+graph LR
+    A[🎓 BeeSchool<br/>Learn by breaking & fixing] -->|Build your first 2D game| B[🐝 BeeEngine JS<br/>2D game engine]
+    B -->|Inspect & debug| C[🐞 BeeLadybug<br/>DOM & CSS inspector]
+```
+
+| Project | What it does | Links |
+| :--- | :--- | :--- |
+| **🎓 BeeSchool** | Browser playground to learn HTML, CSS & JS by breaking and fixing code. | [Try it](https://antonioprosperi2-svg.github.io/BeeSchool/) · [Repo](https://github.com/antonioprosperi2-svg/BeeSchool) |
+| **🐝 BeeEngine JS** | Modular 2D game engine for HTML5 Canvas. | [Website](https://beeenginejs.com) · [Repo](https://github.com/antonioprosperi2-svg/BeeEngine-V2.5.0) |
+| **🐞 BeeLadybug** | DOM and CSS inspector, also as a WordPress plugin. | [WordPress.org](https://wordpress.org/plugins/beeladybug/) · [Docs](https://beeenginejs.com/ladybug/plugin/) · [Repo](https://github.com/antonioprosperi2-svg/beeladybug-wordpress) |
+
+> 💡 **Want to contribute?** Open an issue or pick a `good first issue` in any of the repos above. Ideas and PRs are welcome!
 
 ## 🐞 BeeLadybug (v2.4.0) — visual debug and monitoring
 
