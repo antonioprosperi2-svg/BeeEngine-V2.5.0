@@ -2129,6 +2129,10 @@ export interface BeeLadybugOptions {
   toggleKey?: string;
   slowKey?: string;
   freezeKey?: string;
+  /** Keyboard code that pauses panel updates. Default `KeyP`. */
+  pauseKey?: string;
+  /** Keyboard code that downloads the HTML session report. Default `F8`. */
+  exportKey?: string;
   slowScale?: number;
   colorActive?: string;
   colorColliding?: string;
@@ -2141,6 +2145,8 @@ export declare const BEE_LADYBUG_DEFAULTS: Readonly<{
   toggleKey: string;
   slowKey: string;
   freezeKey: string;
+  pauseKey: string;
+  exportKey: string;
   slowScale: number;
   colorActive: string;
   colorColliding: string;
@@ -2155,6 +2161,8 @@ export declare class BeeLadybug {
   toggleKey: string;
   slowKey: string;
   freezeKey: string;
+  pauseKey: string;
+  exportKey: string;
   slowScale: number;
   colorActive: string;
   colorColliding: string;

@@ -1,4 +1,4 @@
-# 🐝 Motore di gioco 2D BeeEngine (v2.14.0 Professional)
+# 🐝 Motore di gioco 2D BeeEngine (v2.15.0 Professional)
 [![types](https://img.shields.io/npm/types/beeengine)](https://www.npmjs.com/package/beeengine)
 [![npm](https://img.shields.io/npm/v/beeengine)](https://www.npmjs.com/package/beeengine)
 [![download](https://img.shields.io/npm/dm/beeengine)](https://www.npmjs.com/package/beeengine)
@@ -25,6 +25,7 @@ BeeEngine has official plugins (Dialogue, Quest, Post, Transition, Inventory, Lo
 
 ## 🆕 Novità
 
+* **2.15.0** — la console di `BeeLadybug` è un pannello Shadow DOM: HUD scuro, livelli di gravità, sparkline degli FPS, tasti F2 / F3 / F4 / P / F8, e un report HTML della sessione. Le hitbox restano sul canvas. L'API pubblica non cambia.
 * **2.14.0** — `BeeTransition`, nuovo plugin: dissolvenza in uscita, `scenes.change`, dissolvenza in entrata. `to`, `isBusy`, `draw`, `onDone`. Il tempo sta su `onTick` con `unscaledDt` (la dissolvenza continua anche in pausa). Nessuna modifica al core. Demo: `examples/transition.html`.
 * **2.13.1** — `BeePhysicsWorld`: `query`, `queryPoint` e `queryRadius` vedono i corpi attivi anche prima del primo `step`, e filtrano l'AABB vero (non tutta la cella). `onEndOverlap` parte anche se il corpo esce dal mondo con un overlap aperto.
 * **2.13.0** — `BeePost`, nuovo plugin di presentazione: `fadeTo`, `flash`, `shake`, palette. Nessun tick: `update` in `scene.update`, `applyShake` in `scene.drawWorld`, `draw` in `scene.draw`. La palette scambia solo colori esatti `#rgb` e `#rrggbb` (i bordi con antialiasing restano). Demo: `examples/post.html`.
@@ -58,7 +59,7 @@ I moduli con un contratto da spiegare hanno la loro sezione più sotto. Una demo
 | `BeeTween` / `BeeTimeline` | interpolazione di proprietà con easing, sequenze | — |
 | `BeePool` | riuso di proiettili e particelle (spawn/release) | — |
 | `BeeTransform` | trasformazioni nel grafo di scena | — |
-| `BeeLadybug` | overlay di debug: hitbox e frame timing (**F2**) | `index.html` |
+| `BeeLadybug` | console di debug Shadow DOM e hitbox sul canvas (**F2**) | `index.html` |
 
 ### Gameplay
 
@@ -167,7 +168,7 @@ BeeEngine-V2.11.0/
     ├── ui/                     # BeeUI: Control, panel, stack, label, button, nine-slice
     ├── physics/                # BeeSpatialHash, BeePhysicsWorld, BeeRigidBody, AABB groups
     ├── plugins/                # contratto + BeeLocale + BeeInventory + BeeDialogue + BeeQuest + BeePost + BeeTransition (il motore non importa questi file)
-    └── debug/                  # BeeLadybug: overlay e hitbox
+    └── debug/                  # BeeLadybug: console Shadow DOM e hitbox
 ```
 
 ## ⏱ BeeTime (v2.3.0) — orologio di motore
@@ -834,14 +835,14 @@ graph LR
 
 > 💡 **Vuoi contribuire?** Apri una issue o scegli una `good first issue` in uno dei repo qui sopra. Idee e pull request sono sempre benvenute!
 
-## 🐞 BeeLadybug (v2.4.0) — debug visivo e monitoraggio
+## 🐞 BeeLadybug (v2.15.0) — debug visivo e monitoraggio
 
 <div align="center">
   <img src="https://beeenginejs.com/wp-content/uploads/2026/10/screen-recording-ezgif.com-video-to-gif-converter-1.gif" alt="🐞 BeeLadybug" width="800" />
   <p><i>🐞 BeeLadybug: l'occhio del motore</i></p>
 </div>
 
-`BeeLadybug` è l'occhio del motore: non è una classe di gameplay. Vive in `src/debug/` e disegna **dopo** il mondo (hitbox in spazio camera, overlay in spazio schermo).
+`BeeLadybug` è l'occhio del motore: non è una classe di gameplay. Vive in `src/debug/`. Le hitbox sono disegnate sul canvas **dopo** il mondo, in spazio camera. La console è un pannello Shadow DOM, non pixel sul canvas di gioco. Non ispeziona il DOM o il CSS della pagina e non carica il pacchetto `bee-ladybug`. Senza `document` il pannello non c'è e le hitbox si disegnano lo stesso.
 
 ### Perché F2
 
@@ -853,17 +854,21 @@ graph LR
 
 * Hitbox AABB di ogni entità (scene + `engine.entities` + figli + gruppi di collisione). Se l'entità ha un `BeeTransform`, Ladybug traccia anche l'OBB (i quattro spigoli ruotati).
 * **Verde** = attiva, **rosso** = in overlap con un'altra AABB, **grigio** = inattiva.
-* Overlay: FPS (`BeeTime.fps`), entità attive / in memoria, durata ciclo (`unscaledDt` in ms), `timeScale`, stato RUN/FREEZE.
+* Console Shadow DOM: pannello scuro, trascinabile dall'intestazione (resta dentro la finestra), **PILL** per ridurlo, **WIDE / COMPACT** per la larghezza. Gli aggiornamenti del DOM sono limitati a circa ogni 100 ms.
+* **STATUS**: FPS (`BeeTime.fps`) con min / media / max e una sparkline, entità attive / totali, collisioni, delta del frame (`unscaledDt` in ms), scala del tempo, e **RUN / SLOW / FREEZE**.
+* **ISSUES / EVENTS**: error, warning, info e ok per collisioni, cali di FPS e cambi di simulazione.
 
 ### Controlli
 
 | Tasto | Azione |
 | --- | --- |
-| F2 | mostra / nasconde la coccinella |
+| F2 | mostra / nasconde pannello e hitbox |
 | F3 | alterna slow-motion `0.25x` e `1x` |
-| F4 | freeze / unfreeze della simulazione (`BeeTime.pause`) |
+| F4 | freeze / ripresa della simulazione (`BeeTime.pause`) |
+| P | mette in pausa solo gli aggiornamenti del pannello, per leggerli con calma. Il gioco continua. Viene ignorato mentre si scrive in un input o in una textarea |
+| F8 | scarica `report-YYYYMMDD-HHMM.html` (ora, viewport, FPS min/media/max, entità, collisioni, registro eventi con i conteggi di gravità) |
 
-I tre pulsanti sull'overlay fanno la stessa cosa. Il freeze ferma `dt` ma il loop continua a disegnare: puoi ispezionare le hitbox da fermo.
+I pulsanti in fondo fanno lo stesso lavoro. Non tengono il focus, quindi Spazio e le frecce comandano ancora il gioco. Il freeze ferma `dt` ma il loop continua a disegnare: puoi ispezionare le hitbox da fermo. `pauseKey` è `KeyP` e `exportKey` è `F8`.
 
 ```javascript
 const gioco = new BeeEngine('testCanvas', 800, 600);

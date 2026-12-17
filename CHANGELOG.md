@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.15.0] - 2026-12-17
+
+### Changed
+
+- `BeeLadybug` is a canvas-only Shadow DOM HUD. Hitboxes stay on the canvas (green active, red overlapping, grey inactive). The console is a dark panel (`#0d1117` at 96% opacity) with severity levels (error, warning, info, ok), FPS min/avg/max and a sparkline, entity and collision readouts, and RUN / SLOW / FREEZE. Shortcuts: F2 show/hide, F3 slow motion (0.25x / 1x), F4 freeze / resume, P pause panel updates without freezing the game (ignored in an input or textarea), F8 downloads `report-YYYYMMDD-HHMM.html`. The public API is backwards compatible. No page DOM or CSS inspection, and no new dependencies.
+
 ## [2.14.0] - 2026-12-12
 
 ### Added
