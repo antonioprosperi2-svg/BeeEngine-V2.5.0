@@ -1,4 +1,4 @@
-# 🐝 Motore di gioco 2D BeeEngine (v2.15.0 Professional)
+# 🐝 Motore di gioco 2D BeeEngine (v2.16.0 Professional)
 [![types](https://img.shields.io/npm/types/beeengine)](https://www.npmjs.com/package/beeengine)
 [![npm](https://img.shields.io/npm/v/beeengine)](https://www.npmjs.com/package/beeengine)
 [![download](https://img.shields.io/npm/dm/beeengine)](https://www.npmjs.com/package/beeengine)
@@ -25,6 +25,7 @@ BeeEngine has official plugins (Dialogue, Quest, Post, Transition, Inventory, Lo
 
 ## 🆕 Novità
 
+* **2.16.0** — corrette le collisioni con le piattaforme in `resolvePlatformCollision`: un atterraggio a filo resta `isGrounded`, e saltando nello spigolo di un gradino il player non finisce più sotto la piattaforma. Nuovo `contactTolerance` (default `0.5`). I giochi non hanno più bisogno di workaround.
 * **2.15.0** — la console di `BeeLadybug` è un pannello Shadow DOM: HUD scuro, livelli di gravità, sparkline degli FPS, tasti F2 / F3 / F4 / P / F8, e un report HTML della sessione. Le hitbox restano sul canvas. L'API pubblica non cambia.
 * **2.14.0** — `BeeTransition`, nuovo plugin: dissolvenza in uscita, `scenes.change`, dissolvenza in entrata. `to`, `isBusy`, `draw`, `onDone`. Il tempo sta su `onTick` con `unscaledDt` (la dissolvenza continua anche in pausa). Nessuna modifica al core. Demo: `examples/transition.html`.
 * **2.13.1** — `BeePhysicsWorld`: `query`, `queryPoint` e `queryRadius` vedono i corpi attivi anche prima del primo `step`, e filtrano l'AABB vero (non tutta la cella). `onEndOverlap` parte anche se il corpo esce dal mondo con un overlap aperto.
@@ -464,6 +465,8 @@ gioco.collisions.overlap('player', 'loot', (p, item) => item.collect(p));
 </div>
 
 Rettangolo o texture. La solidità **non** vive sulla classe: la scena fa `collisions.solid('player', 'solids')` e il mover chiama `resolvePlatformCollision`. `draw` fa `save`/`restore` e chiama `getAsset` solo se esiste.
+
+`resolvePlatformCollision` restituisce `true` quando il mover sta sopra la piattaforma. Il contatto a filo conta: uno spazio o una sovrapposizione fino a `contactTolerance` (default `0.5` px) lascia `isGrounded` a `true`. Un mover che sale e tocca con i piedi lo spigolo superiore di un gradino viene portato sopra e mantiene la velocità del salto. Un urto di lato o di testa sullo spigolo lo spinge verso il lato più vicino della piattaforma, qualunque sia `vx`. Solo un urto da sotto ferma il salto. Test: `node scripts/test-beeplatformcollision.mjs`.
 
 Demo: apri `examples/platform.html` (WASD / frecce, spazio per saltare).
 

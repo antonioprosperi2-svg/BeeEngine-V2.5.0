@@ -1,6 +1,6 @@
 🇮🇹 [Leggi in italiano](README.it.md)
 
-# 🐝 BeeEngine 2D Game Engine (v2.15.0 Professional)
+# 🐝 BeeEngine 2D Game Engine (v2.16.0 Professional)
 [![types](https://img.shields.io/npm/types/beeengine)](https://www.npmjs.com/package/beeengine)
 [![npm](https://img.shields.io/npm/v/beeengine)](https://www.npmjs.com/package/beeengine)
 [![download](https://img.shields.io/npm/dm/beeengine)](https://www.npmjs.com/package/beeengine)
@@ -26,6 +26,7 @@ BeeEngine has official plugins (Dialogue, Quest, Post, Transition, Inventory, Lo
 
 ## 🆕 What's new
 
+* **2.16.0** — Platform collision fixes in `resolvePlatformCollision`: a flush landing stays grounded, and jumping into a ledge corner no longer pushes the player under the platform. New `contactTolerance` (default `0.5`). No game-side workaround needed.
 * **2.15.0** — `BeeLadybug` console is a Shadow DOM panel: dark HUD, severity levels, FPS sparkline, F2 / F3 / F4 / P / F8, and an HTML session report. Hitboxes stay on the canvas. The public API is unchanged.
 * **2.14.0** — `BeeTransition`, a new plugin: fade out, `scenes.change`, fade in. `to`, `isBusy`, `draw`, `onDone`. Timing on `onTick` with `unscaledDt` (the fade still runs while paused). No core changes. Demo: `examples/transition.html`.
 * **2.13.2** — docs and comments in English. The Italian README stays as [`README.it.md`](README.it.md). No code changes.
@@ -466,6 +467,8 @@ game.collisions.overlap('player', 'loot', (p, item) => item.collect(p));
 </div>
 
 A rectangle or a texture. Solidity does **not** live on the class: the scene does `collisions.solid('player', 'solids')` and the mover calls `resolvePlatformCollision`. `draw` does `save`/`restore` and calls `getAsset` only when it exists.
+
+`resolvePlatformCollision` returns `true` when the mover stands on the platform. Resting flush counts: a gap or overlap up to `contactTolerance` (default `0.5` px) keeps `isGrounded` true. A rising mover whose feet clip the top corner of a ledge is lifted onto it and keeps its jump speed. A side or head-corner hit pushes it to the nearest side of the platform, whatever its `vx`. Only a hit from below stops the jump. Test: `node scripts/test-beeplatformcollision.mjs`.
 
 Demo: open `examples/platform.html` (WASD / arrows, space to jump).
 

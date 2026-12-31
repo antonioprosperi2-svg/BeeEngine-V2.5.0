@@ -13,6 +13,7 @@ export const BEE_ENTITY_DEFAULTS = Object.freeze({
     friction: 0,
     airFriction: 0,
     landingTolerance: 10,
+    contactTolerance: 0.5,
     velocityLookahead: 0.1,
     maxFallSpeed: Infinity,
     angularVelocity: 0
@@ -73,6 +74,7 @@ export class BeeEntity {
         this.friction = cfg.friction;
         this.airFriction = cfg.airFriction;
         this.landingTolerance = cfg.landingTolerance;
+        this.contactTolerance = cfg.contactTolerance;
         this.velocityLookahead = cfg.velocityLookahead;
         this.maxFallSpeed = cfg.maxFallSpeed;
         this.isGrounded = false;
@@ -271,8 +273,14 @@ export class BeeEntity {
         );
     }
 
+    /**
+     * AABB solver against one solid. Returns true when the entity stands on it.
+     * Resting flush (gap or overlap within `contactTolerance`) counts as standing.
+     * A rising entity that clips the top of a ledge is lifted onto it and keeps `vy`;
+     * a side or corner hit pushes toward the nearest side of the platform.
+     */
     resolvePlatformCollision(platform) {
-        if (!this.collidesWith(platform)) return false;
+        if (!platform || platform === this) return false;
 
         const box = this.getWorldAABB();
         const plat = typeof platform.getWorldAABB === 'function'
@@ -283,8 +291,24 @@ export class BeeEntity {
         const pw = plat ? plat.width : platform.width;
         const ph = plat ? plat.height : platform.height;
 
-        const overlapX = Math.min(box.x + box.width - px, px + pw - box.x);
-        const overlapY = Math.min(box.y + box.height - py, py + ph - box.y);
+        if (!this.collidesWith(platform)) {
+            const restsOnTop = this.vy >= 0
+                && box.x < px + pw
+                && box.x + box.width > px
+                && Math.abs(box.y + box.height - py) <= this.contactTolerance;
+            if (!restsOnTop) return false;
+            this.worldY = py - this.height;
+            this.vy = 0;
+            this.isGrounded = true;
+            return true;
+        }
+
+        const fromLeft = box.x + box.width - px;
+        const fromRight = px + pw - box.x;
+        const fromTop = box.y + box.height - py;
+        const fromBottom = py + ph - box.y;
+        const overlapX = Math.min(fromLeft, fromRight);
+        const overlapY = Math.min(fromTop, fromBottom);
 
         if (overlapY < overlapX) {
             const lookahead = this.vy * this.velocityLookahead;
@@ -296,13 +320,16 @@ export class BeeEntity {
                 return true;
             }
             if (this.vy < 0) {
-                this.worldY = py + ph;
-                this.vy = 0;
+                if (fromTop <= fromBottom) {
+                    // Ledge corner: the feet clip the top, this is not a ceiling.
+                    this.worldY = py - this.height;
+                } else {
+                    this.worldY = py + ph;
+                    this.vy = 0;
+                }
             }
-        } else if (this.vx > 0) {
-            this.worldX = px - this.width;
-        } else if (this.vx < 0) {
-            this.worldX = px + pw;
+        } else {
+            this.worldX = fromLeft <= fromRight ? px - this.width : px + pw;
         }
 
         return false;

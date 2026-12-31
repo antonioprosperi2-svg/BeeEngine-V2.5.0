@@ -106,6 +106,7 @@ export interface BeeEntityPhysics {
   friction?: number;
   airFriction?: number;
   landingTolerance?: number;
+  contactTolerance?: number;
   velocityLookahead?: number;
   maxFallSpeed?: number;
   angularVelocity?: number;
@@ -118,6 +119,7 @@ export declare const BEE_ENTITY_DEFAULTS: Readonly<{
   friction: number;
   airFriction: number;
   landingTolerance: number;
+  contactTolerance: number;
   velocityLookahead: number;
   maxFallSpeed: number;
   angularVelocity: number;
@@ -209,6 +211,7 @@ export declare class BeeEntity {
   friction: number;
   airFriction: number;
   landingTolerance: number;
+  contactTolerance: number;
   velocityLookahead: number;
   maxFallSpeed: number;
   isGrounded: boolean;
@@ -255,6 +258,7 @@ export declare class BeeEntity {
   removeChild(entity: BeeEntity): void;
   detach(): this;
   collidesWith(other: BeeEntity | BeeRect): boolean;
+  /** True when the entity stands on the platform (flush contact included). */
   resolvePlatformCollision(platform: BeeEntity | BeePlatform | BeeRect): boolean;
 
   integrate(dt: number): void;

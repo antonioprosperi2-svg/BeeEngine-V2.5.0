@@ -134,8 +134,15 @@ export class BeeCollisionSystem {
         for (let i = 0; i < movers.length; i++) {
             const mover = movers[i];
             if (typeof mover.resolvePlatformCollision !== 'function') continue;
+            // Grown by the contact tolerance: a flush floor in the next hash cell still counts.
             const box = spatialAabbOf(mover);
-            const nearby = hash.query(box).slice();
+            const pad = mover.contactTolerance || 0;
+            const nearby = hash.query({
+                x: box.x - pad,
+                y: box.y - pad,
+                width: box.width + pad * 2,
+                height: box.height + pad * 2
+            }).slice();
             for (let j = 0; j < nearby.length; j++) {
                 mover.resolvePlatformCollision(nearby[j]);
             }

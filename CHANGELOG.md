@@ -12,6 +12,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.16.0] - 2026-12-31
+
+### Added
+
+- `BeeEntity.contactTolerance` (default `0.5`): how close to a platform top still counts as standing on it. Test: `node scripts/test-beeplatformcollision.mjs`.
+
+### Changed
+
+- Side hits in `resolvePlatformCollision` push toward the nearest side of the platform instead of following `vx`, and also apply when `vx` is `0`.
+
+### Fixed
+
+- A jump into the corner of a ledge no longer places the actor under the platform: the actor is lifted onto the ledge and keeps rising (#9).
+- An actor resting flush on a platform stays `isGrounded` on every frame instead of alternating. `BeeCollisionSystem` also finds a floor that starts in the next spatial hash cell (#10).
+
 ## [2.15.0] - 2026-12-17
 
 ### Changed
